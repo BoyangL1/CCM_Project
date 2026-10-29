@@ -1,6 +1,6 @@
 # CCM_Project
 
-Project workspace for Boyang Li.
+Project workspace for CCM.
 
 - `Data/`: project data.
 - `Figures/`: project figures.
