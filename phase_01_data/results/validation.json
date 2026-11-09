@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "checks": {
+    "observed_dimensions_match_expected": true,
+    "all_trials_nonempty": true,
+    "labels_are_binary": true,
+    "states_in_range": true,
+    "all_transitions_legal": true,
+    "all_visited_states_traversable": true,
+    "goal_traversable_every_maze": true,
+    "one_design_start_per_trial": true,
+    "stored_likelihoods_finite": true,
+    "original_params_finite": true,
+    "shared_and_analysis_trajectories_identical": true
+  },
+  "metrics": {
+    "participants": 18,
+    "mazes": 25,
+    "trials_per_maze": 10,
+    "total_trials": 4500,
+    "nonempty_trials": 4500,
+    "successful_trials": 4272,
+    "failed_trials": 228,
+    "success_rate": 0.9493333333333334,
+    "total_recorded_transitions": 76875,
+    "invalid_transitions": 0,
+    "blocked_state_visits": 0,
+    "actual_design_start_disagreements": 36,
+    "success_without_grid_goal": 39,
+    "failure_with_grid_goal": 23,
+    "success_terminal_state_disagreements": 69,
+    "continued_after_first_goal": 239,
+    "sr_alpha_within_1e_minus5_of_upper_bound": 6,
+    "goal_state_matlab": 34,
+    "sr_stored_total_log_likelihood": -83151.16447657942,
+    "mb_stored_total_log_likelihood": -83733.60361679725,
+    "mf_stored_total_log_likelihood": -85081.54189214617
+  }
+}

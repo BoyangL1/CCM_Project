@@ -1,0 +1,135 @@
+figure,panel,participant,maze,trial,source_success,grid_goal_visited,start_state,design_start_state,terminal_state,full_transitions,displayed_transitions,selection
+trajectory_atlas_25_mazes.png,1,15,1,1,1,True,10,10,34,33,33,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,2,15,2,1,1,True,41,41,34,4,4,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,3,15,3,1,0,False,10,10,33,42,42,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,4,15,4,1,1,True,51,51,34,9,9,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,5,15,5,1,1,True,50,50,34,11,11,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,6,15,6,1,1,True,96,96,34,12,12,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,7,15,7,1,1,True,65,65,34,10,10,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,8,15,8,1,1,True,50,50,34,41,41,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,9,15,9,1,1,True,74,74,34,8,8,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,10,15,10,1,1,True,28,28,34,7,7,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,11,15,11,1,1,True,96,96,34,14,14,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,12,15,12,1,1,True,54,54,34,8,8,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,13,15,13,1,1,True,64,64,34,39,39,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,14,15,14,1,1,True,54,54,34,6,6,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,15,15,15,1,1,True,60,60,34,12,12,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,16,15,16,1,1,True,94,94,34,10,10,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,17,15,17,1,1,True,51,51,34,9,9,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,18,15,18,1,1,True,51,51,34,9,9,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,19,15,19,1,1,True,96,96,34,12,12,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,20,15,20,1,1,True,51,51,34,13,13,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,21,15,21,1,1,True,94,94,34,12,12,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,22,15,22,1,1,True,6,6,34,9,9,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,23,15,23,1,1,True,50,50,34,11,11,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,24,15,24,1,1,True,50,50,34,11,11,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+trajectory_atlas_25_mazes.png,25,15,25,1,1,True,77,77,34,11,11,Fixed participant 15 and trial 1 across all 25 mazes; no outcome filtering
+maze_examples/maze_01_p15_trial_01.png,1,15,1,1,1,True,10,10,34,33,33,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_02_p15_trial_01.png,1,15,2,1,1,True,41,41,34,4,4,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_03_p15_trial_01.png,1,15,3,1,0,False,10,10,33,42,42,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_04_p15_trial_01.png,1,15,4,1,1,True,51,51,34,9,9,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_05_p15_trial_01.png,1,15,5,1,1,True,50,50,34,11,11,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_06_p15_trial_01.png,1,15,6,1,1,True,96,96,34,12,12,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_07_p15_trial_01.png,1,15,7,1,1,True,65,65,34,10,10,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_08_p15_trial_01.png,1,15,8,1,1,True,50,50,34,41,41,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_09_p15_trial_01.png,1,15,9,1,1,True,74,74,34,8,8,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_10_p15_trial_01.png,1,15,10,1,1,True,28,28,34,7,7,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_11_p15_trial_01.png,1,15,11,1,1,True,96,96,34,14,14,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_12_p15_trial_01.png,1,15,12,1,1,True,54,54,34,8,8,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_13_p15_trial_01.png,1,15,13,1,1,True,64,64,34,39,39,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_14_p15_trial_01.png,1,15,14,1,1,True,54,54,34,6,6,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_15_p15_trial_01.png,1,15,15,1,1,True,60,60,34,12,12,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_16_p15_trial_01.png,1,15,16,1,1,True,94,94,34,10,10,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_17_p15_trial_01.png,1,15,17,1,1,True,51,51,34,9,9,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_18_p15_trial_01.png,1,15,18,1,1,True,51,51,34,9,9,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_19_p15_trial_01.png,1,15,19,1,1,True,96,96,34,12,12,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_20_p15_trial_01.png,1,15,20,1,1,True,51,51,34,13,13,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_21_p15_trial_01.png,1,15,21,1,1,True,94,94,34,12,12,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_22_p15_trial_01.png,1,15,22,1,1,True,6,6,34,9,9,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_23_p15_trial_01.png,1,15,23,1,1,True,50,50,34,11,11,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_24_p15_trial_01.png,1,15,24,1,1,True,50,50,34,11,11,Fixed participant 15 and trial 1 across all 25 mazes
+maze_examples/maze_25_p15_trial_01.png,1,15,25,1,1,True,77,77,34,11,11,Fixed participant 15 and trial 1 across all 25 mazes
+maze_layouts_25.png,1,,1,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,2,,2,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,3,,3,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,4,,4,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,5,,5,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,6,,6,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,7,,7,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,8,,8,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,9,,9,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,10,,10,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,11,,11,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,12,,12,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,13,,13,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,14,,14,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,15,,15,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,16,,16,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,17,,17,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,18,,18,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,19,,19,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,20,,20,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,21,,21,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,22,,22,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,23,,23,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,24,,24,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+maze_layouts_25.png,25,,25,,,,,,,,,All 25 original maze layouts; numbers are design trial-start labels
+successful_trajectory_examples.png,1,1,2,1,1,True,41,41,34,4,4,"Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Success, endpoint at goal, no post-goal movement, matching start"
+successful_trajectory_examples.png,2,2,4,2,1,True,40,40,34,10,10,"Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Success, endpoint at goal, no post-goal movement, matching start"
+successful_trajectory_examples.png,3,3,3,8,1,True,50,50,34,15,15,"Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Success, endpoint at goal, no post-goal movement, matching start"
+successful_trajectory_examples.png,4,4,7,8,1,True,10,10,34,25,25,"Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Success, endpoint at goal, no post-goal movement, matching start"
+successful_trajectory_examples.png,5,6,10,10,1,True,91,91,34,35,35,"Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Success, endpoint at goal, no post-goal movement, matching start"
+successful_trajectory_examples.png,6,10,14,2,1,True,90,90,34,45,45,"Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Success, endpoint at goal, no post-goal movement, matching start"
+failed_trajectory_examples.png,1,16,1,5,0,False,4,4,24,18,18,Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Failure label and no grid-goal visit
+failed_trajectory_examples.png,2,2,13,4,0,False,90,90,44,26,26,Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Failure label and no grid-goal visit
+failed_trajectory_examples.png,3,18,3,1,0,False,10,10,37,30,30,Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Failure label and no grid-goal visit
+failed_trajectory_examples.png,4,3,4,3,0,False,63,63,66,35,35,Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Failure label and no grid-goal visit
+failed_trajectory_examples.png,5,9,2,2,0,False,92,92,36,40,40,Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Failure label and no grid-goal visit
+failed_trajectory_examples.png,6,4,16,1,0,False,94,94,84,49,49,Nearest fixed path-length targets; distinct participants/mazes; ties sorted by IDs. Failure label and no grid-goal visit
+trials_01_to_10_p15_maze_11.png,1,15,11,1,1,True,96,96,34,14,14,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p15_maze_11.png,2,15,11,2,1,True,6,6,34,9,9,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p15_maze_11.png,3,15,11,3,1,True,98,98,34,24,24,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p15_maze_11.png,4,15,11,4,1,True,26,26,34,9,9,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p15_maze_11.png,5,15,11,5,1,True,100,100,34,20,20,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p15_maze_11.png,6,15,11,6,1,True,9,9,34,12,12,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p15_maze_11.png,7,15,11,7,1,True,80,80,34,18,18,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p15_maze_11.png,8,15,11,8,1,True,40,40,34,14,14,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p15_maze_11.png,9,15,11,9,1,True,56,56,34,18,18,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p15_maze_11.png,10,15,11,10,1,True,60,60,34,16,16,"All ten trials for fixed participant 15, maze 11"
+trials_01_to_10_p01_maze_01.png,1,1,1,1,0,False,10,10,84,42,42,"All ten trials for fixed participant 1, maze 1"
+trials_01_to_10_p01_maze_01.png,2,1,1,2,0,True,96,96,23,48,48,"All ten trials for fixed participant 1, maze 1"
+trials_01_to_10_p01_maze_01.png,3,1,1,3,0,False,100,100,88,37,37,"All ten trials for fixed participant 1, maze 1"
+trials_01_to_10_p01_maze_01.png,4,1,1,4,1,True,91,91,34,13,13,"All ten trials for fixed participant 1, maze 1"
+trials_01_to_10_p01_maze_01.png,5,1,1,5,0,False,4,4,5,49,49,"All ten trials for fixed participant 1, maze 1"
+trials_01_to_10_p01_maze_01.png,6,1,1,6,1,True,36,36,34,42,42,"All ten trials for fixed participant 1, maze 1"
+trials_01_to_10_p01_maze_01.png,7,1,1,7,1,True,40,40,34,18,18,"All ten trials for fixed participant 1, maze 1"
+trials_01_to_10_p01_maze_01.png,8,1,1,8,1,True,98,98,34,24,24,"All ten trials for fixed participant 1, maze 1"
+trials_01_to_10_p01_maze_01.png,9,1,1,9,1,True,66,66,34,21,21,"All ten trials for fixed participant 1, maze 1"
+trials_01_to_10_p01_maze_01.png,10,1,1,10,1,True,80,80,34,22,22,"All ten trials for fixed participant 1, maze 1"
+participants_01_to_18_maze_11_trial_01.png,1,1,11,1,1,True,96,96,34,34,34,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,2,2,11,1,1,True,96,96,34,14,14,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,3,3,11,1,1,True,96,96,34,30,30,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,4,4,11,1,1,True,96,96,34,16,16,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,5,5,11,1,1,True,96,96,34,12,12,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,6,6,11,1,1,True,96,96,34,16,16,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,7,7,11,1,1,False,96,96,44,11,11,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,8,8,11,1,1,True,96,96,34,24,24,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,9,9,11,1,1,True,96,96,34,12,12,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,10,10,11,1,1,True,96,96,34,14,14,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,11,11,11,1,0,False,96,96,22,23,23,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,12,12,11,1,1,True,96,96,34,12,12,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,13,13,11,1,1,True,96,96,34,24,24,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,14,14,11,1,1,True,96,96,34,12,12,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,15,15,11,1,1,True,96,96,34,14,14,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,16,16,11,1,1,True,96,96,34,12,12,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,17,17,11,1,1,True,96,96,34,28,28,All participants at maze 11 trial 1; no outcome filtering
+participants_01_to_18_maze_11_trial_01.png,18,18,11,1,1,True,96,96,34,12,12,All participants at maze 11 trial 1; no outcome filtering
+source_discrepancy_examples.png,1,3,9,10,1,False,66,66,33,20,20,Success label; no grid-goal visit
+source_discrepancy_examples.png,2,1,1,2,0,True,96,96,23,48,48,Failure label; grid goal visited
+source_discrepancy_examples.png,3,1,2,8,1,True,41,96,34,6,6,Actual start 41; design start 96
+source_discrepancy_examples.png,4,1,18,7,1,True,92,93,34,12,12,Actual start 92; design start 93
+source_discrepancy_examples.png,5,1,11,1,1,True,96,96,34,34,34,Path continues after first goal
+source_discrepancy_examples.png,6,15,12,1,1,True,54,54,34,8,8,Path continues after first goal
+trajectory_progression_p10_maze14_trial02.png,1,10,14,2,1,True,90,90,34,45,12,Fixed successful 45-transition trajectory shown as ordered prefixes
+trajectory_progression_p10_maze14_trial02.png,2,10,14,2,1,True,90,90,34,45,23,Fixed successful 45-transition trajectory shown as ordered prefixes
+trajectory_progression_p10_maze14_trial02.png,3,10,14,2,1,True,90,90,34,45,45,Fixed successful 45-transition trajectory shown as ordered prefixes

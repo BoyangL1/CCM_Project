@@ -1,0 +1,19 @@
+{
+  "archives": [
+    {
+      "archive": "phase_05_memory_decay/results/memory_decay_simulation.csv.gz",
+      "archive_bytes": 17511959,
+      "archive_sha256": "7f95e4a28e62f79a60887bdf3ac3bbf2769d496dd171718bcc60397757c0946f",
+      "source": "phase_05_memory_decay/results/memory_decay_simulation.csv",
+      "source_bytes": 226274647,
+      "source_sha256": "1c530e2232416c7d556b428c55285a93f311132b783ae2d2e64ffb7aa4fcca41"
+    }
+  ],
+  "compression": {
+    "filename": "",
+    "format": "gzip",
+    "level": 9,
+    "mtime": 0
+  },
+  "version": 1
+}

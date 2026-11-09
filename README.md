@@ -1,6 +1,142 @@
-# CCM_Project
+# CCM Project — de Cothi v1 replication
 
-Project workspace for CCM.
+A reproducible Python port of the human navigation analyses in de Cothi et al. (2022), *Predictive maps in rats and humans for spatial navigation*. The original data and MATLAB source are preserved without byte changes.
 
-- `Data/`: project data.
-- `Figures/`: project figures.
+**Current result:** data, A*/EPL, and all three likelihood replications pass. A separate **Phase 3.5** now reproduces the original human-conditioned SR behavioral simulator and compares it with archived simulations. Base SR parameter recovery remains **FAIL** under its tested softmax/TD(0) protocol. Phase 05 now extends that original behavior protocol with decay in both simulated and human-history memory. Its new 2,250,000-trial experiment replaces the earlier Phase 05 results; every one of its 450,000 delta=0 paths exactly matches Phase 3.5.
+
+| Phase | Status | Main evidence |
+|---|---|---|
+| 01 — Data | PASS | 18 participants × 25 mazes × 10 trials; 4,500 trajectories |
+| 02 — A*/EPL | PASS | 2,124 state–goal distance checks; EPL for all 4,500 trials |
+| 03 — Replication | PASS | SR, MB and MF match stored action/trial likelihoods |
+| 03.5 — Original behavior | PASS within declared agreement tolerances | Original epsilon-greedy, TD(lambda=0.5), human replay; 450,000 simulated trials |
+| 04 — Recovery | FAIL | 150 synthetic datasets; α RMSE 0.3490, γ RMSE 0.2088 |
+| 05 — Memory decay | PARTIAL / EXPLORATORY; numerical PASS | Original behavior extension; 18 participants × five deltas × 100 seeds; 2,250,000 trials |
+
+## Reproduce
+
+Tested with Python 3.12.7 on Linux. Exact analysis dependencies are in `requirements.txt` and `pyproject.toml`. From this directory:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/package_results.py restore
+python scripts/fetch_original.py
+python scripts/run_all.py
+```
+
+The download requires internet only if the archive is absent. All subsequent analysis is local. The full runner orders phases 1, 2, 3, 3.5, 4, 5. Phase 05 requires original behavior validation and the explicitly implemented two-memory extension. The user authorized this new exploratory experiment after the recovery limitation was disclosed. Its delta=0 check covers every saved Phase 3.5 trajectory before publishing results. The run replaces generated results and figures only after simulation, validation and rendering succeed. Failed recovery remains visible; successful computation does not imply clinical or parameter-identifiability validation. Runtime and package versions are recorded in `data/processed/execution.json`.
+
+The complete 2,250,000-row Phase 05 trial table is published as [memory_decay_simulation.csv.gz](phase_05_memory_decay/results/memory_decay_simulation.csv.gz). Its uncompressed CSV exceeds GitHub's ordinary-file limit and is kept locally, outside Git tracking. `python scripts/package_results.py restore` restores the exact original bytes without rerunning simulations; it checks both compressed and uncompressed SHA-256 hashes in [the archive manifest](config/result_archives.json) and refuses to overwrite a different local CSV. `python scripts/package_results.py verify` checks the archive and any restored table. All trajectory NPZs, summary CSVs, figures, code and extracted original inputs are included normally. After rerunning Phase 05, use `python scripts/package_results.py pack` before publishing updated results.
+
+Run tests independently:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/ccm-matplotlib python -m pytest -q
+```
+
+All **73 tests pass**. The suite checks the numerical implementations, source likelihood reproduction, original behavior full-matrix equivalence, seed replay, decay equivalence, and prerequisite behavior. All 77 extracted originals are verified against their recorded SHA-256 hashes when the fetch script runs. Machine-readable test results are in `data/processed/test_results.xml`.
+
+For a single phase, use `python scripts/run_all.py --phase 1` (choices: 1, 2, 3, **3.5**, 4, 5); prior validation files are checked. To reproduce the original behavior comparison, run `python scripts/run_all.py --phase 3.5`; for the new decay experiment, run `python scripts/run_all.py --phase 5`. `python phase_04_recovery/src/run.py --seeds 10` regenerates the existing recovery protocol and its outputs. Recovery computation completes even when its scientific validation is FAIL; inspect `results/validation.json`. Phase 05's gate decision is saved separately as `results/gate_status.json`, so a prerequisite check cannot overwrite a completed experiment's validation report.
+
+## Data provenance and project structure
+
+Source: [Zenodo v1, DOI 10.5281/zenodo.6734981](https://doi.org/10.5281/zenodo.6734981), [GitHub tag v1](https://github.com/willdecothi/Predictive-maps-in-rats-and-humans/tree/v1), archive commit prefix `0d1d4b3`. The archive MD5 is `114cac09a20457d301d568ee91e06a20`, matching the published checksum. `data/raw/manifest.json` records SHA-256 hashes for every extracted file and the archive. Re-running the fetch script verifies existing originals and refuses to overwrite changed files.
+
+```text
+CCM_Project/
+├── README.md, requirements.txt, pyproject.toml
+├── config/                   # Initial specification and authorized decay protocol
+├── data/raw/                 # Original archive and .mat files, original subpaths
+├── data/processed/           # Normalized human data and execution metadata
+├── original_code/            # Original .m/.fig files, original subpaths
+├── ccm/                      # Shared loading, A*, and likelihood-model code
+├── scripts/                  # Verified acquisition and gated orchestration
+├── tests/                    # Source-output, numerical, and gate checks
+├── phase_01_data/            # Each phase has README, src, results, figures
+├── phase_02_epl/
+├── phase_03_replication/
+├── phase_03_5_behavior_replication/ # Separate original behavior validation
+├── phase_04_recovery/
+└── phase_05_memory_decay/     # Original-behavior decay experiment and its validation
+```
+
+The complete source archive also contains rat data; those original files are retained for provenance but this pipeline analyzes only humans. TBI/Seton, passive navigation, and YJMob100k are outside this project stage and are not used. No original-data edits or human-parameter refits are performed. The source release does not include a license declaration; provenance is preserved without assigning a new license to third-party files.
+
+## Phase 01
+
+Data loading and validation: [phase README](phase_01_data/README.md), [dataset summary](phase_01_data/results/dataset_summary.csv), [example maze](phase_01_data/figures/example_maze.png).
+
+[Expanded example gallery](phase_01_data/figures/README.md): 35 PNGs covering all 25 maze layouts and individual trajectories, success/failure examples, ten-trial sequences, all 18 participants on one maze/trial, and source discrepancies. Figures use recorded human data and have a panel-level source manifest.
+
+The human data contain 76,875 recorded transitions and 4,272 successful task labels (94.93%). Every recorded transition is legal. The audit retains 36 design/actual-start disagreements and discrepancies between task success and exact grid-goal visits. Labels are never overwritten. The fixed goal is MATLAB state 34; internal Python indices are zero-based. The SR map carries across trials and mazes in likelihood replay.
+
+## Phase 02
+
+A* and EPL computation: [phase README](phase_02_epl/README.md), [human EPL](phase_02_epl/results/human_epl.csv), [distribution](phase_02_epl/figures/epl_distribution.png), [learning curve](phase_02_epl/figures/epl_by_trial.png).
+
+Trial-specific comparisons: [all ten distributions](phase_02_epl/figures/epl_distribution_by_trial.png), [near-zero detail](phase_02_epl/figures/epl_distribution_near_zero_by_trial.png), and [concentration summary](phase_02_epl/figures/epl_concentration_by_trial.png). Ten separate `epl_distribution_trial_01.png`–`10.png` figures use identical axes and bins. The right tail shrinks overall, but exact-zero concentration is not monotonic across trial positions.
+
+EPL is recorded transitions minus shortest-route transitions from the actual start. The original A* returns node counts; subtracting nodes or edges gives identical EPL when used consistently. Source logic is checked against a separate array translation and independent BFS. MATLAB/Octave is unavailable, so direct execution of the MATLAB A* is not claimed. All 4,500 rows are retained, including 244 paths that never reach the grid goal. Their arithmetic EPL is flagged as censored; 21 values are negative and are not interpreted as efficient completed routes.
+
+## Phase 03
+
+SR / MB / MF replication: [phase README](phase_03_replication/README.md), [comparison figure](phase_03_replication/figures/model_replication.png).
+
+| Model | Original total LL | Python total LL |
+|---|---:|---:|
+| SR | −83,151.16447658 | −83,151.16444458 |
+| MB | −83,733.60361680 | −83,733.60361680 |
+| MF | −85,081.54189215 | −85,081.54189214 |
+
+All three pass total, participant/trial, and action-level checks at original fitted parameters. Each scores 75,554 actions, stopping at first grid-goal arrival. The original per-action saved outputs supply the MATLAB oracle. The ranking is SR > MB > MF. Source quirks, necessary port corrections, map carry-over, and numerical tolerances are documented in the phase README.
+
+## Phase 3.5
+
+Original human-conditioned behavior: [phase README](phase_03_5_behavior_replication/README.md), [source audit](phase_03_5_behavior_replication/source_audit.md), [validation](phase_03_5_behavior_replication/results/validation.json), [success vs trial](phase_03_5_behavior_replication/figures/success_by_trial.png), [EPL vs trial](phase_03_5_behavior_replication/figures/epl_by_trial.png), [participant comparison](phase_03_5_behavior_replication/figures/participant_success.png).
+
+This protocol is distinct from likelihood evaluation: epsilon-greedy choices with epsilon 0.10→0.01, accumulating traces with lambda=0.5, and a separate SR representation updated from complete real human paths. Simulated learning carries within a maze; each new maze starts from the representation learned from prior human mazes. It therefore tests human-history-conditioned behavior, not fully autonomous learning from an empty map.
+
+The original saved benchmark has **75.66%** overall success and **62.43%→92.80%** success from trial 1 to 10. The Python replication achieves **75.46%** overall and **62.52%→92.42%**, passing all predeclared agreement tolerances. Mean observed EPL is 13.6520 versus 13.4236 in the archive. These remaining differences exceed the narrow Monte Carlo intervals; passing the engineering thresholds does not establish identical distributions. The Python run holds published alpha/gamma estimates fixed and generates 18×100×25×10=450,000 trials. Original RNG seeds are unavailable: numerical source checks and predeclared aggregate agreement criteria replace claims of exact stochastic trajectory reproduction. Inverse rounding can affect exact greedy tie-breaking. Agreement tolerances and conditional Monte Carlo intervals are explicitly recorded.
+
+Likelihood replication, behavior replication and parameter recovery are three different validations. Passing one does not imply passing the others. Phase 3.5 does not overwrite Phase 04's failed recovery; positive decay values are evaluated separately in Phase 05.
+
+## Phase 04
+
+Base SR parameter recovery: [phase README](phase_04_recovery/README.md), [recovery table](phase_04_recovery/results/sr_parameter_recovery.csv), [α plot](phase_04_recovery/figures/alpha_recovery.png), [γ plot](phase_04_recovery/figures/gamma_recovery.png), [likelihood surfaces](phase_04_recovery/figures/likelihood_surfaces.png).
+
+Real-human fitted parameters are displayed separately: [18-participant overview](phase_04_recovery/figures/human_sr_fitted_parameters_by_participant.png), [individual figures](phase_04_recovery/figures/human_participant_fits/README.md), and [source-precision fitted values](phase_04_recovery/results/human_sr_fitted_parameters.csv). These are the published `alpha_hat` and `gamma_hat` estimates from actual behavior, not known human ground truth or the manually specified generating values in synthetic recovery.
+
+Five α values × three γ values × ten seeds generate 150 complete synthetic datasets, each with 250 trials; four optimizer starts yield 600 fits. All selected fits converge and independent gradient/full-matrix checks pass. Nevertheless, 13/15 parameter cells fail declared recovery criteria: pooled α RMSE **0.3490**, γ RMSE **0.2088**. This is failure under the tested finite-sample protocol, not proof of global nonidentifiability.
+
+The likelihood-consistent generator uses softmax inverse temperature 1 and TD(0), matching the fitted objective. It yields only **4.85%** success with the 45-transition cap and is therefore not a validated healthy behavioral baseline. The source's separate behavioral simulator uses epsilon-greedy choices, eligibility traces, and human-history replay; silently substituting it would mismatch generator and fitted likelihood. Original human α estimates also place 6/18 participants near the upper bound. These issues must be resolved before an impairment parameter is interpreted.
+
+## Phase 05
+
+Original-behavior SR memory decay: [phase README](phase_05_memory_decay/README.md), [validation](phase_05_memory_decay/results/validation.json), [prerequisite decision](phase_05_memory_decay/results/gate_status.json).
+
+The current experiment replaces the previous Phase 05 data, plots and report. Its baseline is the replicated **epsilon-greedy / TD(lambda=0.5) / human-history replay** protocol from Phase 3.5. Each of the 18 participants keeps their original fitted alpha/gamma. Only delta varies over **0, 0.1, 0.25, 0.5, 0.75**, with **100 matched seed cohorts**, 25 mazes and ten trials: **2,250,000 simulated trial records**.
+
+After each simulated trial, `M ← (1 − delta) M + delta M0`. After its full human replay, the separate `old_M` receives the same operation once. At a maze boundary, simulated memory resets to the resulting human-history memory, as in the source protocol. Applying decay to both representations retains its effect across maze boundaries. The unchanged human paths are external conditioning data; this is not fully autonomous learning under impairment. Only maze 1, trial 1 is identical across delta values before any decay. The plotted trial-1 mean pools all 25 mazes, whose later starts already inherit different decayed histories.
+
+All **450,000 delta=0 trajectories match Phase 3.5 exactly**, including all participant fits, seeds and maze/trial positions. The nonzero extension also passes independent full-matrix oracle tests. Original source files and the Phase 04 validation remain unchanged. The [independent output audit](phase_05_memory_decay/results/artifact_audit.json) verifies all serialized paths and CSV rows, recomputes shortest distances with BFS and slopes with closed-form OLS, and checks summary intervals and provenance. Re-run it with `python phase_05_memory_decay/src/audit_outputs.py`.
+
+For a fresh clone, run `python scripts/package_results.py restore` before this audit so that the full trial CSV is available at its recorded path.
+
+- [Main figure 1: EPL versus trial](phase_05_memory_decay/figures/epl_by_trial_and_decay.png).
+- [Main figure 2: Learning slope versus delta](phase_05_memory_decay/figures/learning_slope_vs_decay.png).
+- [Success versus trial](phase_05_memory_decay/figures/success_by_trial_and_decay.png).
+- [Overall success versus delta](phase_05_memory_decay/figures/success_rate_vs_decay.png).
+
+| Delta | Mean observed EPL | EPL slope | Goal-reaching rate |
+|---|---:|---:|---:|
+| 0 | 13.6520 | -1.44411 | 75.46% |
+| 0.1 | 10.3145 | -0.91740 | 86.10% |
+| 0.25 | 10.4381 | -0.54299 | 86.25% |
+| 0.5 | 11.8087 | -0.32928 | 82.92% |
+| 0.75 | 13.7688 | -0.05452 | 77.47% |
+
+EPL slopes move monotonically toward zero as delta increases, but **overall navigation does not worsen monotonically**. Every positive delta has higher overall success than delta=0, and delta=0.1–0.5 has lower mean EPL. At delta=0.75, EPL is slightly higher than baseline and success remains about two percentage points higher. Curve flattening therefore does not, by itself, establish a general navigation deficit.
+
+The operator returns memory toward an informed pretrained prior rather than erasing it to zero; this can help some aspects of performance while reducing across-trial improvement. Start locations and epsilon also change across trials. The cap-only arithmetic slope remains −0.6635 transitions/trial. Interpret observed EPL alongside success and censoring, and distinguish this conditional simulation from a clinical or population claim. Intervals in the figures and tables quantify Monte Carlo variation over the 100 fixed-design seed cohorts. Phase 04 remains **FAIL** under its separate recovery protocol.

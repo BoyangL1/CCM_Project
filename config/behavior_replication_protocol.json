@@ -1,0 +1,25 @@
+{
+  "baseline_protocol": "original_behavior_sr_td",
+  "population": "18 original human participants; source human branch selected explicitly",
+  "replicates_per_participant": 100,
+  "seed_rule": "participant_id * 100000 + replicate; replicate = 0..99",
+  "max_steps": 45,
+  "epsilon_initial": 0.11,
+  "epsilon_decrement_before_each_trial": 0.01,
+  "trace_lambda": 0.5,
+  "policy": "epsilon-greedy; uniform legal-action exploration and uniform exact-max ties",
+  "initialization": "scipy.linalg.inv(I - gamma * original_train_T), goal column",
+  "human_replay": "All original human transitions, including post-goal movements; separate old_M with per-trial eligibility reset",
+  "simulated_carry_over": "Across the ten trials within a maze; each maze resets to human-replayed old_M from all preceding mazes",
+  "parameters": "Unchanged published human SR alpha and gamma estimates",
+  "reference": "data/raw/Modelling/SR/human_SR.mat; participant blocks of 100 confirmed by original human analysis code",
+  "reference_rng": "Not provided by archive; distribution comparison, not bitwise stochastic replication",
+  "comparison_thresholds": {
+    "overall_success_absolute_gap": 0.02,
+    "maximum_trial_success_absolute_gap": 0.03,
+    "mean_observed_epl_absolute_gap_edges": 1.0,
+    "maximum_participant_success_absolute_gap": 0.05
+  },
+  "threshold_declaration": "Set before running this Python behavior replication; pragmatic agreement tolerances, not equivalence-test significance levels",
+  "uncertainty": "95% t Monte Carlo intervals over 100 independent cohorts, each containing all 18 fixed participants and 25 mazes; archived replicate indices define equivalent fixed-design cohorts"
+}

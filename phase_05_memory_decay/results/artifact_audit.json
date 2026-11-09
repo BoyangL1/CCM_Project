@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "baseline_protocol": "original_behavior_sr_td",
+  "decay_protocol": "sr_behavior_two_memory_decay_v1",
+  "serialized_cases_checked": 9000,
+  "serialized_trajectories_checked": 2250000,
+  "csv_rows_checked": 2250000,
+  "zero_decay_phase35_paths_exactly_matched": 450000,
+  "legal_transitions_starts_goal_stopping_and_padding": "PASS",
+  "fixed_source_parameters_rng_seeds_and_case_ids": "PASS",
+  "csv_fields_exactly_match_npz_and_independent_bfs": "PASS",
+  "csv_float_reader": "pandas.read_csv(float_precision=\"round_trip\")",
+  "cohort_means_ols_slopes_paired_changes_and_mc_intervals": "PASS",
+  "source_implementation_and_upstream_hashes": "PASS",
+  "verified_hash_counts": {
+    "original_file_sha256": 77,
+    "implementation_sha256": 5,
+    "upstream_sha256": 4
+  },
+  "figure_files_verified": 8,
+  "scientific_validation_status": "PARTIAL",
+  "scope": "Persisted artifact consistency; does not change the exploratory scientific status.",
+  "recomputed_results": [
+    {
+      "delta": 0.0,
+      "mean_epl": 13.652037777777775,
+      "mean_learning_slope": -1.4441084175084173,
+      "success_rate": 0.754628888888889
+    },
+    {
+      "delta": 0.1,
+      "mean_epl": 10.314464444444443,
+      "mean_learning_slope": -0.9174035016835016,
+      "success_rate": 0.8609622222222222
+    },
+    {
+      "delta": 0.25,
+      "mean_epl": 10.438104444444443,
+      "mean_learning_slope": -0.542989494949495,
+      "success_rate": 0.8624955555555556
+    },
+    {
+      "delta": 0.5,
+      "mean_epl": 11.808733333333333,
+      "mean_learning_slope": -0.3292802693602694,
+      "success_rate": 0.8291977777777778
+    },
+    {
+      "delta": 0.75,
+      "mean_epl": 13.768826666666666,
+      "mean_learning_slope": -0.054523636363636385,
+      "success_rate": 0.7746844444444444
+    }
+  ],
+  "audit_script_sha256": "1a61b0868cc76ad9b1c31dab969d6a94821af988d6328e988a0d497ca7516b0e"
+}

@@ -1,0 +1,472 @@
+{
+  "doi": "10.5281/zenodo.6734981",
+  "version": "v1",
+  "commit_prefix": "0d1d4b3",
+  "url": "https://zenodo.org/records/6734981/files/willdecothi/Predictive-maps-in-rats-and-humans-v1.zip?download=1",
+  "archive_md5": "114cac09a20457d301d568ee91e06a20",
+  "archive_sha256": "a516ea64206f08367fb02d31464b0b9c46436565f1f085a3493d44172514fac4",
+  "files": [
+    {
+      "path": "original_code/Analyses/Humans/DiffusionAnalysis.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/DiffusionAnalysis.m",
+      "bytes": 1199,
+      "sha256": "0ca7c59c8e58b44946e145b9f7d217e8ebeb9593a42b2c3f182ed814b4eb2db5"
+    },
+    {
+      "path": "original_code/Analyses/Humans/LikelihoodAnalysis_individuals.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/LikelihoodAnalysis_individuals.m",
+      "bytes": 2076,
+      "sha256": "e1e6682d0e984a8a006de8a962a6ac501bca4cd75cf8a5a20028e3683202e00a"
+    },
+    {
+      "path": "data/raw/Analyses/Humans/MB.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/MB.mat",
+      "bytes": 4922954,
+      "sha256": "c66159cba881392eb4e2e4329478e27e3cc30ffd855795e999408294931fa57c"
+    },
+    {
+      "path": "original_code/Analyses/Humans/MahalanobisAnalyses.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/MahalanobisAnalyses.m",
+      "bytes": 1952,
+      "sha256": "19551c8b490b8e95a6a061d291a0b8f1739ab9607d1c9df94133617d1821b700"
+    },
+    {
+      "path": "data/raw/Analyses/Humans/Q.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/Q.mat",
+      "bytes": 4380385,
+      "sha256": "4b0936ad4e240f99dbd560d92da0aadddd1d81ca5fe95a63beb3e301cc032cd4"
+    },
+    {
+      "path": "data/raw/Analyses/Humans/SR.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/SR.mat",
+      "bytes": 9365587,
+      "sha256": "8613c496fbe3a899994cb093aba75bda603d9ac5bf66977907a60b288564107b"
+    },
+    {
+      "path": "original_code/Analyses/Humans/SuccessAnalysis_individuals.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/SuccessAnalysis_individuals.m",
+      "bytes": 2776,
+      "sha256": "21a12e2b936f11364963bb9cb8a0900c0daa2c4dffac6c1be9f9fe4844f923e9"
+    },
+    {
+      "path": "data/raw/Analyses/Humans/humans.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/humans.mat",
+      "bytes": 96885,
+      "sha256": "8e0dbecc579cf1e34b0db33c84afdbe39f8e0c8e4722c7b97ffe16139f0f4ab1"
+    },
+    {
+      "path": "data/raw/Analyses/Humans/likelihoods_RW.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/likelihoods_RW.mat",
+      "bytes": 64787,
+      "sha256": "b1a1698d8ed0e99d1f6117b6d475ebdd101965b74e3c0c200b728badbd630c34"
+    },
+    {
+      "path": "data/raw/Analyses/Humans/likelihoods_individuals.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/likelihoods_individuals.mat",
+      "bytes": 1740061,
+      "sha256": "3074edfffb5f04c15294087f5b86d812ea17ebec4118474bb7ba7b7c8452934d"
+    },
+    {
+      "path": "original_code/Analyses/Humans/pd_similarity.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/pd_similarity.m",
+      "bytes": 738,
+      "sha256": "e5f7f90be4a2f85f84b2775c2303243545b7b18119b2a15eababcc6b57fd1e94"
+    },
+    {
+      "path": "data/raw/Analyses/Humans/rat.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/rat.mat",
+      "bytes": 70504,
+      "sha256": "238fb760cc621cbfc47d8dcbefecdbd36fe555a7b9bcfd662026284da09214bd"
+    },
+    {
+      "path": "original_code/Analyses/Humans/trajectory_similarity_analysis.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/trajectory_similarity_analysis.m",
+      "bytes": 1283,
+      "sha256": "f50b73b9145bc88915e0b71751096112c2fb628ff2606407bf412d9ad486edfd"
+    },
+    {
+      "path": "data/raw/Analyses/Humans/trajectory_similarity_analysis.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/trajectory_similarity_analysis.mat",
+      "bytes": 23724262,
+      "sha256": "90670a07b0a9995c83a0573201ea71315766801d97dc06cb57fb23cf74423f64"
+    },
+    {
+      "path": "original_code/Analyses/Humans/trajectory_similarity_analysis_results.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/trajectory_similarity_analysis_results.m",
+      "bytes": 1620,
+      "sha256": "2daa2644b8a9b1e6c487378afdfe5213943dbd7e18cf3d70993200f6c0e3f9cb"
+    },
+    {
+      "path": "original_code/Analyses/Humans/tsne.fig",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/tsne.fig",
+      "bytes": 399251,
+      "sha256": "c1f24559a46986d79a8b07450d22df56f5631d18ec03a0750efa8e3686f8cc13"
+    },
+    {
+      "path": "original_code/Analyses/Humans/tsne_embed_w_rats.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Humans/tsne_embed_w_rats.m",
+      "bytes": 1006,
+      "sha256": "3c181db98bc5285d84d0b70919cbd138deb7defaf53dc8d11374ea662b9b6f08"
+    },
+    {
+      "path": "original_code/Analyses/Rats/DiffusionAnalysis.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/DiffusionAnalysis.m",
+      "bytes": 1207,
+      "sha256": "426e7a724ec0d94d54a105b5c7b00e33c1257b3f486b5e1b454c685720c3d006"
+    },
+    {
+      "path": "original_code/Analyses/Rats/LikelihoodAnalysis_individuals.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/LikelihoodAnalysis_individuals.m",
+      "bytes": 2936,
+      "sha256": "27d25664ac736cbbd869e4b46d8e1e262c73fc6be8e52842215113b883cf57d5"
+    },
+    {
+      "path": "data/raw/Analyses/Rats/MB.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/MB.mat",
+      "bytes": 2541880,
+      "sha256": "5401f27983e8ed39cc0d7461751fd00cfe5feb3c4a8618d2e3ba54f7b66e14e1"
+    },
+    {
+      "path": "original_code/Analyses/Rats/MahalanobisAnalyses.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/MahalanobisAnalyses.m",
+      "bytes": 1875,
+      "sha256": "26a5b3d5a5de95d0fe8dbf3472621e7521693be8b2c06dc132007236e2a934d3"
+    },
+    {
+      "path": "data/raw/Analyses/Rats/Q.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/Q.mat",
+      "bytes": 2243878,
+      "sha256": "0537c7ada3a210d6c5664852be727b8865d5bed9a941fdd3f675fc4e1ac165ce"
+    },
+    {
+      "path": "data/raw/Analyses/Rats/SR.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/SR.mat",
+      "bytes": 4455021,
+      "sha256": "c3c6cf8e8cdee84a223b6a2afce9c5083766bd6ae7d97c58f67023694a496482"
+    },
+    {
+      "path": "original_code/Analyses/Rats/SuccessAnalysis_individuals.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/SuccessAnalysis_individuals.m",
+      "bytes": 3153,
+      "sha256": "3c2d9e18e74d09ee366e33c131451b2a3cca443365b7d8b5dd2bb8363c45c252"
+    },
+    {
+      "path": "data/raw/Analyses/Rats/humans.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/humans.mat",
+      "bytes": 96885,
+      "sha256": "7d7576e6fe09fda38b1bbc5c2fad2bd8c08ae4ee70ffa9d23facb4e0e0829639"
+    },
+    {
+      "path": "data/raw/Analyses/Rats/likelihoods_RW.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/likelihoods_RW.mat",
+      "bytes": 50645,
+      "sha256": "bdf0db4674b19064d7771c35df619c4fea07e5385e86db5073cdfb7d9ed346ec"
+    },
+    {
+      "path": "data/raw/Analyses/Rats/likelihoods_individuals.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/likelihoods_individuals.mat",
+      "bytes": 998165,
+      "sha256": "420b80ec1038bdc14cb37b28ba1aeb9058ab1502d98bdf0ffed10f8cd4917df0"
+    },
+    {
+      "path": "original_code/Analyses/Rats/pd_similarity.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/pd_similarity.m",
+      "bytes": 738,
+      "sha256": "e5f7f90be4a2f85f84b2775c2303243545b7b18119b2a15eababcc6b57fd1e94"
+    },
+    {
+      "path": "data/raw/Analyses/Rats/rat.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/rat.mat",
+      "bytes": 70504,
+      "sha256": "b741da93b59af980196f9d4b4717bcba1a92db4c538831c06581e06dc145d67a"
+    },
+    {
+      "path": "original_code/Analyses/Rats/trajectory_similarity_analysis.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/trajectory_similarity_analysis.m",
+      "bytes": 1337,
+      "sha256": "dbf83e1074f674f43eb01328c11d1b91bbaba5f8ccf0d5ed55a1586bc045aa20"
+    },
+    {
+      "path": "data/raw/Analyses/Rats/trajectory_similarity_analysis.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/trajectory_similarity_analysis.mat",
+      "bytes": 11771914,
+      "sha256": "adfae9a4e430f8ad492eeb9e11d09343f97c591dc5cc8c6e8c09540a36dd5f2e"
+    },
+    {
+      "path": "original_code/Analyses/Rats/trajectory_similarity_anlaysis_results.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Analyses/Rats/trajectory_similarity_anlaysis_results.m",
+      "bytes": 1609,
+      "sha256": "dae63bec086f9920f585ead4b1ebae3df7f6cb56527b6c5849ca31f381a70655"
+    },
+    {
+      "path": "original_code/Modelling/Model-based/MB_lik.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/MB_lik.m",
+      "bytes": 1373,
+      "sha256": "c7d6b1d8316f316e6ce2d67372535e28faeb5be469265d74171e1f16b1b19902"
+    },
+    {
+      "path": "original_code/Modelling/Model-based/MB_lik_individuals.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/MB_lik_individuals.m",
+      "bytes": 450,
+      "sha256": "74b7f108bbeef761f84e0d904f5b5cab5663a524d7bf6457211ea84796201edd"
+    },
+    {
+      "path": "original_code/Modelling/Model-based/MB_planning.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/MB_planning.m",
+      "bytes": 778,
+      "sha256": "24b5692d7994fba0b80fa1aba4f15ea8354eb9213d47aaf4a978694004b6715b"
+    },
+    {
+      "path": "original_code/Modelling/Model-based/ModelBased.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/ModelBased.m",
+      "bytes": 3317,
+      "sha256": "9384c2d9f9cd564a9fe5aac2ca5d6bdc89a6ff0cfa97f3b60dfac5a9f9872c7f"
+    },
+    {
+      "path": "original_code/Modelling/Model-based/SoftmaxMB.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/SoftmaxMB.m",
+      "bytes": 779,
+      "sha256": "40c9e1b180e53a4c5f3a0bd507a889c900786743fb488d4b8b09a6492bbaa6b0"
+    },
+    {
+      "path": "data/raw/Modelling/Model-based/human_MB.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/human_MB.mat",
+      "bytes": 2450742,
+      "sha256": "bbd2ad8542374eefbb84aa2be17ff296ad8dd336988c8d4da6ef37f4c6f50b1e"
+    },
+    {
+      "path": "data/raw/Modelling/Model-based/human_params.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/human_params.mat",
+      "bytes": 335,
+      "sha256": "b081ead9ee79c723fe3dd808fc7876593bc329f715aab15b5037d8edb6b32f30"
+    },
+    {
+      "path": "data/raw/Modelling/Model-based/rat_MB.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/rat_MB.mat",
+      "bytes": 1236767,
+      "sha256": "d195edbd84013023a242f2f6e7b36d8e04474f2344f85bd2390d1eab406fe631"
+    },
+    {
+      "path": "data/raw/Modelling/Model-based/rat_params.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/rat_params.mat",
+      "bytes": 259,
+      "sha256": "086b8ba2878084e66eb643e35a47079d092210680552719e68c2bae64ee4dcaa"
+    },
+    {
+      "path": "original_code/Modelling/Model-based/update_bliefs.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-based/update_bliefs.m",
+      "bytes": 383,
+      "sha256": "24912d304ca745cc17e39702b508cf56bdd4ef00bc5cb8c5f9988446de4897b2"
+    },
+    {
+      "path": "original_code/Modelling/Model-free/GreedyChoose.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/GreedyChoose.m",
+      "bytes": 476,
+      "sha256": "f1d640475d1615f95e16de7ed7323ad20205f0c758f68bc0bcd927b0365573ae"
+    },
+    {
+      "path": "data/raw/Modelling/Model-free/PreQ.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/PreQ.mat",
+      "bytes": 381,
+      "sha256": "836c1c161bc3d87fdd44d0ececa61aafb0b7c0bee90d2bf9cdd48f98f6bdb02a"
+    },
+    {
+      "path": "original_code/Modelling/Model-free/Q_Learning.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/Q_Learning.m",
+      "bytes": 4044,
+      "sha256": "d6ab98b63e1df73377e1f3ab8ef66b5cb2f018a72a08d5b60471db4e07b5c52a"
+    },
+    {
+      "path": "original_code/Modelling/Model-free/Q_lik.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/Q_lik.m",
+      "bytes": 1401,
+      "sha256": "5f39efd71a9f0e466052dc1e663145d277906a84d35b10aa499139028432dced"
+    },
+    {
+      "path": "original_code/Modelling/Model-free/Q_lik_individuals.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/Q_lik_individuals.m",
+      "bytes": 466,
+      "sha256": "63e3bd523ffb22386d561ab126a9e2cc230d32256ed293290a07824808d01c2c"
+    },
+    {
+      "path": "original_code/Modelling/Model-free/Q_trace_update.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/Q_trace_update.m",
+      "bytes": 296,
+      "sha256": "fa226d2555f11225ecd1e6614c856c05c5c99b0557f61c41deb4fe39c689af75"
+    },
+    {
+      "path": "original_code/Modelling/Model-free/Q_update.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/Q_update.m",
+      "bytes": 303,
+      "sha256": "f3319978d5ba2fdf38d8b92fcee0a0990693b77b9e9b145dfa32884f83f2fe55"
+    },
+    {
+      "path": "original_code/Modelling/Model-free/SoftmaxLikeQ.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/SoftmaxLikeQ.m",
+      "bytes": 576,
+      "sha256": "50899974cea3db52cd578e10f1e6886cd78d5f5f46f583eadd8af11b598fe430"
+    },
+    {
+      "path": "data/raw/Modelling/Model-free/human_Q.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/human_Q.mat",
+      "bytes": 2688752,
+      "sha256": "aafb68866845b4d6886137e6bbca32cd17fd5cdfb247e3cba4a64788ee2d37f5"
+    },
+    {
+      "path": "data/raw/Modelling/Model-free/human_params.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/human_params.mat",
+      "bytes": 494,
+      "sha256": "acea54517897a737e3881b9ba3e2ee60092a03b95807bcf48fc789dade979747"
+    },
+    {
+      "path": "data/raw/Modelling/Model-free/rat_Q.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/rat_Q.mat",
+      "bytes": 1372245,
+      "sha256": "bf412513b212dcf80353f062bd367fec60f58e59a00a5f273b6624cb41ce5fff"
+    },
+    {
+      "path": "data/raw/Modelling/Model-free/rat_params.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/Model-free/rat_params.mat",
+      "bytes": 338,
+      "sha256": "746fa0823c108d982e1dab9340ecc1126ced5efd5403e71955566c07c5ccd251"
+    },
+    {
+      "path": "original_code/Modelling/SR/GreedyChoose.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/GreedyChoose.m",
+      "bytes": 476,
+      "sha256": "f1d640475d1615f95e16de7ed7323ad20205f0c758f68bc0bcd927b0365573ae"
+    },
+    {
+      "path": "original_code/Modelling/SR/SR_TD.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/SR_TD.m",
+      "bytes": 3806,
+      "sha256": "94fda4a693aac88f44065b0aaec5a3e9e1dbb726afcc543131e8d304b099f1e5"
+    },
+    {
+      "path": "original_code/Modelling/SR/SR_lik.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/SR_lik.m",
+      "bytes": 1553,
+      "sha256": "6d83b36c10558a5d31ff6cad596ae2a8daf5a8fdaadbd48b0ef452761266f5fb"
+    },
+    {
+      "path": "original_code/Modelling/SR/SR_lik_individuals.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/SR_lik_individuals.m",
+      "bytes": 467,
+      "sha256": "0ca1d4b1748c05056094efa6f09dfcfc9905929a008adb8f4618a2b1878d13ea"
+    },
+    {
+      "path": "original_code/Modelling/SR/SoftmaxLike.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/SoftmaxLike.m",
+      "bytes": 456,
+      "sha256": "2a1f59118109075401363577aafb933b1de2e8f9fe17eebbe09e58a1028332b2"
+    },
+    {
+      "path": "original_code/Modelling/SR/TD_trace_update.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/TD_trace_update.m",
+      "bytes": 247,
+      "sha256": "21c4db1baea362677618bdf9d50ff86b3d7025eed80b260795a405eadb67fce8"
+    },
+    {
+      "path": "original_code/Modelling/SR/TD_update.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/TD_update.m",
+      "bytes": 262,
+      "sha256": "15b21af50cef9fd5a6566d7f624b677120362d78c71ebcd55eb49bc9f0b9e452"
+    },
+    {
+      "path": "data/raw/Modelling/SR/human_SR.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/human_SR.mat",
+      "bytes": 4925048,
+      "sha256": "9c8e9c7a6082747199e40338c7de2906a422f66b4a046905f50b8a8ebbef4d15"
+    },
+    {
+      "path": "data/raw/Modelling/SR/human_params.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/human_params.mat",
+      "bytes": 485,
+      "sha256": "db74723ce5aea8b54ad8290fbc42584f8938ef58cce9f594924e97ab48e292ef"
+    },
+    {
+      "path": "data/raw/Modelling/SR/rat_SR.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/rat_SR.mat",
+      "bytes": 2292376,
+      "sha256": "17f1b73a49430fede9a62e0344335bc1cacb7058b1e428d052387ac01707ad01"
+    },
+    {
+      "path": "data/raw/Modelling/SR/rat_params.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/rat_params.mat",
+      "bytes": 337,
+      "sha256": "4a0803129108ced07acaeb7dc7e2a14e0f5f66429525f31fffae364ae3298b8a"
+    },
+    {
+      "path": "data/raw/Modelling/SR/train_T.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Modelling/SR/train_T.mat",
+      "bytes": 895,
+      "sha256": "bf3899b492869a7159826f993293388bacc9b8df6052bcfc21deee9e04824ede"
+    },
+    {
+      "path": "original_code/Standard Functions (add to path)/ASTARPATH.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/ASTARPATH.m",
+      "bytes": 5113,
+      "sha256": "48a2325102e21ce5e459204315025c1d67a7a9dabc3ef018e30fd3b160f1ca4a"
+    },
+    {
+      "path": "original_code/Standard Functions (add to path)/action2state.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/action2state.m",
+      "bytes": 593,
+      "sha256": "2541cd09ff36e925997b33e630a4cf0ce3adb32ff627d9ca267522ecba801882"
+    },
+    {
+      "path": "original_code/Standard Functions (add to path)/brewermap.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/brewermap.m",
+      "bytes": 21897,
+      "sha256": "281ea6e031aa5fab9764f4f657805df2f21e6d77620e1deb231374cbdcfa9cc7"
+    },
+    {
+      "path": "original_code/Standard Functions (add to path)/circ_mean.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/circ_mean.m",
+      "bytes": 1376,
+      "sha256": "4bc39cd6a1fc2eb064b6be9f40a75534767d08447dadbca7ef49d4f29844a0f1"
+    },
+    {
+      "path": "original_code/Standard Functions (add to path)/coords2state.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/coords2state.m",
+      "bytes": 195,
+      "sha256": "e50d313c57cfc5beabc797b6d74da17d4b09952b0c32912bca5757865c6172e7"
+    },
+    {
+      "path": "data/raw/Standard Functions (add to path)/humans.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/humans.mat",
+      "bytes": 46083,
+      "sha256": "e1292f926addc01f3474aea62e3db7361ea4e56f9e6a0127cc6fdabca05a00ec"
+    },
+    {
+      "path": "original_code/Standard Functions (add to path)/map2allowed.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/map2allowed.m",
+      "bytes": 712,
+      "sha256": "5adbeca0e25ee748879037a0b5229a5996329e56b0e8036b6e85ce5ef6970492"
+    },
+    {
+      "path": "data/raw/Standard Functions (add to path)/mazes.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/mazes.mat",
+      "bytes": 925,
+      "sha256": "7794b3e90a85c9b4b4db805a5c813b76970448903258041b605999ccfa4ccbdd"
+    },
+    {
+      "path": "data/raw/Standard Functions (add to path)/rat.mat",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/rat.mat",
+      "bytes": 36671,
+      "sha256": "14dca51222c483f99d9f8a0ea8a6f517282632484a53fbf98f1913eab05fb460"
+    },
+    {
+      "path": "original_code/Standard Functions (add to path)/state2action.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/state2action.m",
+      "bytes": 527,
+      "sha256": "273703b5e9ef865b3860178b82fb61cea11e397eaa0a8850e5f9a172d1597ea8"
+    },
+    {
+      "path": "original_code/Standard Functions (add to path)/state2coords.m",
+      "archive_path": "willdecothi-Predictive-maps-in-rats-and-humans-0d1d4b3/Standard Functions (add to path)/state2coords.m",
+      "bytes": 212,
+      "sha256": "95e7f1db350b91ede95318d4b66e81d61e83eaff1d7c212635c39b7f9fc320c7"
+    }
+  ]
+}

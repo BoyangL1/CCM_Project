@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "baseline_protocol": "original_behavior_sr_td",
+  "validation_scope": "Source-protocol numerical checks and stochastic aggregate agreement; not MATLAB bitwise trajectory replication",
+  "participants": 18,
+  "replicates_per_participant": 100,
+  "simulated_trials": 450000,
+  "original_files_verified": 77,
+  "original_paths_audited": 450000,
+  "simulated_paths_audited": 450000,
+  "all_paths_legal": true,
+  "archived_success_labels_match_goal_arrival": true,
+  "fixed_published_parameters": true,
+  "full_matrix_replay": {
+    "status": "PASS",
+    "human_transitions_checked": 76875,
+    "participant_maze_snapshots_checked": 450,
+    "maximum_goal_column_absolute_error": 0.0,
+    "tolerance": 1e-12
+  },
+  "archived_original": {
+    "success_rate": 0.7565777777777778,
+    "success_mc_ci95": [
+      0.7558639761856272,
+      0.7572915793699284
+    ],
+    "mean_observed_epl": 13.423617777777778,
+    "epl_mc_ci95": [
+      13.4027005547408,
+      13.444535000814756
+    ],
+    "completed_mean_epl": 7.449274510955766,
+    "mean_path_length": 26.067617777777777,
+    "censored_rate": 0.2434222222222222,
+    "trial_1_success": 0.6242888888888889,
+    "trial_10_success": 0.9279555555555554
+  },
+  "python_replication": {
+    "success_rate": 0.754628888888889,
+    "success_mc_ci95": [
+      0.753822047013499,
+      0.7554357307642791
+    ],
+    "mean_observed_epl": 13.652037777777775,
+    "epl_mc_ci95": [
+      13.632632250796169,
+      13.67144330475938
+    ],
+    "completed_mean_epl": 7.695243872632022,
+    "mean_path_length": 26.296037777777777,
+    "censored_rate": 0.2453711111111111,
+    "trial_1_success": 0.6251555555555555,
+    "trial_10_success": 0.9241555555555556
+  },
+  "agreement_checks": {
+    "overall_success_absolute_gap": {
+      "absolute_gap": 0.0019488888888887779,
+      "tolerance": 0.02,
+      "status": "PASS"
+    },
+    "maximum_trial_success_absolute_gap": {
+      "absolute_gap": 0.004311111111110932,
+      "tolerance": 0.03,
+      "status": "PASS"
+    },
+    "mean_observed_epl_absolute_gap_edges": {
+      "absolute_gap": 0.2284199999999963,
+      "tolerance": 1.0,
+      "status": "PASS"
+    },
+    "maximum_participant_success_absolute_gap": {
+      "absolute_gap": 0.01647999999999994,
+      "tolerance": 0.05,
+      "status": "PASS"
+    }
+  },
+  "monte_carlo_interval_overlap": {
+    "overall_success": false,
+    "mean_observed_epl": false
+  },
+  "elapsed_seconds": 43.47691037878394,
+  "phase_04_recovery_status": "FAIL",
+  "new_memory_decay_simulation_executed": false
+}

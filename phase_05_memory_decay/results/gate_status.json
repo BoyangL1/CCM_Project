@@ -1,0 +1,12 @@
+{
+  "allowed_to_run": true,
+  "execution_status": "READY_EXPLORATORY",
+  "sr_replication_passed": true,
+  "recovery_passed": false,
+  "recovery_status": "FAIL",
+  "behavior_replication_passed": true,
+  "baseline_protocol_matches": true,
+  "protocol_implemented": true,
+  "exploratory_authorized": true,
+  "reason": "Original behavior baseline passed; the user authorized this exploratory extension. Delta=0 is checked against every saved Phase 3.5 trajectory before publication."
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "serialized_trajectories_checked": 450000,
+  "node_counts_and_terminal_success_match_csv": true,
+  "fixed_parameters_and_rng_seeds_match_csv": true,
+  "csv_float_reader": "pandas.read_csv(float_precision=round_trip) preserves exact saved fitted floats",
+  "epl_arithmetic_and_trial_summaries_match_csv": true,
+  "source_and_implementation_hashes_match": true,
+  "figure_files_verified": 6,
+  "test_count": 53
+}

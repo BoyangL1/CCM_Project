@@ -1,0 +1,39 @@
+{
+  "status": "FAIL",
+  "allow_memory_decay": false,
+  "alpha_rmse": 0.34903230032177557,
+  "gamma_rmse": 0.20875812794536577,
+  "alpha_bias": -0.020026457812196845,
+  "gamma_bias": -0.009849659998651557,
+  "grid_cells_outside_practical_thresholds": 13,
+  "grid_cells_total": 15,
+  "selected_optimizer_convergence_fraction": 1.0,
+  "alpha_boundary_fraction": 0.26,
+  "max_multistart_nll_spread": 6.418364470417146,
+  "max_best_nll_minus_true_nll": -0.00508940706095018,
+  "mean_simulated_success_rate": 0.04853333333333333,
+  "mean_true_nll_gain_over_uniform": 6.639241745171676,
+  "criteria": {
+    "alpha_rmse_max": 0.1,
+    "gamma_rmse_max": 0.05,
+    "all_selected_optimizers_converged": true,
+    "clear_failure_pooled_alpha_rmse_above": 0.2,
+    "clear_failure_pooled_gamma_rmse_above": 0.1,
+    "clear_failure_fraction_grid_cells_outside_thresholds_above": 0.5,
+    "note": "Declared in code before simulation; practical diagnostics, not universal identifiability guarantees."
+  },
+  "numerical_checks": {
+    "gradient_max_absolute_error": 1.1695584500870382e-08,
+    "objective_vs_full_matrix_absolute_error": 0.0,
+    "objective_vs_likelihood_absolute_error": 2.2737367544323206e-13
+  },
+  "sr_gate": {
+    "status": "PASS",
+    "original_ll": -83151.16447657942,
+    "python_ll": -83151.1644445751,
+    "max_trial_absolute_error": 1.5053141325438446e-05
+  },
+  "datasets": 150,
+  "seeds_per_cell": 10,
+  "elapsed_seconds": 11.477740342263132
+}

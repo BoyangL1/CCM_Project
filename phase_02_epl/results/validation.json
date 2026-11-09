@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checks": {
+    "astar_matches_literal_translation_and_bfs": true,
+    "all_4500_trials_retained": true,
+    "all_optimal_routes_finite": true,
+    "epl_arithmetic_exact": true,
+    "completed_route_epl_nonnegative": true
+  },
+  "astar_start_goal_pairs": 2124,
+  "matlab_runtime_executed": false,
+  "all_observed_mean_epl": 4.475333333333333,
+  "successful_with_grid_goal_mean_epl": 3.2435624852350577,
+  "censored_routes": 244,
+  "negative_observed_epl": 21,
+  "note": "Unreached-goal EPL is incomplete-route arithmetic, not completed-navigation inefficiency."
+}

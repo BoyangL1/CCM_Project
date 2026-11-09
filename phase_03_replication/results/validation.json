@@ -1,0 +1,29 @@
+{
+  "SR": {
+    "status": "PASS",
+    "original_ll": -83151.16447657942,
+    "python_ll": -83151.16444457512,
+    "difference": 3.2004303648136556e-05,
+    "max_step_error": 7.898237581960288e-06,
+    "max_trial_error": 1.5053141325438446e-05,
+    "scored_actions": 75554
+  },
+  "MB": {
+    "status": "PASS",
+    "original_ll": -83733.60361679725,
+    "python_ll": -83733.6036167972,
+    "difference": 4.3655745685100555e-11,
+    "max_step_error": 2.843037083533062e-07,
+    "max_trial_error": 8.240064843789696e-07,
+    "scored_actions": 75554
+  },
+  "MF": {
+    "status": "PASS",
+    "original_ll": -85081.54189214617,
+    "python_ll": -85081.54189214302,
+    "difference": 3.14321368932724e-09,
+    "max_step_error": 2.57061931763225e-06,
+    "max_trial_error": 6.663376929338938e-06,
+    "scored_actions": 75554
+  }
+}

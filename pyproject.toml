@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ccm-decothi-replication"
+version = "0.1.0"
+description = "Reproducible de Cothi v1 navigation model replication and SR decay experiments"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy==1.26.4", "scipy==1.13.1", "pandas==2.2.2", "matplotlib==3.9.2", "numba==0.60.0", "threadpoolctl==3.5.0"]
+
+[tool.setuptools]
+packages = ["ccm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

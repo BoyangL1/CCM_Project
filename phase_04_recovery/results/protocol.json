@@ -1,0 +1,67 @@
+{
+  "alphas": [
+    0.2,
+    0.4,
+    0.7,
+    0.95,
+    1.0
+  ],
+  "gammas": [
+    0.6,
+    0.8,
+    0.9
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "optimizer_starts": [
+    [
+      0.25,
+      0.65
+    ],
+    [
+      0.65,
+      0.85
+    ],
+    [
+      0.95,
+      0.75
+    ],
+    [
+      0.5,
+      0.95
+    ]
+  ],
+  "bounds": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      1e-05,
+      0.99999
+    ]
+  ],
+  "criteria": {
+    "alpha_rmse_max": 0.1,
+    "gamma_rmse_max": 0.05,
+    "all_selected_optimizers_converged": true,
+    "clear_failure_pooled_alpha_rmse_above": 0.2,
+    "clear_failure_pooled_gamma_rmse_above": 0.1,
+    "clear_failure_fraction_grid_cells_outside_thresholds_above": 0.5,
+    "note": "Declared in code before simulation; practical diagnostics, not universal identifiability guarantees."
+  },
+  "max_steps": 45,
+  "policy": "softmax_beta_1",
+  "update": "TD0",
+  "delta": 0
+}
