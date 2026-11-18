@@ -1,0 +1,151 @@
+{
+  "status": "PARTIAL",
+  "execution_status": "COMPLETED",
+  "numerical_status": "PASS",
+  "recovery_status": "PARTIAL",
+  "numerical_checks": {
+    "beta1_max_objective_gradient_error_all_humans": 0.0,
+    "gradient_max_absolute_error": 2.2847075342724565e-09,
+    "objective_scorer_absolute_error": 6.821210263296962e-13,
+    "beta1_recovery_paths_exact": true,
+    "beta1_trajectories_compared": 37500,
+    "max_fitted_minus_generating_nll": -0.016214016959565924,
+    "human_nested_models_valid": true,
+    "all_selected_optimizers_converged": true,
+    "archived_phase04_controls_compared": 150,
+    "archived_phase04_control_parameter_max_error": 7.791742584473127e-09
+  },
+  "recovery_cells_passed": 26,
+  "recovery_cells_total": 45,
+  "recovery_by_beta": [
+    {
+      "beta_true": 1.0,
+      "datasets": 150,
+      "success_rate": 0.04853333333333333,
+      "alpha_rmse": 0.34502602089467865,
+      "gamma_rmse": 0.20419763363995133,
+      "log_beta_rmse": 0.7297095811375864,
+      "fixed_alpha_rmse": 0.34903230032177557,
+      "fixed_gamma_rmse": 0.20875812794582677
+    },
+    {
+      "beta_true": 5.0,
+      "datasets": 150,
+      "success_rate": 0.10893333333333333,
+      "alpha_rmse": 0.06838065055519657,
+      "gamma_rmse": 0.026127238000689747,
+      "log_beta_rmse": 0.10268395757674952
+    },
+    {
+      "beta_true": 20.0,
+      "datasets": 150,
+      "success_rate": 0.17512,
+      "alpha_rmse": 0.021920448691079918,
+      "gamma_rmse": 0.02886775391710696,
+      "log_beta_rmse": 0.2093754973174287
+    }
+  ],
+  "optimization_diagnostics": {
+    "recovery_projected_gradient_above_0_01": 2,
+    "recovery_max_projected_gradient": 12.714197777919253,
+    "recovery_beta_boundary_count": 1,
+    "human_train_max_near_optimal_alpha_span": 0.641380843091175,
+    "note": "Optimizer convergence is not a guarantee of stationarity or unique estimates; endpoint spans are not confidence intervals"
+  },
+  "human_comparison": {
+    "participants": 18,
+    "total_full_ll_gain": 12149.619522450723,
+    "participants_favor_free_aic": 18,
+    "participants_favor_free_bic": 18,
+    "total_heldout_ll_gain": 2873.2886422259908,
+    "mean_participant_heldout_gain_per_action": 0.2137743554641665,
+    "pooled_heldout_gain_per_action": 0.20738279626315342,
+    "participants_with_positive_heldout_gain": 18,
+    "full_fit_beta_min": 5.839392410054386,
+    "full_fit_beta_median": 9.982266087070055,
+    "full_fit_beta_max": 27.57883348174127,
+    "human_beta_boundary_count": 0
+  },
+  "criteria": {
+    "alpha_rmse_max": 0.1,
+    "gamma_rmse_max": 0.05,
+    "log_beta_rmse_max": 0.4054651081081644
+  },
+  "interpretation": "Conditional action prediction and finite-sample recovery; does not validate clinical impairment or change Phases04/05",
+  "input_sha256": {
+    "data/raw/manifest.json": "8b6c694c782cf6e3d739ef4f35f9f2d38f4d5426dff4a646ccdf78e8fa1abbad",
+    "data/raw/Analyses/Humans/humans.mat": "8e0dbecc579cf1e34b0db33c84afdbe39f8e0c8e4722c7b97ffe16139f0f4ab1",
+    "data/raw/Standard Functions (add to path)/mazes.mat": "7794b3e90a85c9b4b4db805a5c813b76970448903258041b605999ccfa4ccbdd",
+    "data/raw/Modelling/SR/train_T.mat": "bf3899b492869a7159826f993293388bacc9b8df6052bcfc21deee9e04824ede",
+    "data/raw/Modelling/SR/human_params.mat": "db74723ce5aea8b54ad8290fbc42584f8938ef58cce9f594924e97ab48e292ef",
+    "phase_04_recovery/results/sr_parameter_recovery.csv": "cceb311c1597fd5cd9ffd8c993f55b127a04bb9e627e33249cb1aa81c2b78765"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "pandas": "2.2.2",
+    "numba": "0.60.0",
+    "matplotlib": "3.9.2",
+    "threadpoolctl": "3.5.0"
+  },
+  "python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:27:36) [GCC 11.2.0]",
+  "elapsed_seconds": 20.071424171794206,
+  "human_rows": 36,
+  "recovery_datasets": 450,
+  "synthetic_trials": 112500,
+  "prior_validation_files_unchanged": true,
+  "code_sha256": {
+    "ccm/sr.py": "97ada4548e7b4eb114b03f5a83631c05f8976a2bd378d1a3ed1c305848a52020",
+    "ccm/sr_beta.py": "3dce53725e289f054f97568ae67292fff15b625b555c4ad3a086a85c46bddc0f",
+    "ccm/data.py": "49429eb09acec572e474fb069a7923b81a77fffde08eba5351ca8fce843c6adc",
+    "scripts/run_all.py": "ac4ec23ce14e74289c8ff28a9fc8748baf67d22f3edc95ea6367f2ce79193ffd",
+    "tests/test_sr_beta.py": "3e05e93be313d91a8358c93910cd439a9ed3e1d41115ae9c7ab06de2283f8337",
+    "tests/test_beta_fitting.py": "871c0fd736944b94a1de7cd3b91a4d8957494e52bc2c294963625e7a5b585e78",
+    "tests/test_beta_experiment.py": "0f0bd1088ae57e83468dbf3aa847e5de0316c730d1537febac9bd8bd93e1da9d",
+    "tests/test_trajectory_examples.py": "3559069e94aab9102d27d52074c12a3e1a1e32e59f60c4ecc28b7fd7e6918865",
+    "phase_04_5_inverse_temperature/src/experiment.py": "6527df2bc7b9c933ea04f3d6af1d46cf28986467d1f398859577f7bc67dfc8fa",
+    "phase_04_5_inverse_temperature/src/fit.py": "c28b5b56f8eb312bec93c819df5d0fa16dfafbc6eb465b82eb1e51dd8b898816",
+    "phase_04_5_inverse_temperature/src/plot_results.py": "0be40711e6289e5522f97406a570cf9955a06586fcd7230688cde0f7e8e22d85",
+    "phase_04_5_inverse_temperature/src/plot_trajectories.py": "49ff5664a65d1edb135fbf622d0559f259c04257c48d987578dc6bbd6f5bf7fc",
+    "phase_04_5_inverse_temperature/src/run.py": "90531f747c6a1c8d2fbcf4afcee9f7d01996ff33c2770797cd45c11f7160d808",
+    "phase_04_5_inverse_temperature/src/trajectory_examples.py": "e68e0d222ab74a6e258ea1768266b448b869129e160f53faabb83c0eb3362605"
+  },
+  "trajectory_illustrations": {
+    "status": "PASS",
+    "protocol": "autonomous_full_session_illustrations_v1",
+    "cases": [
+      [
+        1,
+        1
+      ],
+      [
+        15,
+        11
+      ],
+      [
+        10,
+        25
+      ]
+    ],
+    "trials": [
+      1,
+      10
+    ],
+    "display_seed": 0,
+    "simulated_sessions": 600,
+    "original_generator_trajectories_exactly_matched": 750
+  },
+  "output_sha256": {
+    "human_fits.csv": "077389cf2e88802f3f255fa3a80e7c7afef310a59612717063825bc1e6d8abbb",
+    "human_parameters.png": "798644bc5874ba0ec188a6eb81307189697bfc9ebe3881483fb8365977673ee3",
+    "model_comparison.png": "83f7323a3198b00807c52fffeb7438624751e044118a092bd18e2c6d6739e536",
+    "parameter_recovery.png": "11ce2a766cad69a58db52357fe16c330b9f09aea63b1609b9fc4c4fefa315b88",
+    "protocol.json": "72d6979f72c6e81ccd294e1f1ea30f8d9c862ae9aad15d621716d47c1a8545f9",
+    "recovery_fits.csv": "fde0422d44968cee6c04926dcddf8e3977003205720ff952919a41d2d8bac6af",
+    "recovery_summary.csv": "3c148f51351cd02bfc671e96c5396008d57861ee36ac41f78d9d7a89cc593b58",
+    "trajectories_trial_01.png": "a2363ca834366460bdb634453b8f36095bcfe52892740b4bebdd3ca69443f327",
+    "trajectories_trial_10.png": "49d90fde83c3e763248a254e27bbadae9d3194505336992b72ef6317bede5793",
+    "trajectory_comparison.csv": "2ca1deae7d3f54f0b671b2fa95e8cdee95caafe95d23f5f4e5d5679518e7d262",
+    "trajectory_examples.json": "89429425af39c622b3a8c02db27fe51e214bf5f3832bbd9defaa7fa2cf4b2ed1"
+  }
+}

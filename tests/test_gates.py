@@ -160,6 +160,7 @@ def runner_checker(tmp_path, monkeypatch, *, likelihood_status='PASS',
         'phase_02_epl': {'status': 'PASS'},
         'phase_03_replication': {name: {'status': likelihood_status} for name in ('SR', 'MB', 'MF')},
         'phase_03_5_behavior_replication': {'status': behavior_status, 'baseline_protocol': behavior_protocol},
+        'phase_04_5_inverse_temperature': {'status': 'PARTIAL'},
     }
     for phase, value in gates.items():
         folder = tmp_path/phase/'results'
@@ -188,6 +189,13 @@ def test_runner_blocks_decay_without_original_behavior_replication(tmp_path, mon
 def test_recovery_can_run_independently_of_behavior_replication(tmp_path, monkeypatch):
     check = runner_checker(tmp_path, monkeypatch, behavior_status='PARTIAL')
     assert check(4) is None
+    assert check('4.5') is None
+
+
+def test_free_beta_requires_likelihood_validation(tmp_path, monkeypatch):
+    check = runner_checker(tmp_path, monkeypatch, likelihood_status='FAIL')
+    with pytest.raises(RuntimeError, match='All likelihood models must pass'):
+        check('4.5')
 
 
 def test_behavior_pass_cannot_bypass_memory_protocol_gate(tmp_path, monkeypatch):
@@ -199,9 +207,10 @@ def test_behavior_pass_cannot_bypass_memory_protocol_gate(tmp_path, monkeypatch)
 
 
 @pytest.mark.parametrize('arguments,expected', [
-    ([], ['1', '2', '3', '3.5', '4', '5']),
+    ([], ['1', '2', '3', '3.5', '4', '4.5', '5']),
     (['--phase', '3.5'], ['3.5']),
     (['--phase', '4'], ['4']),
+    (['--phase', '4.5'], ['4.5']),
 ])
 def test_phase_cli_order_and_selection(tmp_path, monkeypatch, arguments, expected):
     module = runpy.run_path(str(ROOT/'scripts/run_all.py'))

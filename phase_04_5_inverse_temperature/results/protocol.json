@@ -1,0 +1,174 @@
+{
+  "phase": "04.5",
+  "model": "SR TD(0) with free softmax inverse temperature",
+  "alpha_grid": [
+    0.2,
+    0.4,
+    0.7,
+    0.95,
+    1.0
+  ],
+  "gamma_grid": [
+    0.6,
+    0.8,
+    0.9
+  ],
+  "beta_grid": [
+    1.0,
+    5.0,
+    20.0
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "workers": 8,
+  "threads_per_worker": 1,
+  "bounds": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      1e-05,
+      0.99999
+    ],
+    [
+      0.01,
+      100.0
+    ]
+  ],
+  "fixed_starts": [
+    [
+      0.25,
+      0.65
+    ],
+    [
+      0.65,
+      0.85
+    ],
+    [
+      0.95,
+      0.75
+    ],
+    [
+      0.5,
+      0.95
+    ]
+  ],
+  "free_starts": [
+    [
+      0.25,
+      0.65,
+      1.0
+    ],
+    [
+      0.65,
+      0.85,
+      1.0
+    ],
+    [
+      0.95,
+      0.75,
+      1.0
+    ],
+    [
+      0.5,
+      0.95,
+      1.0
+    ],
+    [
+      0.25,
+      0.65,
+      5.0
+    ],
+    [
+      0.65,
+      0.85,
+      5.0
+    ],
+    [
+      0.93,
+      0.88,
+      5.0
+    ],
+    [
+      0.5,
+      0.95,
+      20.0
+    ],
+    [
+      0.9,
+      0.6,
+      20.0
+    ],
+    [
+      0.25,
+      0.9,
+      0.2
+    ]
+  ],
+  "optimizer": "L-BFGS-B with analytic gradients",
+  "optimizer_options": {
+    "ftol": 1e-12,
+    "gtol": 1e-06,
+    "maxiter": 1000,
+    "maxls": 50
+  },
+  "near_optimal_endpoint_delta_nll": 1.0,
+  "beta_optimization": "log(beta); beta=0 excluded from estimation",
+  "recovery_criteria": {
+    "alpha_rmse_max": 0.1,
+    "gamma_rmse_max": 0.05,
+    "log_beta_rmse_max": 0.4054651081081644
+  },
+  "max_steps": 45,
+  "recovery_status_rule": "PASS: all cells pass; PARTIAL: at least half pass; FAIL: majority fail or selected optimizer fails",
+  "training_mazes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "heldout_mazes": [
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "heldout_prediction": "Frozen parameters; continuous observed-history TD replay; score before update",
+  "full_fit_extra_start": "Published alpha/gamma only for full-data fixed-beta fit",
+  "free_fit_extra_start": "Best fixed-beta fit on the same fitting data, when available",
+  "recovery_true_parameters_used_as_starts": false,
+  "recovery_fixed_beta_control": "Same generated beta=1 paths; refit alpha/gamma with beta fixed to1",
+  "initialization": "(I-gamma*T)^-1 goal column; fixed original T and unit goal reward",
+  "memory": "Carries across all trials and mazes; no traces, human replay or decay",
+  "trajectory_hash": "SHA256: C-order little-endian int16 padded paths then node counts",
+  "retention": "No synthetic trajectory arrays or individual optimizer histories",
+  "interpretation": "Practical finite-sample thresholds, not universal identifiability criteria"
+}
