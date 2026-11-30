@@ -24,6 +24,7 @@ PHASES = {
     '4': 'phase_04_recovery',
     '4.5': 'phase_04_5_inverse_temperature',
     '5': 'phase_05_memory_decay',
+    '6': 'phase_06_behavior',
 }
 
 
@@ -42,7 +43,7 @@ def check_prerequisites(number):
     for previous in prerequisites:
         if read_gate(PHASES[previous]).get('status') != 'PASS':
             raise RuntimeError(f'{PHASES[previous]} must pass first')
-    if number in ('3.5', '4', '4.5', '5'):
+    if number in ('3.5', '4', '4.5', '5', '6'):
         gate = read_gate(PHASES['3'])
         if any(gate.get(name, {}).get('status') != 'PASS' for name in ('SR', 'MB', 'MF')):
             raise RuntimeError('All likelihood models must pass before behavior replication, recovery or decay')

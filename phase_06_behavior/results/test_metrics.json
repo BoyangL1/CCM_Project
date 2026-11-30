@@ -1,0 +1,21 @@
+{
+  "actions": 13849,
+  "accuracy": 0.8402050689580475,
+  "nll": 0.4020432394092459,
+  "brier": 0.22815315656932997,
+  "accuracy_low": 0.8234698969886415,
+  "accuracy_high": 0.8560796842391131,
+  "trajectory_exact_match": 0.07206666666666667,
+  "trajectory_state_jaccard": 0.5478145275699472,
+  "mean_epl": 3.0323,
+  "human_epl": 2.807777777777778,
+  "success": 0.9942777777777778,
+  "human_success": 0.9777777777777777,
+  "epl_wasserstein": 2.063788888888889,
+  "success_mae": 0.02285555555555556,
+  "occupancy_tv": 0.13584124370902384,
+  "behavior_score": 2.9715506629895634,
+  "epl_curve_rmse": 1.308524299816353,
+  "success_curve_mae": 0.01681111111111109,
+  "evolution_score": 4.448186073917028
+}

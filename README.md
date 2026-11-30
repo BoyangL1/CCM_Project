@@ -6,6 +6,8 @@ A reproducible Python port of the human navigation analyses in de Cothi et al. (
 
 **New Phase 04.5:** jointly estimating alpha, gamma and softmax inverse temperature beta improves held-out human choice prediction for all 18 participants. Its 450-dataset recovery experiment is **PARTIAL**: 26/45 parameter cells pass, with weak recovery retained at generating beta=1. This independent likelihood-model extension does not replace the published parameters or the Phase 05 behavior protocol.
 
+**Phase 06:** [one interpretable hybrid](phase_06_behavior/README.md) now retains only the validation-selected hybrid checkpoint. It evaluates next-action accuracy, whole-path agreement and behavior evolution; all figures are PNG. Earlier phase results are preserved.
+
 | Phase | Status | Main evidence |
 |---|---|---|
 | 01 — Data | PASS | 18 participants × 25 mazes × 10 trials; 4,500 trajectories |
@@ -15,6 +17,7 @@ A reproducible Python port of the human navigation analyses in de Cothi et al. (
 | 04 — Recovery | FAIL | 150 synthetic datasets; α RMSE 0.3490, γ RMSE 0.2088 |
 | 04.5 — Free inverse temperature | PARTIAL; numerical PASS | 18 human refits plus chronological prediction; 450 recovery datasets, 26/45 cells pass |
 | 05 — Memory decay | PARTIAL / EXPLORATORY; numerical PASS | Original behavior extension; 18 participants × five deltas × 100 seeds; 2,250,000 trials |
+| 06 — Hybrid behavior | EXPLORATORY; numerical audit PASS | One model; 84.02% next-action accuracy; 90,000 evaluated trajectories |
 
 ## Reproduce
 
@@ -29,7 +32,7 @@ python scripts/fetch_original.py
 python scripts/run_all.py
 ```
 
-The download requires internet only if the archive is absent. All subsequent analysis is local. The full runner orders phases 1, 2, 3, 3.5, 4, 4.5, 5. Phase 04.5 diagnoses the likelihood model independently of the original recovery outcome. Phase 05 requires original behavior validation and the explicitly implemented two-memory extension. The user authorized this new exploratory experiment after the recovery limitation was disclosed. Its delta=0 check covers every saved Phase 3.5 trajectory before publishing results. The run replaces generated results and figures only after simulation, validation and rendering succeed. Failed recovery remains visible; successful computation does not imply clinical or parameter-identifiability validation. Runtime and package versions are recorded in `data/processed/execution.json`; Phase 04.5 also records its own execution metadata in its validation report.
+The download requires internet only if the archive is absent. All subsequent analysis is local. The full runner orders phases 1, 2, 3, 3.5, 4, 4.5, 5, 6. Phase 04.5 diagnoses the likelihood model independently of the original recovery outcome. Phase 05 requires original behavior validation and the explicitly implemented two-memory extension. The user authorized this new exploratory experiment after the recovery limitation was disclosed. Its delta=0 check covers every saved Phase 3.5 trajectory before publishing results. The run replaces generated results and figures only after simulation, validation and rendering succeed. Failed recovery remains visible; successful computation does not imply clinical or parameter-identifiability validation. Runtime and package versions are recorded in `data/processed/execution.json`; Phase 04.5 also records its own execution metadata in its validation report.
 
 The complete 2,250,000-row Phase 05 trial table is published as [memory_decay_simulation.csv.gz](phase_05_memory_decay/results/memory_decay_simulation.csv.gz). Its uncompressed CSV exceeds GitHub's ordinary-file limit and is kept locally, outside Git tracking. `python scripts/package_results.py restore` restores the exact original bytes without rerunning simulations; it checks both compressed and uncompressed SHA-256 hashes in [the archive manifest](config/result_archives.json) and refuses to overwrite a different local CSV. `python scripts/package_results.py verify` checks the archive and any restored table. All trajectory NPZs, summary CSVs, figures, code and extracted original inputs are included normally. After rerunning Phase 05, use `python scripts/package_results.py pack` before publishing updated results.
 
@@ -39,9 +42,9 @@ Run tests independently:
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR=/tmp/ccm-matplotlib python -m pytest -q
 ```
 
-The current suite has **115 passing tests**, including 42 additional checks for free-beta likelihoods, gradients, fitting, chronological prediction, recovery controls, original-maze trajectory comparisons, explicit success selection and phase integration. It also checks source likelihood reproduction, original behavior full-matrix equivalence, seed replay, decay equivalence, and prerequisites. All 77 extracted originals are verified against their recorded SHA-256 hashes when the fetch script runs. `data/processed/test_results.xml` preserves the earlier 73-test run; it is not a report of the expanded suite.
+The suite before Phase 06 had **115 passing tests**, including 42 additional checks for free-beta likelihoods, gradients, fitting, chronological prediction, recovery controls, original-maze trajectory comparisons, explicit success selection and phase integration. It also checks source likelihood reproduction, original behavior full-matrix equivalence, seed replay, decay equivalence, and prerequisites. All 77 extracted originals are verified against their recorded SHA-256 hashes when the fetch script runs. `data/processed/test_results.xml` preserves the earlier 73-test run; it is not a report of the expanded suite.
 
-For a single phase, use `python scripts/run_all.py --phase 1` (choices: 1, 2, 3, **3.5**, 4, **4.5**, 5); prior validation files are checked. To reproduce the original behavior comparison, run `python scripts/run_all.py --phase 3.5`; for free-beta estimation and recovery, run `python scripts/run_all.py --phase 4.5`; for the decay experiment, run `python scripts/run_all.py --phase 5`. `python phase_04_recovery/src/run.py --seeds 10` regenerates the existing recovery protocol and its outputs. Recovery computation completes even when its scientific validation is FAIL; inspect `results/validation.json`. Phase 05's gate decision is saved separately as `results/gate_status.json`, so a prerequisite check cannot overwrite a completed experiment's validation report.
+For a single phase, use `python scripts/run_all.py --phase 1` (choices: 1, 2, 3, **3.5**, 4, **4.5**, 5, **6**); prior validation files are checked. To reproduce the original behavior comparison, run `python scripts/run_all.py --phase 3.5`; for free-beta estimation and recovery, run `python scripts/run_all.py --phase 4.5`; for the decay experiment, run `python scripts/run_all.py --phase 5`. `python phase_04_recovery/src/run.py --seeds 10` regenerates the existing recovery protocol and its outputs. Recovery computation completes even when its scientific validation is FAIL; inspect `results/validation.json`. Phase 05's gate decision is saved separately as `results/gate_status.json`, so a prerequisite check cannot overwrite a completed experiment's validation report.
 
 ## Data provenance and project structure
 
@@ -63,7 +66,8 @@ CCM_Project/
 ├── phase_03_5_behavior_replication/ # Separate original behavior validation
 ├── phase_04_recovery/
 ├── phase_04_5_inverse_temperature/ # Human alpha/gamma/beta fits and matched recovery
-└── phase_05_memory_decay/     # Original-behavior decay experiment and its validation
+├── phase_05_memory_decay/     # Original-behavior decay experiment and its validation
+└── phase_06_behavior/         # Single interpretable hybrid, calibration and trajectory evaluation
 ```
 
 The complete source archive also contains rat data; those original files are retained for provenance but this pipeline analyzes only humans. TBI/Seton, passive navigation, and YJMob100k are outside this project stage and are not used. Original data remain unchanged. Phase 04.5 performs new human-parameter fits in separate outputs; the earlier phases retain the published estimates. The source release does not include a license declaration; provenance is preserved without assigning a new license to third-party files.
@@ -158,3 +162,21 @@ For a fresh clone, run `python scripts/package_results.py restore` before this a
 EPL slopes move monotonically toward zero as delta increases, but **overall navigation does not worsen monotonically**. Every positive delta has higher overall success than delta=0, and delta=0.1–0.5 has lower mean EPL. At delta=0.75, EPL is slightly higher than baseline and success remains about two percentage points higher. Curve flattening therefore does not, by itself, establish a general navigation deficit.
 
 The operator returns memory toward an informed pretrained prior rather than erasing it to zero; this can help some aspects of performance while reducing across-trial improvement. Start locations and epsilon also change across trials. The cap-only arithmetic slope remains −0.6635 transitions/trial. Interpret observed EPL alongside success and censoring, and distinguish this conditional simulation from a clinical or population claim. Intervals in the figures and tables quantify Monte Carlo variation over the 100 fixed-design seed cohorts. Phase 04 remains **FAIL** under its separate recovery protocol.
+
+
+## Phase 06
+
+[Single-model report](phase_06_behavior/README.md), [behavior evolution](phase_06_behavior/figures/learning_curves.png), [action accuracy](phase_06_behavior/figures/prediction_accuracy.png), [metrics](phase_06_behavior/results/test_metrics.json), [validation and audit](phase_06_behavior/results/validation.json).
+
+Phase 06 keeps one interpretable hybrid in `results/model.json`. The primary fitting pipeline retains only hybrid and produces PNG figures. A separate diagnostic heatmap comparison now fits and simulates pure SR, MB and MF without replacing that checkpoint. Shared history/map weights combine with participant-specific SR alpha/gamma/beta; no new dependency is required.
+
+Core parameters are trained on mazes 1–15. On validation mazes 16–20, 34 temperature configurations were screened and the strongest candidates plus the constant reference were reevaluated with 100 independent seed cohorts. The objective compares path distributions and ten-trial evolution while limiting action-NLL degradation. Constant temperature 0.8 remained best; no additional improvement is claimed from the new schedule search.
+
+On the reused evaluation mazes 21–25, next-human-action accuracy is **84.02%** across 13,849 actions, with a participant-cluster bootstrap 95% interval of **82.35–85.61%**. Entire generated state sequences exactly match the corresponding recorded human trial in **7.21%** of simulations. Mean visited-state Jaccard overlap is **54.78%**; it ignores path order and is not an action accuracy. All 90,000 paths contribute without best-seed selection.
+
+Mean EPL is **3.032**, compared with human **2.808**; EPL distribution Wasserstein distance is **2.064 transitions**, and the ten-trial EPL curve RMSE is **1.309 transitions**. Goal-reaching rates are **99.43%** simulated and **97.78%** human; reaching the goal is not prediction accuracy. The agent still misses some human exploration and route variability. Full-map knowledge is an explicit additional information assumption. Because these test mazes were examined in the preceding Phase 06 iteration, this remains exploratory evaluation, not a fresh confirmatory holdout. Phase 04's parameter-recovery failure is unchanged.
+
+Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_all.py --phase 6`. The audit verifies the single checkpoint, all 90,000 trajectories and prediction metrics recomputed from the model. [Validation](phase_06_behavior/results/validation.json) includes the audit and test summary. Main results retain eight final files; the heatmap comparison retains four. Selection and protocol are embedded in the checkpoint; intermediate search tables and duplicate prediction archives are no longer written.
+
+
+[Participant heatmap comparison](phase_06_behavior/heatmap_comparison/README.md): 18 PNGs compare human, hybrid, pure SR, model-based and model-free visitation across mazes 21–25, plus a participant-level spatial-similarity summary. Baselines are fitted to mazes 1–15 only and generate their own validation/test histories; all models share starts and stopping rules. The gallery discloses full-map versus locally observed information differences.

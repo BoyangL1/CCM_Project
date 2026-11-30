@@ -207,10 +207,11 @@ def test_behavior_pass_cannot_bypass_memory_protocol_gate(tmp_path, monkeypatch)
 
 
 @pytest.mark.parametrize('arguments,expected', [
-    ([], ['1', '2', '3', '3.5', '4', '4.5', '5']),
+    ([], ['1', '2', '3', '3.5', '4', '4.5', '5', '6']),
     (['--phase', '3.5'], ['3.5']),
     (['--phase', '4'], ['4']),
     (['--phase', '4.5'], ['4.5']),
+    (['--phase', '6'], ['6']),
 ])
 def test_phase_cli_order_and_selection(tmp_path, monkeypatch, arguments, expected):
     module = runpy.run_path(str(ROOT/'scripts/run_all.py'))
