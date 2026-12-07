@@ -1,0 +1,155 @@
+{
+  "selection_data": "pilot seeds200-209, mazes16-20 only",
+  "baseline_validation_success": 0.13166666666666665,
+  "target_validation_success": 0.10533333333333333,
+  "rule": "target 0.8*baseline success; each within0.01 absolute; only actual impairment",
+  "two_way_rule": "both impaired; pair success gap<=0.01; each within0.02 of target; minimize sum of two target gaps and pair gap",
+  "three_way_eligible": false,
+  "three_way_candidates": [
+    {
+      "mechanism": "memory_decay",
+      "level": 0.01,
+      "validation_success": 0.13555555555555557,
+      "target_gap": 0.030222222222222234,
+      "eligible": false,
+      "direction": "better_or_equal"
+    },
+    {
+      "mechanism": "limited_planning",
+      "level": 6.0,
+      "validation_success": 0.096,
+      "target_gap": 0.009333333333333332,
+      "eligible": true,
+      "direction": "worse"
+    },
+    {
+      "mechanism": "lapses",
+      "level": 0.15,
+      "validation_success": 0.10755555555555558,
+      "target_gap": 0.0022222222222222504,
+      "eligible": true,
+      "direction": "worse"
+    }
+  ],
+  "two_way": {
+    "eligible": true,
+    "validation_gap": 0.0028888888888888853,
+    "conditions": [
+      {
+        "mechanism": "limited_planning",
+        "level": 6.0,
+        "validation_success": 0.096
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.35,
+        "validation_success": 0.09311111111111112
+      }
+    ],
+    "evaluation_conditions": [
+      {
+        "mechanism": "limited_planning",
+        "level": 6.0,
+        "evaluation_success": 0.11593333333333333,
+        "evaluation_revisit_rate": 0.6399910375268933
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.35,
+        "evaluation_success": 0.0918888888888889,
+        "evaluation_revisit_rate": 0.6217183921126354
+      }
+    ],
+    "evaluation_success_gap": 0.024044444444444438,
+    "evaluation_within_one_percentage_point": false
+  },
+  "stronger_two_way": {
+    "eligible": true,
+    "target_validation_success": 0.05266666666666667,
+    "validation_gap": 0.0013333333333333322,
+    "conditions": [
+      {
+        "mechanism": "limited_planning",
+        "level": 1.0,
+        "validation_success": 0.050777777777777776
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.65,
+        "validation_success": 0.05211111111111111
+      }
+    ],
+    "evaluation_conditions": [
+      {
+        "mechanism": "limited_planning",
+        "level": 1.0,
+        "linestyle": "--",
+        "evaluation_success": 0.056611111111111105,
+        "evaluation_revisit_rate": 0.6204014416002542
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.65,
+        "linestyle": "--",
+        "evaluation_success": 0.05846666666666666,
+        "evaluation_revisit_rate": 0.6199258754051264
+      }
+    ],
+    "evaluation_success_gap": 0.0018555555555555547,
+    "evaluation_within_one_percentage_point": true
+  },
+  "profile_conditions": [
+    {
+      "mechanism": "limited_planning",
+      "level": 6.0
+    },
+    {
+      "mechanism": "lapses",
+      "level": 0.35
+    },
+    {
+      "mechanism": "limited_planning",
+      "level": 1.0,
+      "linestyle": "--"
+    },
+    {
+      "mechanism": "lapses",
+      "level": 0.65,
+      "linestyle": "--"
+    }
+  ],
+  "profile_status": "matched_on_validation",
+  "complexity_cutpoints": [
+    12.0,
+    15.0
+  ],
+  "model": "pure_sr",
+  "evaluation_conditions": [
+    {
+      "mechanism": "limited_planning",
+      "level": 6.0,
+      "evaluation_success": 0.11593333333333333,
+      "evaluation_revisit_rate": 0.6399910375268933
+    },
+    {
+      "mechanism": "lapses",
+      "level": 0.35,
+      "evaluation_success": 0.0918888888888889,
+      "evaluation_revisit_rate": 0.6217183921126354
+    },
+    {
+      "mechanism": "limited_planning",
+      "level": 1.0,
+      "linestyle": "--",
+      "evaluation_success": 0.056611111111111105,
+      "evaluation_revisit_rate": 0.6204014416002542
+    },
+    {
+      "mechanism": "lapses",
+      "level": 0.65,
+      "linestyle": "--",
+      "evaluation_success": 0.05846666666666666,
+      "evaluation_revisit_rate": 0.6199258754051264
+    }
+  ]
+}

@@ -8,11 +8,15 @@ A reproducible Python port of the human navigation analyses in de Cothi et al. (
 
 **Phase 06:** [one interpretable hybrid](phase_06_behavior/README.md) now retains only the validation-selected hybrid checkpoint. It evaluates next-action accuracy, whole-path agreement and behavior evolution; all figures are PNG. Earlier phase results are preserved.
 
-**Phase 07:** [No-layout Hybrid cognitive constraints](phase_07_cognitive_constraints/README.md) retains only the Hybrid refitted to healthy-human behavior. It excludes full-layout distances and unobserved neighbor geometry, while retaining known position/goal, an informative SR prior, and its own histories. Baseline results are **79.10% autonomous success**, **27.36% revisits**, and **82.66% conditional human-action accuracy**; these are different measures. Constraint sweeps, recovery, joint settings, and route figures use fixed coefficients, temperature, and Phase 6 participant α/γ/β. Phase 6 is unchanged. Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/run.py`; Hybrid is the default, with `--model hybrid` accepted for compatibility.
+**Phase 07:** [Cognitive constraints](phase_07_cognitive_constraints/README.md) compares **Pure SR** with the **no-layout Hybrid** refitted to healthy-human behavior. Both reuse Phase 6 participant α/γ/β, tasks, seeds, and constraint settings. The Hybrid excludes full-layout distances and unobserved neighbor geometry, while retaining known position/goal, an informative SR prior, and its own histories. Its baseline results are **79.10% autonomous success**, **27.36% revisits**, and **82.66% conditional human-action accuracy**; these are different measures. Constraint sweeps, recovery, joint settings, and route figures keep each model's policy fixed. Phase 6 is unchanged. Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/run.py --model both`; `--model pure_sr` and `--model hybrid` run one model.
 
 The eight-setting joint study runs with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/explore.py`. Hybrid success is 38.15% with ε=.35 and 40.29% with δ=.5, k=4, ε=.35 together; more constraints do not uniformly worsen behavior. Reduced layout information is a TBI-motivated hypothesis, not a fit to clinical TBI navigation or questionnaires. The healthy-data refit still underperforms observed human autonomous success (97.78%).
 
-Phase 7 retains a separate historical full-map/frozen-removal/refitted diagnostic through `python phase_07_cognitive_constraints/map_information.py`, reusing the saved local checkpoint. Its ten final figures are PNG-only. In [recovery.png](phase_07_cognitive_constraints/hybrid/figures/recovery.png), A/B identify synthetic generating mechanisms and C/D recover strength within the true family; left panels are individual and right panels pool 18 participants. Individual δ-strength recovery remains 18.33%–24.44%, and baseline false positives are 41.11%. These checks do not validate clinical TBI or joint-mechanism identification.
+The restored [Pure SR results](phase_07_cognitive_constraints/pure_sr/README.md) give 12.73% baseline success, 24.12% with δ=.5, 10.07% with k=4, and 9.19% with ε=.35. Decay toward the informative prior can improve performance. [Model comparison](phase_07_cognitive_constraints/figures/model_comparison.png) shows absolute performance and each policy's paired change from baseline; same strengths do not imply matched impairment. Redraw it with `python phase_07_cognitive_constraints/compare.py`.
+
+A separate [all-memory forgetting study](phase_07_cognitive_constraints/all_memory_forgetting/README.md) preserves the original experiments and compares SR forgetting toward the identity with additional forgetting of the Hybrid's successful routes and maze visits. At δ=.5, success is 75.84% for SR-only forgetting and 66.21% for all three stores, versus the 79.10% baseline. The added scope costs 9.62 percentage points [9.10,10.15] under paired Monte Carlo intervals. Run `python phase_07_cognitive_constraints/all_memory_forgetting/run.py`; six final PNGs are retained. This is a fixed-model manipulation, not clinical validation.
+
+Phase 7 retains a separate historical full-map/frozen-removal/refitted diagnostic through `python phase_07_cognitive_constraints/map_information.py`, reusing the saved local checkpoint. All final figures are PNG-only. In [Hybrid recovery](phase_07_cognitive_constraints/hybrid/figures/recovery.png), A/B identify synthetic generating mechanisms and C/D recover strength within the true family; left panels are individual and right panels pool 18 participants. Individual Hybrid δ-strength recovery remains 18.33%–24.44%, and baseline false positives are 41.11%. Recovery is evaluated separately within each base model; it does not identify which architecture generated a record or validate clinical TBI or joint-mechanism identification.
 
 | Phase | Status | Main evidence |
 |---|---|---|
@@ -24,7 +28,7 @@ Phase 7 retains a separate historical full-map/frozen-removal/refitted diagnosti
 | 04.5 — Free inverse temperature | PARTIAL; numerical PASS | 18 human refits plus chronological prediction; 450 recovery datasets, 26/45 cells pass |
 | 05 — Memory decay | PARTIAL / EXPLORATORY; numerical PASS | Original behavior extension; 18 participants × five deltas × 100 seeds; 2,250,000 trials |
 | 06 — Hybrid behavior | EXPLORATORY; numerical audit PASS | One model; 84.02% next-action accuracy; 90,000 evaluated trajectories |
-| 07 — Cognitive constraints | EXPLORATORY; numerical PASS | No-layout Hybrid; 16 single-constraint conditions and 8 joint settings; fixed-anchor recovery retains ambiguity |
+| 07 — Cognitive constraints | EXPLORATORY; numerical PASS | Pure SR and no-layout Hybrid; 16 single-constraint conditions and 8 joint settings per model; fixed-anchor recovery retains ambiguity |
 
 ## Reproduce
 
@@ -75,7 +79,7 @@ CCM_Project/
 ├── phase_04_5_inverse_temperature/ # Human alpha/gamma/beta fits and matched recovery
 ├── phase_05_memory_decay/     # Original-behavior decay experiment and its validation
 ├── phase_06_behavior/         # Original full-map Hybrid; unchanged
-└── phase_07_cognitive_constraints/ # No-layout Hybrid constraints and recovery
+└── phase_07_cognitive_constraints/ # Pure SR / no-layout Hybrid constraints and recovery
 ```
 
 The complete source archive also contains rat data; those original files are retained for provenance but this pipeline analyzes only humans. TBI/Seton, passive navigation, and YJMob100k are outside this project stage and are not used. Original data remain unchanged. Phase 04.5 performs new human-parameter fits in separate outputs; the earlier phases retain the published estimates. The source release does not include a license declaration; provenance is preserved without assigning a new license to third-party files.

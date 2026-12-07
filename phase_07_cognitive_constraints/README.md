@@ -1,25 +1,29 @@
 # Phase 7 — Cognitive constraints in navigation
 
-Test memory decay, limited prediction, and random lapses in the **refitted no-layout Hybrid**. Phase 7 retains only this model's single-constraint sweeps, recovery, joint study, and figures, plus its historical map-information diagnostic. Participant α/γ/β, policy coefficients, and temperature stay fixed across constraints; online learning continues. Phase 6 is unchanged.
+Test memory decay, limited prediction, and random lapses in **Pure SR** and the **refitted no-layout Hybrid**. The two folders retain separate single-constraint sweeps, recovery, joint studies, and route figures. Both use the same Phase 6 participant α/γ/β, tasks, constraint levels, seeds, and step cap. Each policy stays fixed across constraints; online learning continues. Phase 6 is unchanged.
 
 Removing layout information is a **TBI-motivated modeling hypothesis**. The Hybrid was fitted to healthy-human behavior, not clinical TBI navigation or questionnaires. Neither the information restriction nor the constraint settings are validated clinical severity measures.
 
-[Hybrid results and figures](hybrid/README.md)
+[Pure SR results and figures](pure_sr/README.md) · [Hybrid results and figures](hybrid/README.md)
 
 ## Main findings
 
 Success rates on mazes 21–25, using 100 paired seeds:
 
-| Condition | δ | k | ε | Success |
-|---|---:|---:|---:|---:|
-| Baseline | 0 | ∞ | 0 | 79.10% |
-| Memory | .5 | ∞ | 0 | 79.55% |
-| Horizon | 0 | 4 | 0 | 77.35% |
-| Lapse | 0 | ∞ | .35 | 38.15% |
-| Memory + horizon | .5 | 4 | 0 | 78.00% |
-| Memory + lapse | .5 | ∞ | .35 | 38.30% |
-| Horizon + lapse | 0 | 4 | .35 | 37.63% |
-| All three | .5 | 4 | .35 | 40.29% |
+| Condition | δ | k | ε | Pure SR success | Local Hybrid success |
+|---|---:|---:|---:|---:|---:|
+| Baseline | 0 | ∞ | 0 | 12.73% | 79.10% |
+| Memory | .5 | ∞ | 0 | 24.12% | 79.55% |
+| Horizon | 0 | 4 | 0 | 10.07% | 77.35% |
+| Lapse | 0 | ∞ | .35 | 9.19% | 38.15% |
+| Memory + horizon | .5 | 4 | 0 | 25.96% | 78.00% |
+| Memory + lapse | .5 | ∞ | .35 | 15.23% | 38.30% |
+| Horizon + lapse | 0 | 4 | .35 | 8.47% | 37.63% |
+| All three | .5 | 4 | .35 | 17.58% | 40.29% |
+
+**Pure SR:** δ=.5 increases success by 11.39 percentage points [11.06, 11.72], while k=4 lowers it by 2.65 points [2.36, 2.94] and ε=.35 lowers it by 3.54 points [3.26, 3.82]. Decay restores an informative prior; it is not a monotonic impairment manipulation. The baseline already times out on 87.27% of evaluation trials, limiting the possible absolute decline.
+
+**Behavioral signatures depend on the base policy.** Pure SR revisits are 62.50% at baseline, 58.19% with δ=.5, 64.10% with k=4, and 62.17% with ε=.35. Lapses therefore do not produce the large increase in revisits seen in Hybrid. Neither successful recovery nor different curves establish universal clinical signatures. [Paired model comparison](figures/model_comparison.png) · [Comparison table](results/model_comparison.csv).
 
 **Primary Hybrid:** k=4 lowers success by 1.75 percentage points [1.10, 2.41], while δ=.5 changes it by +0.45 points [−0.08, +0.98]. ε=.35 has a larger effect: success falls to 38.15%, revisits rise from 27.36% to 44.57%, and immediate reversals rise from 1.41% to 12.09%. No severity match was found across mechanisms.
 
@@ -27,9 +31,17 @@ With all three constraints, success is 40.29% and revisits 45.22%. Adding memory
 
 ## Model and information
 
-The policy uses SR, current legal moves, known-goal Manhattan progress, heading, visits, and successful routes. δ and k affect only SR features; ε affects the final policy. Non-SR information and memories can compensate for restricted SR predictions. The SR coefficient is `0.395814 − 0.451226*t/9`, scaled by β/temperature, with `t=0…9`; it becomes slightly negative late in the maze. Mechanism effects must be measured rather than assumed monotonic.
+Pure SR chooses among current legal moves with `p(a|s) ∝ exp(β v(next(s,a)))`, where `v=M[:,goal]` or its finite-horizon counterpart. It uses no Hybrid coefficients, calibrated temperature, Manhattan-progress feature, visit penalties, or successful-route features. It retains the same informative open-maze prior and normal SR learning. Complete-map distances are available only to the evaluator.
+
+The Hybrid policy adds known-goal Manhattan progress, heading, visits, and successful routes. δ and k affect only its SR features; ε affects the final policy. Non-SR information and memories can compensate for restricted SR predictions. The SR coefficient is `0.395814 − 0.451226*t/9`, scaled by β/temperature, with `t=0…9`; it becomes slightly negative late in the maze. Mechanism effects must be measured rather than assumed monotonic.
+
+This is a comparison of two implemented policies, not an isolated test of the SR representation. Both lack full-layout distance inputs, but Hybrid has additional features, memories, fitted coefficients, and a calibrated temperature. Equal constraint values need not yield equal impairment. Pure SR's autonomous softmax protocol also differs from the original paper's human-history-conditioned ε-greedy/TD(λ) simulator reproduced in Phase 3.5.
 
 Participant parameters come from Phase 6 [model.json](../phase_06_behavior/results/model.json), checked against [sr_parameters.csv](../phase_06_behavior/results/sr_parameters.csv). Primary Hybrid coefficients and temperature come from [map_information_model.json](hybrid/results/map_information_model.json): 11 coefficients fitted on healthy-human mazes 1–15, then temperature calibrated on 16–20. The schedule is `T(t)=.65+.15*exp(-t/.5)`. This rerun reused that checkpoint without fitting again. `local_features.py` enforces the policy boundary; shared code reuses `ccm` and Phase 6 `policy_step`.
+
+## Separate all-memory forgetting study
+
+The [separate all-memory forgetting study](all_memory_forgetting/README.md) extends this phase without replacing its original memory-decay definition. It compares the existing return to `M0`, SR forgetting toward `I`, and the same SR forgetting plus trial-end decay of raw successful-edge and maze-visit counts. Within-trial visits remain intact. At δ=.5, success is 79.55%, 75.84%, and 66.21%, respectively; all-memory versus SR-only loses 9.62 percentage points [9.10,10.15]. It uses the same frozen local Hybrid, 100 paired seeds and evaluation block. Its six PNGs and tables are isolated in `all_memory_forgetting/`. No recovery of these new forgetting rules was run. Reproduce with `python phase_07_cognitive_constraints/all_memory_forgetting/run.py`.
 
 ## Historical map-information comparison
 
@@ -89,7 +101,9 @@ Single-constraint levels are δ={0,.01,.05,.2,.5,1}, k={∞,16,8,6,4,1}, and ε=
 - **Size:** each condition has 180,000 generated trials, including 90,000 evaluation trials. There are 16 distinct single-constraint conditions and 8 joint-study conditions; repeated controls are not independent evidence.
 - **Intervals:** 95% Student-t Monte Carlo intervals over 100 seed cohorts, each pooling the same 18 participants. Contrasts use paired seed differences. Intervals exclude population and fitted-parameter uncertainty.
 
-Severity matching used calibration-only targets relative to baseline success. No qualifying match was obtained: δ/k settings were much less impaired than lapse settings. Equal parameter settings are not equal impairment.
+Severity matching uses calibration-only targets relative to each model's baseline success and is stored separately in `matching.json`. Hybrid has no qualifying match: δ/k settings were much less impaired than lapse settings. The cross-model comparison uses fixed common conditions, not severity-matched conditions. Equal parameter settings are not equal impairment.
+
+For Pure SR, the pilot selected k=6 versus ε=.35 and k=1 versus ε=.65. The first pair does not retain the ≤1 percentage point success gap on evaluation (11.59% versus 9.19%). The stronger pair does (5.66% versus 5.85%), with similarly close aggregate revisit rates (62.04% versus 61.99%). Both pairs are retained; neither was chosen using evaluation outcomes. There is no three-family impairment match because decay improves navigation.
 
 ## Measures
 
@@ -108,9 +122,9 @@ Failure-penalized excess is an assigned loss, not estimated eventual path length
 
 ## Recovery
 
-The [recovery figure](hybrid/figures/recovery.png) tests a controlled question: **after generating synthetic paths with a known constraint, can candidate models recover what generated them?** The mechanism-selection routine does not receive the generating label; participant α/γ/β and the fitted policy remain known and fixed. This is not inference on TBI patients.
+The recovery figures ([Pure SR](pure_sr/figures/recovery.png), [Hybrid](hybrid/figures/recovery.png)) test a controlled question: **after generating synthetic paths with a known constraint, can candidate models recover what generated them?** The mechanism-selection routine does not receive the generating constraint label; the base architecture, participant α/γ/β, and policy remain known and fixed. Recovery runs separately within each architecture; it does not select SR versus Hybrid. This is not inference on TBI patients.
 
-Seven settings—baseline, δ=.05/.5, k=6/1, ε=.35/.65—use 20 seeds (2000–2019), 18 participants, and 100 trials per sequence: 2,520 individual sequences and 140 pooled cohorts. Candidate strengths are selected on mazes 16–20; mechanism likelihoods are compared on 21–25.
+The same seven settings—baseline, δ=.05/.5, k=6/1, ε=.35/.65—use 20 seeds (2000–2019), 18 participants, and 100 trials per sequence: 2,520 individual sequences and 140 pooled cohorts per model. Candidate strengths are selected on mazes 16–20; mechanism likelihoods are compared on 21–25.
 
 - **A: individual mechanism recovery.** Rows are true generating families; columns are recovered families. The diagonal is correct recovery; off-diagonal cells are errors. Non-null rows combine two strengths (720 sequences per family); baseline has 360. “Ambiguous” means retaining exact ties and all valid tie resolutions leaves more than one possible winning family.
 - **B: pooled mechanism recovery.** The same analysis combines all 18 participants' likelihoods, retaining their distinct fixed parameters while assuming a shared constraint family and strength. Each non-null row has 40 cohorts, baseline 20. Pooling supplies more information; it is not individual accuracy.
@@ -120,14 +134,17 @@ Null settings are merged. Exact ties use total-NLL tolerance 1e−8. Descriptive
 
 The rerun Hybrid uniquely recovers δ=.05/.5 mechanisms in 71.39%/83.61% of individual sequences, but their strengths only in 24.44%/18.33%. Strength recovery is 72.50%/92.22% for k=6/1 and 99.72%/100% for ε=.35/.65. Pooling 18 people raises δ strength recovery to 75%/60%; it does not establish individual identifiability.
 
-Baseline recognition is 48.06%, with 41.11% unique false positives and 10.83% exact ambiguity. Thus strong lapse recovery does not establish reliable detection of whether any constraint exists. These fixed-parameter synthetic checks do not validate clinical mechanisms; simultaneous-constraint recovery was not run. See [full recovery results](hybrid/results/recovery_summary.json).
+Hybrid baseline recognition is 48.06%, with 41.11% unique false positives and 10.83% exact ambiguity. Thus strong lapse recovery does not establish reliable detection of whether any constraint exists. These fixed-parameter synthetic checks do not validate clinical mechanisms; simultaneous-constraint recovery was not run. See [Hybrid recovery results](hybrid/results/recovery_summary.json) and [Pure SR recovery results](pure_sr/results/recovery_summary.json).
+
+Pure SR individual mechanism recovery is 94.44% for memory, 91.39% for horizon, and 93.33% for lapses (each merges the two generating strengths). Baseline recognition is 52.50%, with 40.83% false positives and 6.67% ambiguity. Individual exact strength recovery is 80.00%/61.67% for δ=.05/.5, 96.67%/93.89% for k=6/1, and 56.11%/61.94% for ε=.35/.65. Pooled strength recovery is 100% at all six non-null settings, conditional on the known architecture and anchors. Twenty successful cohorts still have a Wilson lower bound of 83.89%; this does not establish individual identifiability or clinical validity.
 
 ## Figures
 
-All 10 final figures are 350 dpi PNGs in `hybrid/figures/`. Labels and captions are in English.
+All final figures are 350 dpi PNGs: nine in `pure_sr/figures/`, ten in `hybrid/figures/`, one shared comparison in `figures/`, and six in the separate `all_memory_forgetting/figures/` experiment. Labels and captions are in English. Result tables and JSON metadata stay outside figure directories.
 
 | Figure | Question and display |
 |---|---|
+| `figures/model_comparison.png` | At the same strengths, how do the policies differ? A/B show absolute success/revisits; C/D show each model's paired change from its own baseline, in percentage points. Hollow circles are Pure SR; filled squares are Local Hybrid. The 95% t intervals use 100 matched seed cohorts. The table also retains the between-model difference in changes. Severity is not matched. |
 | `dose_response.png` | How does constraint strength affect success, penalized excess, and revisits? Each panel has an independent y axis; compare numeric values rather than visual slopes. |
 | `lapse_effects.png` | How do success, revisits, and immediate reversals change with ε? All six tested levels use their actual numeric spacing. |
 | `hybrid/figures/map_information.png` | Separate historical full-map/frozen/refitted comparison; its refitted arm is the current primary. |
@@ -154,10 +171,12 @@ Selection uses no simulated outcomes: sort participants by α, breaking ties by 
 Run from `CCM_Project/`:
 
 ```bash
-# Primary single-constraint experiments and recovery; reuse saved parameters
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/run.py
-# Eight joint settings
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/explore.py
+# Both models: single-constraint experiments and recovery; reuse saved parameters
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/run.py --model both
+# Eight joint settings per model
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/explore.py --model both
+# Cross-model comparison from saved paired cohorts
+python phase_07_cognitive_constraints/compare.py
 # Separate historical map diagnostic; reuse its saved checkpoint when present
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/map_information.py
 # Refresh fixed-seed routes; preserve aggregate tables
@@ -168,8 +187,8 @@ python phase_07_cognitive_constraints/run.py --stage figures
 python phase_07_cognitive_constraints/map_information.py --figures-only
 ```
 
-`run.py` and `explore.py` default to Hybrid; `--model hybrid` remains accepted. `run.py --stage pilot` runs calibration-only simulations. The saved no-layout checkpoint is reused. `map_information.py` fits that checkpoint only if missing and otherwise reuses it for the separate diagnostic. Shared simulation and measures live in `common.py`; `local_features.py` enforces local inputs, and `map_fit.py` reuses Phase 6 fitting/calibration. Results are staged and checked before publication.
+`run.py` and `explore.py` default to both models. Use `--model pure_sr` or `--model hybrid` to run one. `run.py --stage pilot` runs calibration-only simulations. Pure SR reuses the Phase 6 anchors; Hybrid reuses the saved no-layout checkpoint. `map_information.py` fits that checkpoint only if missing and otherwise reuses it for the separate diagnostic. Shared simulation and measures live in `common.py`; `local_features.py` enforces local Hybrid inputs, and `map_fit.py` reuses Phase 6 fitting/calibration. Results are staged and checked before publication.
 
-Numerical checks cover constraint oracles, horizon convergence, legal actions, stopping, seeds, state isolation, and recovery scoring. Local-input tests verify independence from remote geometry/distances and equivalence to zeroing the excluded features. The Hybrid baseline and all eight joint settings reproduce the saved refitted diagnostic paths. Phase 6 is unchanged. All 10 PNGs were opened and checked against saved data; all 60 example paths were independently checked. See [validation.json](validation.json) and the Hybrid result audits.
+Numerical checks cover constraint oracles, horizon convergence, legal actions, stopping, seeds, state isolation, and recovery scoring. Pure SR baseline trajectories exactly match the independent Phase 6 SR simulator. Local-input tests verify Hybrid independence from remote geometry/distances and equivalence to zeroing the excluded features. The Hybrid baseline and all eight joint settings reproduce the saved refitted diagnostic paths. Each original model has 60 fixed-task example paths; the separate all-memory study adds 48 paths. All 179 regression tests passed, including seven new forgetting checks. All final PNGs were opened and checked; the existing ten Hybrid PNGs redraw byte for byte. Phase 6 and all retained Hybrid/Pure SR numerical artifacts are unchanged. See [validation.json](validation.json) and each experiment's result audits.
 
 Storage keeps final summaries, paired seed statistics, recovery session outcomes, fixed route examples, checkpoints, and audit records. The main `pilot.csv` is retained to document severity selection. Unused candidate-fit profiles, fixed-setting pilot tables, and participant-level map-diagnostic score tables are not saved. All final PNGs can be redrawn from the retained files without rerunning simulations.

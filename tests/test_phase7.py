@@ -523,7 +523,7 @@ def test_primary_hybrid_uses_frozen_local_checkpoint_and_original_sr_anchors(
 
     source = common.PHASE / 'hybrid/results/map_information_model.json'
     checkpoint = json.loads(source.read_text())
-    assert common.MODELS == ('hybrid',)
+    assert common.MODELS == ('pure_sr', 'hybrid')
     assert hybrid_context['model'] == 'hybrid'
     assert hybrid_context['local_only'] is True
     assert hybrid_context['policy_source'] == str(source.relative_to(common.ROOT))
@@ -611,25 +611,136 @@ def test_map_diagnostic_reuses_checkpoint_bytes_without_refitting(
     assert len(builds) == 2
 
 
-def test_phase7_public_writers_reject_the_numerical_sr_control(context, tmp_path):
-    from phase_07_cognitive_constraints import explore, run
+def test_phase7_public_protocol_and_recovery_accept_both_models(context, hybrid_context, tmp_path):
+    from phase_07_cognitive_constraints import recovery, run
 
-    for writer in (run.pilot, run.main_experiment, explore.run_model, explore.refresh_examples):
-        with pytest.raises(ValueError, match='Hybrid only'):
-            writer(context, tmp_path/writer.__name__)
-    with pytest.raises(ValueError, match='Hybrid only'):
-        run.protocol(context)
-    assert not list(tmp_path.iterdir())
+    assert recovery.DEFAULT_CONDITIONS == (
+        ('baseline', 0.), ('memory_decay', .05), ('memory_decay', .5),
+        ('limited_planning', 6), ('limited_planning', 1),
+        ('lapses', .35), ('lapses', .65),
+    )
+    reports = []
+    for current in (context, hybrid_context):
+        model = current['model']
+        assert run.protocol(current)['model'] == model
+        # One null condition and two seeds exercise the public writer and
+        # cohort summaries without repeating the full recovery experiment.
+        output = tmp_path / model
+        report = recovery.run_recovery(current, output,
+            generating_conditions=[('baseline', 0.)], seeds=SEEDS)
+        assert report['model'] == model
+        assert report['individual_sessions'] == 18 * len(SEEDS)
+        assert report['pooled_sessions'] == len(SEEDS)
+        assert report['protocol']['local_only'] == (model == 'hybrid')
+        assert report['numerical_checks']['model'] == model
+        assert {p.name for p in output.iterdir()} == {'recovery_sessions.csv', 'recovery_summary.json'}
+        saved = json.loads((output / 'recovery_summary.json').read_text())
+        assert saved['protocol']['generating_conditions'] == [{'mechanism': 'baseline', 'level': 0.}]
+        reports.append(report)
+    assert reports[0]['protocol']['hybrid_parameters'] == 'not used'
+    assert reports[0]['protocol']['candidate_levels'] == reports[1]['protocol']['candidate_levels']
 
 
 @pytest.mark.parametrize('runner_name', ['run', 'explore'])
-@pytest.mark.parametrize('model', ['pure_sr', 'both'])
-def test_phase7_cli_rejects_removed_model_choices(runner_name, model, monkeypatch):
+@pytest.mark.parametrize('model', ['pure_sr', 'hybrid', 'both'])
+def test_phase7_cli_dispatches_requested_models_without_simulation(runner_name, model, tmp_path, monkeypatch):
     import importlib
     import sys
 
+    from phase_07_cognitive_constraints import plot, plot_exploration
+
     runner = importlib.import_module('phase_07_cognitive_constraints.' + runner_name)
-    monkeypatch.setattr(sys, 'argv', [runner_name + '.py', '--model', model])
-    with pytest.raises(SystemExit) as error:
-        runner.main()
-    assert error.value.code == 2
+    monkeypatch.setattr(runner, 'PHASE', tmp_path)
+    monkeypatch.setattr(runner, 'digest', lambda path: 'test-render-hash')
+    monkeypatch.setattr(runner, 'source_hashes', lambda: {})
+    seen = []
+
+    def render(directory, *args):
+        seen.append(directory.name)
+        return {'status': 'PASS'}
+
+    monkeypatch.setattr(plot, 'render', render)
+    monkeypatch.setattr(plot_exploration, 'plot_model', render)
+    if hasattr(plot, 'render_comparison'):
+        monkeypatch.setattr(plot, 'render_comparison', lambda directory: {'status': 'PASS'})
+    for name in ('pure_sr', 'hybrid'):
+        output = tmp_path / name / 'results'
+        output.mkdir(parents=True)
+        for filename in ('validation.json', 'exploration_validation.json'):
+            (output / filename).write_text('{}')
+    arguments = ['--stage', 'figures'] if runner_name == 'run' else ['--figures-only']
+    monkeypatch.setattr(sys, 'argv', [runner_name + '.py', '--model', model, *arguments])
+    runner.main()
+    assert seen == (['pure_sr', 'hybrid'] if model == 'both' else [model])
+
+
+def test_sr_recovery_baseline_matches_independent_softmax_and_ignores_hybrid_inputs(context):
+    from scipy.special import logsumexp
+    from phase_07_cognitive_constraints import recovery
+
+    small = dict(context)
+    for key in ('parameters', 'prior', 'prior_bank', 'warm_values', 'warm_bank', 'starts'):
+        small[key] = context[key][:1]
+    paths = common.simulate_constraints(small, [SEEDS[0]])
+    losses, counts, grid = recovery.score_paths(small, paths)
+    alpha, gamma, beta = small['parameters'][0]
+    values = small['warm_values'][0].copy()
+    expected, uniform, expected_counts = np.zeros(2), np.zeros(2), np.zeros(2, dtype=int)
+    checked_probabilities = False
+    for maze, trials in enumerate(paths[0, 0]):
+        split = int(maze >= 5)
+        for padded in trials:
+            path = padded[padded >= 0]
+            for state, nxt in zip(path[:-1], path[1:]):
+                neighbors = small['allowed'][maze + 15, state]
+                legal = neighbors[neighbors >= 0]
+                logits = beta * values[legal]
+                normalizer = logsumexp(logits)
+                if not checked_probabilities:
+                    actual = np.array([np.exp(recovery._log_choice(values, neighbors, x, beta)[0])
+                                       for x in legal])
+                    np.testing.assert_allclose(actual, np.exp(logits-normalizer), atol=1e-14, rtol=1e-13)
+                    checked_probabilities = True
+                expected[split] += normalizer - beta * values[nxt]
+                uniform[split] += np.log(len(legal))
+                expected_counts[split] += 1
+                values[state] += alpha * (gamma * values[nxt] - values[state])
+    assert checked_probabilities
+    np.testing.assert_array_equal(counts[0, 0], expected_counts)
+    np.testing.assert_allclose(losses[0, 0, :, 0], expected, atol=1e-9, rtol=1e-12)
+    epsilon_one = grid['candidates'].index(('lapses', 1.))
+    np.testing.assert_allclose(losses[0, 0, :, epsilon_one], uniform, atol=1e-9, rtol=1e-12)
+    poisoned = dict(small, coefficients=np.full(16, np.nan), temperature=np.full(10, np.nan),
+                    distance=np.full_like(small['distance'], np.nan), local_only=True)
+    altered, altered_counts, _ = recovery.score_paths(poisoned, paths, grid)
+    np.testing.assert_array_equal(altered, losses)
+    np.testing.assert_array_equal(altered_counts, counts)
+
+
+def test_recovery_preserves_shared_sr_state_across_architectures(context, hybrid_context):
+    from phase_07_cognitive_constraints import recovery
+
+    shared = dict(context)
+    keys = ('parameters', 'prior', 'prior_bank', 'warm_values', 'warm_bank', 'starts')
+    for key in keys:
+        shared[key] = context[key][:1]
+    hybrid = dict(hybrid_context)
+    for key in keys:
+        hybrid[key] = shared[key]  # Deliberately share the exact input buffers.
+    before = {key: shared[key].copy() for key in keys}
+    paths = [common.simulate_constraints(current, SEEDS, delta=.5) for current in (shared, hybrid)]
+    copies = [path.copy() for path in paths]
+    expected = [recovery.score_paths(current, path)[:2] for current, path in zip((shared, hybrid), paths)]
+    # Reverse architecture order and seed order to expose in-place candidate replay.
+    for current, path, (losses, counts) in reversed(list(zip((shared, hybrid), paths, expected))):
+        repeated, repeated_counts, _ = recovery.score_paths(current, path)
+        reordered, reordered_counts, _ = recovery.score_paths(current, path[:, ::-1].copy())
+        np.testing.assert_array_equal(repeated, losses)
+        np.testing.assert_array_equal(repeated_counts, counts)
+        np.testing.assert_array_equal(reordered, losses[:, ::-1])
+        np.testing.assert_array_equal(reordered_counts, counts[:, ::-1])
+    for key in keys:
+        np.testing.assert_array_equal(shared[key], before[key])
+        np.testing.assert_array_equal(hybrid[key], before[key])
+    for actual, original in zip(paths, copies):
+        np.testing.assert_array_equal(actual, original)

@@ -1,0 +1,1150 @@
+{
+  "status": "PASS",
+  "scientific_status": "EXPLORATORY",
+  "model": "pure_sr",
+  "checks": {
+    "model": "pure_sr",
+    "reference_baseline_paths_exact": true,
+    "policy_source": "phase_06_behavior/results/model.json",
+    "policy_sha256": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+    "local_only": false,
+    "baseline_trials_compared": 180000,
+    "trajectories_audited_including_aliases": 3240000,
+    "unique_main_generated_trials": 2880000,
+    "unique_main_evaluation_trials": 1440000,
+    "baseline_archived_metrics_match": true,
+    "shared_states_unchanged": true,
+    "path_hashes": [
+      {
+        "mechanism": "memory_decay",
+        "level": 0.0,
+        "all_paths_sha256": "ac2330195c84189fb8165d9e4b7f3fc1fb1bce6c79313a7479aca83cc114e135",
+        "trials": 180000
+      },
+      {
+        "mechanism": "memory_decay",
+        "level": 0.01,
+        "all_paths_sha256": "8cd2d918561e4b4af0c24ca0ef030d3c883d2fbc3a0b796ffa011f3ff540bba0",
+        "trials": 180000
+      },
+      {
+        "mechanism": "memory_decay",
+        "level": 0.05,
+        "all_paths_sha256": "58e01bd5f4493acec1dad0048d22811fe92b12018c39ae53cd033dc3190efa97",
+        "trials": 180000
+      },
+      {
+        "mechanism": "memory_decay",
+        "level": 0.2,
+        "all_paths_sha256": "26facf1e50dc324b681d1729defad8f63f3f484509f8118c63de2447ac1bf875",
+        "trials": 180000
+      },
+      {
+        "mechanism": "memory_decay",
+        "level": 0.5,
+        "all_paths_sha256": "353d79e3bf8481c8ef8ea43b84ed824188df25ea149326ef26377132629fa780",
+        "trials": 180000
+      },
+      {
+        "mechanism": "memory_decay",
+        "level": 1.0,
+        "all_paths_sha256": "617ae94d01d593d754277e2f98049affec6a78e3a19ee9478b74144fd2151dab",
+        "trials": 180000
+      },
+      {
+        "mechanism": "limited_planning",
+        "level": -1,
+        "all_paths_sha256": "ac2330195c84189fb8165d9e4b7f3fc1fb1bce6c79313a7479aca83cc114e135",
+        "trials": 180000
+      },
+      {
+        "mechanism": "limited_planning",
+        "level": 16,
+        "all_paths_sha256": "77e48ac56fd13977268ea6e1dfc80979d495b61847bdac9a17a6b29b8e56af5f",
+        "trials": 180000
+      },
+      {
+        "mechanism": "limited_planning",
+        "level": 8,
+        "all_paths_sha256": "1e39a69b84e922d52db2b93eccc5205a2fbe76bd57c7d68e78fcd7dc8acdb5c0",
+        "trials": 180000
+      },
+      {
+        "mechanism": "limited_planning",
+        "level": 6,
+        "all_paths_sha256": "72a39cfc9412a75bf3e997bc2a5856938f7339c78b080020afeec0fcc71659da",
+        "trials": 180000
+      },
+      {
+        "mechanism": "limited_planning",
+        "level": 4,
+        "all_paths_sha256": "53365481e0289b6301faacd0d2fe7a504bec156326446c15bed97871079e7ec1",
+        "trials": 180000
+      },
+      {
+        "mechanism": "limited_planning",
+        "level": 1,
+        "all_paths_sha256": "4fc8c73324f73c812a142767f693e476a4c9a59b91bbdf54fb2708be99d22b90",
+        "trials": 180000
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.0,
+        "all_paths_sha256": "ac2330195c84189fb8165d9e4b7f3fc1fb1bce6c79313a7479aca83cc114e135",
+        "trials": 180000
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.05,
+        "all_paths_sha256": "726bb5d4c71a4157dff15dc8bd1f4f2d3db24d7a805ff820938bb2457ef0f0d5",
+        "trials": 180000
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.15,
+        "all_paths_sha256": "e6d7d86c48e34a59d5b791c386e70811ee48dfe4bac8c056766f40e4240f66c2",
+        "trials": 180000
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.35,
+        "all_paths_sha256": "734e1bd8fa1bc22389295b62a663047036fe7d1d0f44b66ffb6e7d3cb47ee87e",
+        "trials": 180000
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.65,
+        "all_paths_sha256": "eabaa713c03a87230227e60ade8df9c3394dfac18699d70964c3dd648630d4f8",
+        "trials": 180000
+      },
+      {
+        "mechanism": "lapses",
+        "level": 1.0,
+        "all_paths_sha256": "ada6f5ea27e0b057351deb1c50a58c8c99778dbd9cd47e5a0334ee890ebbb78a",
+        "trials": 180000
+      }
+    ]
+  },
+  "recovery": {
+    "model": "pure_sr",
+    "status": "EXPLORATORY",
+    "execution_status": "COMPLETE",
+    "numerical_checks": {
+      "status": "PASS",
+      "model": "pure_sr",
+      "local_only": false,
+      "independent_numpy_replay_max_error": 5.684341886080802e-14,
+      "oracle_generated_mazes": 1,
+      "empty_trial_in_oracle": true,
+      "hybrid_map_history_and_route_features_checked": false,
+      "hybrid_local_history_and_route_features_checked": false,
+      "null_aliases_equal": true,
+      "alpha_zero_delta_profile_range": 1.1368683772161603e-13
+    },
+    "protocol": {
+      "model": "pure_sr",
+      "train_mazes": [
+        1,
+        15
+      ],
+      "strength_selection_mazes": [
+        16,
+        20
+      ],
+      "mechanism_evaluation_mazes": [
+        21,
+        25
+      ],
+      "seeds": [
+        2000,
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "architecture_comparison": "Recovery candidates share the generating architecture; SR and Hybrid are analyzed separately",
+      "generating_conditions": [
+        {
+          "mechanism": "baseline",
+          "level": 0.0
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.05
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.5
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 6.0
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 1.0
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.35
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.65
+        }
+      ],
+      "local_only": false,
+      "policy_source": "phase_06_behavior/results/model.json",
+      "policy_sha256": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+      "fixed_parameters": "Phase06 participant alpha/gamma/beta; never refitted",
+      "hybrid_parameters": "not used",
+      "policy": "Pure SR legal-action softmax with fixed participant beta",
+      "information": "SR prior and legal current actions; no full-map distance feature",
+      "candidate_levels": {
+        "memory_decay": [
+          0.0,
+          0.005,
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.35,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "limited_planning": [
+          -1,
+          32,
+          24,
+          16,
+          12,
+          8,
+          6,
+          4,
+          2,
+          1,
+          0
+        ],
+        "lapses": [
+          0.0,
+          0.025,
+          0.05,
+          0.1,
+          0.15,
+          0.25,
+          0.35,
+          0.5,
+          0.65,
+          0.8,
+          1.0
+        ]
+      },
+      "initialization": "human training-only warmup; each candidate replays all generated maze16--25 transitions",
+      "intervention_onset": "maze16; after-trial decay includes empty and unsuccessful trials",
+      "null_class": "delta0 = horizon infinity(-1) = epsilon0, collapsed to baseline",
+      "validation_tie_tolerance_total_nll": 1e-08,
+      "tie_rule": "retain exact validation minimizer sets; evaluation winner union over every possible fixed tie resolution",
+      "near_tie_total_nll": 2.0,
+      "near_tie_interpretation": "descriptive likelihood band, not a confidence region or identifiability test",
+      "strength_recovery": "correct-family validation minimizer exact-in-set and unique-exact; discrete grid resolution",
+      "pooled_interpretation": "one common mechanism/strength over the 18 fixed participants, distinct from individual recovery",
+      "interval": "Individual: 95% Student-t Monte Carlo interval over matched seed-cohort mean rates, not clipped to [0,1]. Pooled: 95% Wilson interval over independent binary seed-cohort classifications. Both condition on fixed anchors and mazes.",
+      "population_generalization": "not tested",
+      "prior_phase4_recovery": "FAIL unchanged"
+    },
+    "individual_sessions": 2520,
+    "pooled_sessions": 140,
+    "generated_trials": 252000,
+    "alpha_zero_delta_uninformative_participants": [
+      6
+    ],
+    "generating_paths": [
+      {
+        "model": "pure_sr",
+        "condition_id": "baseline:0",
+        "generating_mechanism": "baseline",
+        "generating_level": 0.0,
+        "path_sha256": "0b858ea94ed83df407036ee3c05e7b548eeff5b4f64f878f9204eb74f7e2a126",
+        "generated_trials": 36000
+      },
+      {
+        "model": "pure_sr",
+        "condition_id": "memory_decay:0.05",
+        "generating_mechanism": "memory_decay",
+        "generating_level": 0.05,
+        "path_sha256": "389d035f0e86fd3ff08e1a7a463ede172dc3b62d6f280240af509d71f7f32288",
+        "generated_trials": 36000
+      },
+      {
+        "model": "pure_sr",
+        "condition_id": "memory_decay:0.5",
+        "generating_mechanism": "memory_decay",
+        "generating_level": 0.5,
+        "path_sha256": "eae9def6ec6464c5e5c0ba2596c55806733f388842591d9953226e4a1622648d",
+        "generated_trials": 36000
+      },
+      {
+        "model": "pure_sr",
+        "condition_id": "limited_planning:6",
+        "generating_mechanism": "limited_planning",
+        "generating_level": 6.0,
+        "path_sha256": "9143532adcd284a7dfd35b2a1d37abf6b5c698e939ad9e52e30b1c3af0f13b0f",
+        "generated_trials": 36000
+      },
+      {
+        "model": "pure_sr",
+        "condition_id": "limited_planning:1",
+        "generating_mechanism": "limited_planning",
+        "generating_level": 1.0,
+        "path_sha256": "a2771dd8271f4358c564cd9db57ecca6cf453ae1d9309d19625e5db27cab78b7",
+        "generated_trials": 36000
+      },
+      {
+        "model": "pure_sr",
+        "condition_id": "lapses:0.35",
+        "generating_mechanism": "lapses",
+        "generating_level": 0.35,
+        "path_sha256": "d0ccbdaec58e75c1a428631c07fa475fd1d46559fba1b604d9d9835c293ad16f",
+        "generated_trials": 36000
+      },
+      {
+        "model": "pure_sr",
+        "condition_id": "lapses:0.65",
+        "generating_mechanism": "lapses",
+        "generating_level": 0.65,
+        "path_sha256": "ca93f67255cbe36d8d33f4661226d8df5bddc4bc85b0bf3d97bf17cf59a82d2e",
+        "generated_trials": 36000
+      }
+    ],
+    "mechanism_confusion": {
+      "individual": {
+        "truth_order": [
+          "baseline",
+          "memory_decay",
+          "limited_planning",
+          "lapses"
+        ],
+        "prediction_order": [
+          "baseline",
+          "memory_decay",
+          "limited_planning",
+          "lapses",
+          "ambiguous"
+        ],
+        "counts": [
+          [
+            189,
+            10,
+            97,
+            40,
+            24
+          ],
+          [
+            0,
+            680,
+            0,
+            10,
+            30
+          ],
+          [
+            31,
+            1,
+            658,
+            20,
+            10
+          ],
+          [
+            17,
+            0,
+            31,
+            672,
+            0
+          ]
+        ],
+        "row_proportions": [
+          [
+            0.525,
+            0.027777777777777776,
+            0.26944444444444443,
+            0.1111111111111111,
+            0.06666666666666667
+          ],
+          [
+            0.0,
+            0.9444444444444444,
+            0.0,
+            0.013888888888888888,
+            0.041666666666666664
+          ],
+          [
+            0.043055555555555555,
+            0.001388888888888889,
+            0.9138888888888889,
+            0.027777777777777776,
+            0.013888888888888888
+          ],
+          [
+            0.02361111111111111,
+            0.0,
+            0.043055555555555555,
+            0.9333333333333333,
+            0.0
+          ]
+        ]
+      },
+      "pooled": {
+        "truth_order": [
+          "baseline",
+          "memory_decay",
+          "limited_planning",
+          "lapses"
+        ],
+        "prediction_order": [
+          "baseline",
+          "memory_decay",
+          "limited_planning",
+          "lapses",
+          "ambiguous"
+        ],
+        "counts": [
+          [
+            18,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            40,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            40,
+            0
+          ]
+        ],
+        "row_proportions": [
+          [
+            0.9,
+            0.0,
+            0.05,
+            0.05,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "condition_summaries": [
+      {
+        "condition_id": "baseline:0",
+        "generating_mechanism": "baseline",
+        "generating_level": 0.0,
+        "unit": "individual",
+        "model": "pure_sr",
+        "sessions": 360,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 0.525,
+            "low": 0.4733588702485765,
+            "high": 0.5766411297514236
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 0.5916666666666667,
+            "low": 0.5300941871151263,
+            "high": 0.653239146218207
+          }
+        }
+      },
+      {
+        "condition_id": "baseline:0",
+        "generating_mechanism": "baseline",
+        "generating_level": 0.0,
+        "unit": "pooled",
+        "model": "pure_sr",
+        "sessions": 20,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 0.9,
+            "low": 0.6989663547715128,
+            "high": 0.9721335187862319
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 0.9,
+            "low": 0.6989663547715128,
+            "high": 0.9721335187862319
+          }
+        }
+      },
+      {
+        "condition_id": "memory_decay:0.05",
+        "generating_mechanism": "memory_decay",
+        "generating_level": 0.05,
+        "unit": "individual",
+        "model": "pure_sr",
+        "sessions": 360,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 0.9444444444444441,
+            "low": 0.944444444444444,
+            "high": 0.9444444444444442
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 0.986111111111111,
+            "low": 0.974559952427031,
+            "high": 0.9976622697951911
+          },
+          "strength_exact_in_set": {
+            "mean": 0.8555555555555557,
+            "low": 0.8193701182505899,
+            "high": 0.8917409928605216
+          },
+          "strength_unique_exact": {
+            "mean": 0.8,
+            "low": 0.7638145626950341,
+            "high": 0.836185437304966
+          }
+        }
+      },
+      {
+        "condition_id": "memory_decay:0.05",
+        "generating_mechanism": "memory_decay",
+        "generating_level": 0.05,
+        "unit": "pooled",
+        "model": "pure_sr",
+        "sessions": 20,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_exact_in_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_unique_exact": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          }
+        }
+      },
+      {
+        "condition_id": "memory_decay:0.5",
+        "generating_mechanism": "memory_decay",
+        "generating_level": 0.5,
+        "unit": "individual",
+        "model": "pure_sr",
+        "sessions": 360,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 0.9444444444444441,
+            "low": 0.944444444444444,
+            "high": 0.9444444444444442
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 0.986111111111111,
+            "low": 0.974559952427031,
+            "high": 0.9976622697951911
+          },
+          "strength_exact_in_set": {
+            "mean": 0.6722222222222222,
+            "low": 0.6407713775231667,
+            "high": 0.7036730669212776
+          },
+          "strength_unique_exact": {
+            "mean": 0.6166666666666666,
+            "low": 0.5852158219676111,
+            "high": 0.648117511365722
+          }
+        }
+      },
+      {
+        "condition_id": "memory_decay:0.5",
+        "generating_mechanism": "memory_decay",
+        "generating_level": 0.5,
+        "unit": "pooled",
+        "model": "pure_sr",
+        "sessions": 20,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_exact_in_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_unique_exact": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          }
+        }
+      },
+      {
+        "condition_id": "limited_planning:6",
+        "generating_mechanism": "limited_planning",
+        "generating_level": 6.0,
+        "unit": "individual",
+        "model": "pure_sr",
+        "sessions": 360,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 0.8777777777777779,
+            "low": 0.85303923353901,
+            "high": 0.9025163220165457
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 0.8777777777777779,
+            "low": 0.85303923353901,
+            "high": 0.9025163220165457
+          },
+          "strength_exact_in_set": {
+            "mean": 0.9666666666666666,
+            "low": 0.9470637003400868,
+            "high": 0.9862696329932463
+          },
+          "strength_unique_exact": {
+            "mean": 0.9666666666666666,
+            "low": 0.9470637003400868,
+            "high": 0.9862696329932463
+          }
+        }
+      },
+      {
+        "condition_id": "limited_planning:6",
+        "generating_mechanism": "limited_planning",
+        "generating_level": 6.0,
+        "unit": "pooled",
+        "model": "pure_sr",
+        "sessions": 20,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_exact_in_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_unique_exact": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          }
+        }
+      },
+      {
+        "condition_id": "limited_planning:1",
+        "generating_mechanism": "limited_planning",
+        "generating_level": 1.0,
+        "unit": "individual",
+        "model": "pure_sr",
+        "sessions": 360,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 0.9499999999999998,
+            "low": 0.9197015948178751,
+            "high": 0.9802984051821246
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 0.9777777777777776,
+            "low": 0.9564367711355194,
+            "high": 0.9991187844200359
+          },
+          "strength_exact_in_set": {
+            "mean": 0.9777777777777779,
+            "low": 0.9600827498575646,
+            "high": 0.9954728056979911
+          },
+          "strength_unique_exact": {
+            "mean": 0.9388888888888889,
+            "low": 0.9167299245097295,
+            "high": 0.9610478532680483
+          }
+        }
+      },
+      {
+        "condition_id": "limited_planning:1",
+        "generating_mechanism": "limited_planning",
+        "generating_level": 1.0,
+        "unit": "pooled",
+        "model": "pure_sr",
+        "sessions": 20,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_exact_in_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_unique_exact": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          }
+        }
+      },
+      {
+        "condition_id": "lapses:0.35",
+        "generating_mechanism": "lapses",
+        "generating_level": 0.35,
+        "unit": "individual",
+        "model": "pure_sr",
+        "sessions": 360,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 0.9444444444444441,
+            "low": 0.9205844736642621,
+            "high": 0.9683044152246261
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 0.9444444444444441,
+            "low": 0.9205844736642621,
+            "high": 0.9683044152246261
+          },
+          "strength_exact_in_set": {
+            "mean": 0.5611111111111111,
+            "low": 0.5033399181987906,
+            "high": 0.6188823040234316
+          },
+          "strength_unique_exact": {
+            "mean": 0.5611111111111111,
+            "low": 0.5033399181987906,
+            "high": 0.6188823040234316
+          }
+        }
+      },
+      {
+        "condition_id": "lapses:0.35",
+        "generating_mechanism": "lapses",
+        "generating_level": 0.35,
+        "unit": "pooled",
+        "model": "pure_sr",
+        "sessions": 20,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_exact_in_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_unique_exact": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          }
+        }
+      },
+      {
+        "condition_id": "lapses:0.65",
+        "generating_mechanism": "lapses",
+        "generating_level": 0.65,
+        "unit": "individual",
+        "model": "pure_sr",
+        "sessions": 360,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 0.9222222222222222,
+            "low": 0.8977730276360463,
+            "high": 0.9466714168083981
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 0.9222222222222222,
+            "low": 0.8977730276360463,
+            "high": 0.9466714168083981
+          },
+          "strength_exact_in_set": {
+            "mean": 0.6194444444444445,
+            "low": 0.55963070512802,
+            "high": 0.6792581837608689
+          },
+          "strength_unique_exact": {
+            "mean": 0.6194444444444445,
+            "low": 0.55963070512802,
+            "high": 0.6792581837608689
+          }
+        }
+      },
+      {
+        "condition_id": "lapses:0.65",
+        "generating_mechanism": "lapses",
+        "generating_level": 0.65,
+        "unit": "pooled",
+        "model": "pure_sr",
+        "sessions": 20,
+        "seed_cohorts": 20,
+        "rates": {
+          "mechanism_unique_correct": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "mechanism_truth_in_winner_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_exact_in_set": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          },
+          "strength_unique_exact": {
+            "mean": 1.0,
+            "low": 0.8388748419471806,
+            "high": 1.0
+          }
+        }
+      }
+    ],
+    "limitations": [
+      "Finite-sample, fixed-anchor grid recovery does not establish general identifiability.",
+      "Baseline navigation is near the timeout floor; decay toward the pretrained prior may improve performance.",
+      "Finite horizon changes value magnitude as well as predictive reach while beta remains fixed.",
+      "Recovery is conditional on the selected architecture, fixed participant anchors and policy, mazes, and candidate grid.",
+      "Behavior matching must come from the separate frozen validation calibration; this recovery scorer does not establish matched severity."
+    ]
+  },
+  "figure_audit": {
+    "cohort_rows": 27000,
+    "summary_rows": 270,
+    "cohort_source_sha256": {
+      "results/cohorts.csv": "5cf4e14235beff02d2e89914d98c3051d289475ee0f514bdf87e4e9d03d62015"
+    },
+    "all_plotted_summary_metrics_recomputed": true,
+    "uncertainty_unit": "independent seed cohorts; fixed participants, parameters, mazes and starts",
+    "model": "pure_sr",
+    "figures": [
+      {
+        "name": "dose_response",
+        "png": "dose_response.png",
+        "png_dpi": 350,
+        "source_sha256": {
+          "summary.csv": "df7d8d3fcdb897b4b95fa907adcf39f4fff903c61f344c14a3aa0111cbbf0a82"
+        },
+        "plotted_numeric_sha256": "94314a1c94f2ad00a6b38ca791294e29d652a6457b4a6c31c7978aaf229741af",
+        "plotted_series": 9,
+        "numeric_arrays_checked": true,
+        "png_sha256": "42a469d8083654970bd03407cf941ff6edbd1c0fa97a72dee18b27c7ea0d2cb9",
+        "independent_y_axes": true,
+        "axis_limits": [
+          {
+            "mechanism": "memory_decay",
+            "metric": "success",
+            "limits": [
+              10.82738352940531,
+              26.034653195755762
+            ]
+          },
+          {
+            "mechanism": "limited_planning",
+            "metric": "success",
+            "limits": [
+              4.488417498547118,
+              14.003350478896662
+            ]
+          },
+          {
+            "mechanism": "lapses",
+            "metric": "success",
+            "limits": [
+              0.2571239011522568,
+              14.522983025945154
+            ]
+          },
+          {
+            "mechanism": "memory_decay",
+            "metric": "penalized_excess",
+            "limits": [
+              28.992333449550607,
+              31.640774686018304
+            ]
+          },
+          {
+            "mechanism": "limited_planning",
+            "metric": "penalized_excess",
+            "limits": [
+              31.083804207331255,
+              32.7376955617458
+            ]
+          },
+          {
+            "mechanism": "lapses",
+            "metric": "penalized_excess",
+            "limits": [
+              30.998037941256836,
+              33.436078014066084
+            ]
+          },
+          {
+            "mechanism": "memory_decay",
+            "metric": "revisit_rate",
+            "limits": [
+              57.45152937245502,
+              63.18863784634666
+            ]
+          },
+          {
+            "mechanism": "limited_planning",
+            "metric": "revisit_rate",
+            "limits": [
+              61.68019861303401,
+              64.45824579402891
+            ]
+          },
+          {
+            "mechanism": "lapses",
+            "metric": "revisit_rate",
+            "limits": [
+              61.83938408694323,
+              62.6497784954446
+            ]
+          }
+        ],
+        "axis_scale_note": "Compare numeric values, not visual distances across panels.",
+        "all_confidence_intervals_within_axes": true
+      },
+      {
+        "name": "lapse_effects",
+        "png": "lapse_effects.png",
+        "png_dpi": 350,
+        "source_sha256": {
+          "summary.csv": "df7d8d3fcdb897b4b95fa907adcf39f4fff903c61f344c14a3aa0111cbbf0a82"
+        },
+        "plotted_numeric_sha256": "a79f14cde667e184abd0d9e5b51acee2b5c07cc41de18704e01d086a6af15f51",
+        "plotted_series": 3,
+        "numeric_arrays_checked": true,
+        "png_sha256": "48df57f7932ffa9333173a1edfbacf752a81a6a11bc5af6779587d4bfc83b68b",
+        "levels": [
+          0.0,
+          0.05,
+          0.15,
+          0.35,
+          0.65,
+          1.0
+        ],
+        "metrics": [
+          "success",
+          "revisit_rate",
+          "reverse_rate"
+        ],
+        "split": "evaluation",
+        "group": "overall",
+        "independent_y_axes": true,
+        "x_axis": "Actual lapse probabilities; linear numeric spacing.",
+        "axis_limits": [
+          {
+            "metric": "success",
+            "limits": [
+              0.2571239011522568,
+              14.522983025945154
+            ]
+          },
+          {
+            "metric": "revisit_rate",
+            "limits": [
+              61.83938408694323,
+              62.6497784954446
+            ]
+          },
+          {
+            "metric": "reverse_rate",
+            "limits": [
+              30.600594024855827,
+              31.879127320121334
+            ]
+          }
+        ],
+        "all_confidence_intervals_within_axes": true,
+        "uncertainty_unit": "independent seed cohorts; fixed participants, tasks and parameters"
+      },
+      {
+        "name": "behavior_profiles",
+        "png": "behavior_profiles.png",
+        "png_dpi": 350,
+        "source_sha256": {
+          "summary.csv": "df7d8d3fcdb897b4b95fa907adcf39f4fff903c61f344c14a3aa0111cbbf0a82",
+          "matching.json": "f52a969a9aec82a3dd6512d6a5e2ac0f851637dfb618fe855e99410fa5683d8c"
+        },
+        "plotted_numeric_sha256": "fcbe929a33fcbeecedc0b23506b5a06003f3fc7c0da6ed2eeb8f59f61f6b797f",
+        "plotted_series": 20,
+        "numeric_arrays_checked": true,
+        "png_sha256": "731bc9391b1d5d84f2c097bb0fd9538823195eef9ea14c4fd374753a8a98179f",
+        "profile_conditions": [
+          {
+            "mechanism": "limited_planning",
+            "level": 6.0
+          },
+          {
+            "mechanism": "lapses",
+            "level": 0.35
+          },
+          {
+            "mechanism": "limited_planning",
+            "level": 1.0,
+            "linestyle": "--"
+          },
+          {
+            "mechanism": "lapses",
+            "level": 0.65,
+            "linestyle": "--"
+          }
+        ]
+      },
+      {
+        "name": "recovery",
+        "png": "recovery.png",
+        "png_dpi": 350,
+        "source_sha256": {
+          "recovery_summary.json": "0795223d60b066366b3a65a2f61828777617543e97b8e1af32cf5ef310740287"
+        },
+        "plotted_numeric_sha256": "184c72ecb1d9c8523cc420cb682120d8405b9168268b642ddf743de8c0f76e4c",
+        "plotted_series": 26,
+        "numeric_arrays_checked": true,
+        "png_sha256": "a573ca4269f96da3f209d84b69085b549a079b35b2997865e136163ded5f832c"
+      }
+    ]
+  },
+  "source_hashes": {
+    "phase_06_behavior/results/model.json": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+    "phase_06_behavior/results/sr_parameters.csv": "84c5910894073d96a2ffcc9609d0316a0329aa7cbdf3db5121dd3e653a658aa8",
+    "phase_06_behavior/results/validation.json": "40d9bb8cdddf24ab4d4be796ca184cb655221abaa2b4e707d6be50a4622c7314",
+    "phase_06_behavior/heatmap_comparison/results/metrics.csv": "f3d1253fa1e6f75cbfdc29a52c38eaf3123d40df5f9647563c4c2cf6f89e63ae",
+    "ccm/data.py": "49429eb09acec572e474fb069a7923b81a77fffde08eba5351ca8fce843c6adc",
+    "ccm/sr.py": "97ada4548e7b4eb114b03f5a83631c05f8976a2bd378d1a3ed1c305848a52020",
+    "ccm/navigation_baselines.py": "889a8b815ec4b8e3394494b9ce7c414d7e6d188f3d813ba09ed3d68e7b6caffa",
+    "phase_06_behavior/src/features.py": "797820470156e7117a03781512c4f3a95834f6edd29722b1f7a47a02ef03c975",
+    "phase_06_behavior/src/simulation.py": "0c8f3dbd00c66cda00a1baae556deef3e59685a2f5ed69b46a19662d2791594d",
+    "phase_06_behavior/src/policy.py": "057dbfbb929a6ecdc6d9303d86905f9757741d68c61dbe2889ab4f1a84801d65",
+    "phase_06_behavior/results/test_metrics.json": "e4020164a64727c40935730eedb3ba78f5e9646f903fa5ad9a8e69b7306854ef",
+    "data/raw/Analyses/Humans/humans.mat": "8e0dbecc579cf1e34b0db33c84afdbe39f8e0c8e4722c7b97ffe16139f0f4ab1",
+    "data/raw/Standard Functions (add to path)/mazes.mat": "7794b3e90a85c9b4b4db805a5c813b76970448903258041b605999ccfa4ccbdd",
+    "data/raw/Modelling/SR/train_T.mat": "bf3899b492869a7159826f993293388bacc9b8df6052bcfc21deee9e04824ede"
+  },
+  "phase7_code_hashes": {
+    "common.py": "fd1b28fd0fa22222e2c6b6090b8918206381d96efa4fb162bf4fe1d0ea6f8bf8",
+    "compare.py": "1430168799695ffa96f0736623b5dcd76a1bf61bae5b7205a788be663f993abc",
+    "explore.py": "b77ec38f15a631c4d707c48b1e2ea4200ba8d807c00b0f47f276280b581dcac4",
+    "lapses.py": "10d1f72140259a0188ae261d0cde7852429cad649e1211136e0a001cfd8ccd66",
+    "limited_planning.py": "7ea8ac3473dfb1ed97a619d81142b8c38c1bb8d7146ad5f51c1b5131c338e985",
+    "local_features.py": "9ca88aa1207a6c6c0a17abe5febfda40a994f95b558f790cd58852c29418d224",
+    "map_fit.py": "9a5fbf2ef142ad0ceca231c2c65f1b9bb488196711ba9a6680b1fa93ebde7804",
+    "map_information.py": "f4150aa52bb12bcb27b6c9bd56018fffd4f28782cdc1d90834af0ca9b39197cf",
+    "memory_decay.py": "d37e186fd72c319c604166aecd93f2f82cd16cae508eb0860fb22afd6cda39b1",
+    "plot.py": "80d2aeca19db28952c00ae4ff0ebec009632b096dc8e2e5dbf433021a8c7e0fa",
+    "plot_exploration.py": "4c39fd6fc46980a75dc3092cbad5c45d32dc600982749193773f61064d6ebafa",
+    "recovery.py": "0f28da28aaa8a76525921a2dd2556fbe54387eccbb80c514ec7737ed8446f1e2",
+    "run.py": "22215a15d2dde503daebf5361582a568fbcb856f6aefc85a76ac19223deaa1ac"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "pandas": "2.2.2",
+    "numba": "0.60.0",
+    "matplotlib": "3.9.2"
+  }
+}

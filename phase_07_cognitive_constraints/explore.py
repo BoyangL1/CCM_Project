@@ -1,4 +1,4 @@
-"""Paired 2x2x2 scenarios with the fixed local-refit Hybrid policy."""
+"""Paired 2x2x2 scenarios with fixed Pure SR and local-refit Hybrid policies."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -42,7 +42,7 @@ SELECTION_RULE = ('No simulated outcomes used. Sort participants by alpha with s
                   'use four available evaluation strata: short/early, short/late, medium/late, long/late '
                   '(early=trials1-5, late=trials6-10; no long/early tasks exist in this schedule); '
                   'choose distance nearest that participant/stratum/practice median, ties by '
-                  'maze then trial. Use fixed seed1000 for all 12 tasks and conditions. '
+                  'maze then trial. Use fixed seed1000 for all 12 tasks, conditions and both models. '
                   'These are fixed task illustrations, not representative population trajectories.')
 
 
@@ -77,7 +77,7 @@ def extract_examples(cases, paths, condition):
 
 def refresh_examples(context, output):
     """Generate only fixed-seed illustrations, preserving all aggregate results."""
-    if context['model'] != 'hybrid': raise ValueError('Phase 7 experiments support Hybrid only')
+    if context['model'] not in MODELS: raise ValueError(context['model'])
     existing = PHASE/context['model']/'results'
     results = output/'results'
     results.mkdir(parents=True)
@@ -85,7 +85,7 @@ def refresh_examples(context, output):
     if report['source_hashes'] != source_hashes():
         raise AssertionError('Source inputs changed; rerun the full experiment')
     if report.get('policy_sha256')!=context['policy_sha256']:
-        raise AssertionError('Hybrid checkpoint changed; rerun the full experiment before refreshing examples')
+        raise AssertionError('Policy checkpoint changed; rerun the full experiment before refreshing examples')
     cases = selected_cases(context)
     hashes = {}
     for name in DISPLAY:
@@ -114,20 +114,23 @@ def refresh_examples(context, output):
 
 
 def run_model(context, output):
-    if context['model'] != 'hybrid': raise ValueError('Phase 7 experiments support Hybrid only')
+    if context['model'] not in MODELS: raise ValueError(context['model'])
     (output/'results').mkdir(parents=True)
     directory = output/'results'
     model = context['model']
+    hybrid = model == 'hybrid'
     states = ('prior', 'prior_bank', 'warm_values', 'warm_bank')
     before = {key: hashlib.sha256(context[key].tobytes()).hexdigest() for key in states}
     previous = json.loads((PHASE/model/'results/validation.json').read_text())
     if previous['checks'].get('policy_sha256')!=context['policy_sha256']:
-        raise AssertionError('Main and joint studies must use the same saved Hybrid checkpoint')
+        raise AssertionError('Main and joint studies must use the same saved policy checkpoint')
     archived = {(row['mechanism'], row['level']): row['all_paths_sha256']
                 for row in previous['checks']['path_hashes']}
-    diagnostic = json.loads((PHASE/'hybrid/results/map_information_validation.json').read_text())
-    local_reference = {row['condition']:row['all_paths_sha256'] for row in diagnostic['checks']
-                       if row['variant']=='refit_no_layout'}
+    local_reference = {}
+    if hybrid:
+        diagnostic = json.loads((PHASE/'hybrid/results/map_information_validation.json').read_text())
+        local_reference = {row['condition']:row['all_paths_sha256'] for row in diagnostic['checks']
+                           if row['variant']=='refit_no_layout'}
     pilot_rows, frames, checks = [], [], []
     cases = selected_cases(context)
     for name, (delta, horizon, epsilon) in SCENARIOS.items():
@@ -142,7 +145,7 @@ def run_model(context, output):
         paths = simulate_constraints(context, MAIN_SEEDS, delta, horizon, epsilon)
         count = audit_paths(paths, context)
         checksum = path_digest(paths)
-        if checksum != local_reference[name]:
+        if hybrid and checksum != local_reference[name]:
             raise AssertionError(f'Local refit diagnostic trajectories changed: {name}')
         if name in SINGLE_ALIASES:
             if checksum != archived[SINGLE_ALIASES[name]]:
@@ -174,7 +177,8 @@ def run_model(context, output):
     save_json(directory/'exploration_protocol.json', dict(
         status='EXPLORATORY; no TBI data fitted or used to select values', model=model,
         scenarios={name:dict(delta=d, k=k, epsilon=e) for name,(d,k,e) in SCENARIOS.items()},
-        frozen='Phase6 participant alpha/gamma/beta; saved local-refit Hybrid coefficients and temperature',
+        frozen=('Phase6 participant alpha/gamma/beta; saved local-refit Hybrid coefficients and temperature'
+                if hybrid else 'Phase6 participant alpha/gamma/beta; SR softmax uses beta directly without Hybrid coefficients or temperature'),
         policy_source=context['policy_source'],policy_sha256=context['policy_sha256'],
         local_only=context['local_only'],
         training_mazes=[1,15], pilot_mazes=[16,20], evaluation_mazes=[21,25],
@@ -186,9 +190,13 @@ def run_model(context, output):
         initialization='Same informative open-maze goal-directed prior as Phase6; not blank memory',
         limited_horizon='k transitions beyond candidate next cell; -1 is original infinity anchor',
         lapses='Final policy mixture with uniform legal actions; epsilon is not error probability',
-        hybrid_bypass='Known-goal Manhattan progress, heading, visits and learned route edges remain intact under delta/k; full-layout features removed',
-        state='SR/bank carry across trials/mazes, reset per participant/seed/condition; Hybrid history '
-              'and route edges reset per maze, visits and previous action per trial; online learning retained',
+        information=('SR, current legal moves, known goal coordinates, heading and causal visit/route memories; no full-layout policy features'
+                     if hybrid else 'Learned SR values and current legal moves only; informative open-maze prior and known goal retained; full geometry used only for evaluation'),
+        hybrid_bypass=('Known-goal Manhattan progress, heading, visits and learned route edges remain intact under delta/k; full-layout features removed'
+                       if hybrid else 'Not used: Pure SR has no Hybrid policy features'),
+        state=('SR/bank carry across trials/mazes, reset per participant/seed/condition; online learning retained. '
+               + ('Hybrid history and route edges reset per maze, visits and previous action per trial.'
+                  if hybrid else 'No heading, visit or route-memory policy branch.')),
         pairing='Same seed+p*100003 and one draw per actual move; trial streams can shift after differing lengths',
         uncertainty='95% t Monte Carlo intervals across 100 seed cohorts pooling fixed 18 people; '
                     'paired contrasts by seed; no human-population or parameter-fitting uncertainty',
@@ -206,14 +214,14 @@ def run_model(context, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', choices=MODELS, default='hybrid')
+    parser.add_argument('--model', choices=['both', *MODELS], default='both')
     stage = parser.add_mutually_exclusive_group()
     stage.add_argument('--figures-only', action='store_true')
     stage.add_argument('--examples-only', action='store_true',
                        help='Regenerate fixed-seed route examples and figures; keep all aggregate tables')
     args = parser.parse_args()
     from phase_07_cognitive_constraints.plot_exploration import plot_model
-    models = (args.model,)
+    models = MODELS if args.model == 'both' else (args.model,)
     if args.figures_only:
         for model in models:
             stage = PHASE/model

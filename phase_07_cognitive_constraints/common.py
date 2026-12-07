@@ -1,8 +1,8 @@
-"""Hybrid experiments, causal simulation and compact metrics.
+"""Paired Pure SR/Hybrid experiments, causal simulation and compact metrics.
 
 Primary Hybrid uses the saved local-feature refit; Phase 6's full-map policy
-remains an explicit reference. Pure SR arithmetic is retained only as an
-explicit numerical regression control. Constraints act on SR memory/prediction
+remains an explicit reference. Pure SR uses the same participant anchors,
+task conditions and constraint definitions. Constraints act on SR memory/prediction
 or the final action mixture; all fitted parameters stay fixed.
 """
 from pathlib import Path
@@ -29,7 +29,7 @@ from phase_07_cognitive_constraints.local_features import (
 
 ROOT = Path(__file__).resolve().parents[1]
 PHASE = Path(__file__).resolve().parent
-MODELS = ('hybrid',)
+MODELS = ('pure_sr', 'hybrid')
 MODULES = {m.NAME: m for m in (decay, planning, lapse)}
 CAP = 45
 TRAIN_END = 15
@@ -83,10 +83,10 @@ def prepare_context(max_horizon=32, model='hybrid', *, full_map=False):
     """Load frozen policies; Hybrid defaults to its saved local-feature refit.
 
     ``full_map=True`` selects the unchanged Phase 6 Hybrid reference explicitly.
-    ``model='pure_sr'`` is available only for numerical regression controls.
+    ``model='pure_sr'`` uses only the Phase 6 anchors, without a Hybrid checkpoint.
     This entry point never fits parameters or recalibrates temperature.
     """
-    if model not in ('hybrid', 'pure_sr'): raise ValueError(model)
+    if model not in MODELS: raise ValueError(model)
     if full_map and model != 'hybrid':
         raise ValueError('The full-map reference is only available for Hybrid')
     data = load_dataset()
@@ -148,9 +148,21 @@ def action_weights(values, neighbors, beta, epsilon):
 
 
 @njit(cache=True)
+def _forget_sr_to_identity(values, delta):
+    """Goal column of M <- (1-delta) M + delta I; keep the known goal reward."""
+    if delta:
+        for state in range(len(values)):
+            if state == GOAL:
+                values[state] = 1.
+            else:
+                values[state] *= 1. - delta
+
+
+@njit(cache=True)
 def _simulate(parameters, prior, prior_banks, warm_values, warm_banks, allowed, starts,
               seeds, delta, horizon, epsilon, use_bank, first_maze, last_maze, cap,
-              hybrid, local_only, distance, coefficients, temperature):
+              hybrid, local_only, distance, coefficients, temperature,
+              sr_forgetting=False, history_decay=0., route_decay=0.):
     paths = np.full((len(parameters), len(seeds), last_maze-first_maze, 10, cap+1), -1, dtype=np.int16)
     for p in range(len(parameters)):
         alpha, gamma, beta = parameters[p]
@@ -203,12 +215,25 @@ def _simulate(parameters, prior, prior_banks, warm_values, warm_banks, allowed, 
                         if state == GOAL:
                             for step in range(length):
                                 edges[paths[p, j, m-first_maze, trial, step], actions[step]] += 1
-                    decay.apply_decay(values, prior[p], delta)
-                    if use_bank and delta:
-                        # Joint constraints must decay the representation actually read
-                        # by a finite-horizon policy. Layer zero remains the goal reward.
-                        for h in range(1, len(bank)):
-                            decay.apply_decay(bank[h], prior_banks[p, h], delta)
+                        # Forget raw counts after adding this trial, including failures.
+                        # Within-trial visits and their reset rule remain unchanged.
+                        if history_decay:
+                            history *= 1. - history_decay
+                        if route_decay:
+                            edges *= 1. - route_decay
+                    if sr_forgetting:
+                        _forget_sr_to_identity(values, delta)
+                        if use_bank and delta:
+                            for h in range(1, len(bank)):
+                                _forget_sr_to_identity(bank[h], delta)
+                    else:
+                        # Preserve the original prior-reversion operations exactly.
+                        decay.apply_decay(values, prior[p], delta)
+                        if use_bank and delta:
+                            # Decay the representation read by a finite-horizon policy.
+                            # Layer zero remains the fixed goal reward in either mode.
+                            for h in range(1, len(bank)):
+                                decay.apply_decay(bank[h], prior_banks[p, h], delta)
     return paths
 
 
@@ -224,15 +249,25 @@ def simulate(context, mechanism, level, seeds, last_maze=25):
 
 
 def simulate_constraints(context, seeds, delta=0., horizon=-1, epsilon=0., last_maze=25,
-                         *, _use_bank=False):
+                         *, _use_bank=False, sr_forgetting=False, history_decay=0., route_decay=0.):
     """Combine constraints without changing fitted parameters or online learning.
 
-    A finite horizon reads its own learned bank, so trial-end decay is applied
-    to every positive-horizon layer toward that layer's pre-learning prior.
+    By default, delta retains its original meaning: SR reversion toward the
+    pre-learning prior. With sr_forgetting=True it instead forgets toward the
+    identity SR, shrinking non-goal values while keeping the goal value at one.
+    The selected target also applies to every positive finite-horizon layer;
+    layer zero remains fixed. The two SR targets are never applied together.
+
+    Hybrid history_decay and route_decay multiply the raw across-trial visit
+    and successful-edge counts after accumulating each trial, including failures.
+    Within-trial visits are not decayed. These rates do not affect Pure SR.
     The internal flag preserves the original infinity-bank control calculation.
     """
+    if not isinstance(sr_forgetting, bool): raise ValueError('sr_forgetting must be a Python bool')
     delta, epsilon = float(delta), float(epsilon)
-    if not 0 <= delta <= 1 or not 0 <= epsilon <= 1: raise ValueError('Probability out of range')
+    history_decay, route_decay = float(history_decay), float(route_decay)
+    if not all(0 <= value <= 1 for value in (delta, epsilon, history_decay, route_decay)):
+        raise ValueError('Probability out of range')
     if not np.isfinite(horizon) or int(horizon) != horizon or horizon < -1 or horizon > context['max_horizon']:
         raise ValueError('Invalid prediction horizon')
     horizon = int(horizon)
@@ -245,7 +280,8 @@ def simulate_constraints(context, seeds, delta=0., horizon=-1, epsilon=0., last_
                      context['allowed'], context['starts'], seeds, delta, horizon, epsilon,
                      _use_bank or horizon >= 0, 15, last_maze, CAP,
                      context.get('model', 'hybrid') == 'hybrid', context.get('local_only', False), context['distance'],
-                     context['coefficients'], context['temperature'])
+                     context['coefficients'], context['temperature'],
+                     sr_forgetting, history_decay, route_decay)
 
 
 def audit_paths(paths, context, first_maze=15):

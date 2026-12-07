@@ -23,7 +23,7 @@ COLORS = {'memory_decay': '#0072B2', 'limited_planning': '#D55E00', 'lapses': '#
           'baseline': '#303030', 'ambiguous': '#777777'}
 LABELS = {'memory_decay': 'Memory decay', 'limited_planning': 'Prediction horizon',
           'lapses': 'Lapses', 'baseline': 'Baseline', 'ambiguous': 'Ambiguous'}
-MODEL_LABELS = {'hybrid': 'Local Hybrid'}
+MODEL_LABELS = {'pure_sr': 'Pure SR', 'hybrid': 'Local Hybrid'}
 SYMBOLS = {'memory_decay': r'$\delta$', 'limited_planning': r'$k$', 'lapses': r'$\epsilon$'}
 ORDER = ('memory_decay', 'limited_planning', 'lapses')
 STYLE = {
@@ -57,7 +57,7 @@ def _model_name(folder):
     protocol = folder / 'results/protocol.json'
     name = json.loads(protocol.read_text()).get('model')
     if name not in MODEL_LABELS:
-        raise ValueError('Phase 7 figures require Local Hybrid results')
+        raise ValueError('Phase 7 figures require Pure SR or Local Hybrid results')
     return name
 
 
@@ -533,7 +533,13 @@ def render_map_information(stage):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--directory', type=Path, default=PHASE/'hybrid',
-                        help='Local Hybrid output directory, or the Phase 7 root')
+    parser.add_argument('--directory', type=Path, default=PHASE,
+                        help='A model output directory, or the Phase 7 root to render all available models')
     args = parser.parse_args()
-    print(json.dumps(render(args.directory), indent=2))
+    if (args.directory/'results/summary.csv').exists():
+        report = render(args.directory)
+    else:
+        branches = [name for name in MODEL_LABELS if (args.directory/name/'results/summary.csv').exists()]
+        if not branches: raise FileNotFoundError('No Phase 7 model summaries found')
+        report = {'models': {name: render(args.directory/name) for name in branches}}
+    print(json.dumps(report, indent=2))

@@ -1,6 +1,6 @@
 # Phase 7 — No-layout Hybrid
 
-[Shared methods](../README.md). Phase 7 retains the **refitted no-layout Hybrid**, its constraint sweeps, recovery, joint experiments, and route figures. This directory contains ten final PNGs; `map_information.png` remains a separate historical comparison of Hybrid information assumptions.
+[Shared methods](../README.md). This directory contains the **refitted no-layout Hybrid**, its constraint sweeps, recovery, joint experiments, and route figures. [Pure SR](../pure_sr/README.md) is evaluated separately using the same tasks, anchors, seeds, and constraints. This directory contains ten final PNGs; `map_information.png` remains a separate historical comparison of Hybrid information assumptions.
 
 ## Model and interpretation
 
@@ -108,14 +108,14 @@ Run from `CCM_Project/`:
 
 ```bash
 # Reuse the saved no-layout checkpoint; no refitting.
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/run.py
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/explore.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/run.py --model hybrid
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/explore.py --model hybrid
 # Refresh routes only, or redraw saved joint results.
-python phase_07_cognitive_constraints/explore.py --examples-only
-python phase_07_cognitive_constraints/explore.py --figures-only
+python phase_07_cognitive_constraints/explore.py --model hybrid --examples-only
+python phase_07_cognitive_constraints/explore.py --model hybrid --figures-only
 # Separate map diagnostic; reuse its saved checkpoint when present.
 python phase_07_cognitive_constraints/map_information.py
 python phase_07_cognitive_constraints/map_information.py --figures-only
 ```
 
-The primary commands default to Hybrid; `--model hybrid` remains accepted.
+The primary commands default to both models; `--model hybrid` selects this model only. Existing Hybrid numerical results are retained when adding Pure SR.

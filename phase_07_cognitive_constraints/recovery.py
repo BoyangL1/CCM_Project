@@ -1,9 +1,11 @@
-"""Conditional recovery of Phase 7 Hybrid constraints with fixed SR anchors.
+"""Conditional recovery of SR and Hybrid constraints with fixed SR anchors.
 
 Every candidate replays the same complete generated maze16--25 history. Its
 strength is selected on maze16--20 only; maze21--25 evaluates that frozen choice.
 Validation ties remain sets. Evaluation winner sets propagate *all* possible
 validation-tie resolutions instead of using evaluation data to break those ties.
+The same seven generating settings and candidate grids apply to both policies;
+mechanism recovery is performed within each architecture, never across them.
 """
 from itertools import product
 from pathlib import Path
@@ -411,7 +413,8 @@ def scorer_checks(context):
     flat, _ = _score_context_one(context, path, parameters, context['prior'][0],
                                 context['prior'][0], context['warm_bank'][0], grid)
     np.testing.assert_allclose(flat[:, :nd], np.repeat(flat[:, :1], nd, axis=1), atol=1e-10, rtol=0)
-    return dict(status='PASS', model=model, local_only=bool(context.get('local_only', False)),
+    return dict(status='PASS', model=model,
+                local_only=model == 'hybrid' and bool(context.get('local_only', False)),
                 independent_numpy_replay_max_error=float(abs(compiled-reference).max()),
                 oracle_generated_mazes=path.shape[0], empty_trial_in_oracle=True,
                 hybrid_map_history_and_route_features_checked=model == 'hybrid' and not context.get('local_only', False),
@@ -595,9 +598,7 @@ action-probability arrays are written. Generating path hashes permit replay.
 """
     output = Path(output_dir)
     model = _model_name(context)
-    if model != 'hybrid':
-        raise ValueError('Phase 7 recovery experiments require the Hybrid policy')
-    local_only = bool(context.get('local_only', False))
+    local_only = model == 'hybrid' and bool(context.get('local_only', False))
     conditions = _normalize_conditions(generating_conditions)
     seeds = np.asarray(seeds, dtype=np.int64)
     if seeds.ndim != 1 or not len(seeds) or len(np.unique(seeds)) != len(seeds):
@@ -632,6 +633,8 @@ action-probability arrays are written. Generating path hashes permit replay.
     summary = dict(model=model, status='EXPLORATORY', execution_status='COMPLETE', numerical_checks=checks,
         protocol=dict(model=model, train_mazes=[1, 15], strength_selection_mazes=[16, 20],
             mechanism_evaluation_mazes=[21, 25], seeds=seeds.tolist(),
+            architecture_comparison='Recovery candidates share the generating architecture; SR and Hybrid are analyzed separately',
+            generating_conditions=[dict(mechanism=family, level=level) for family, level in conditions],
             local_only=local_only, policy_source=context.get('policy_source'),
             policy_sha256=context.get('policy_sha256'),
             fixed_parameters='Phase06 participant alpha/gamma/beta; never refitted',
@@ -664,7 +667,7 @@ action-probability arrays are written. Generating path hashes permit replay.
                     ('Hybrid delta/horizon constraints affect only its SR branch; retained non-SR features can mask or compensate for that change.'
                      if model == 'hybrid' else 'Baseline navigation is near the timeout floor; decay toward the pretrained prior may improve performance.'),
                     'Finite horizon changes value magnitude as well as predictive reach while beta remains fixed.',
-                    'Recovery is conditional on the saved Hybrid policy, fixed participant anchors, mazes, and candidate grid.',
+                    'Recovery is conditional on the selected architecture, fixed participant anchors and policy, mazes, and candidate grid.',
                     'Behavior matching must come from the separate frozen validation calibration; this recovery scorer does not establish matched severity.'])
     output.mkdir(parents=True, exist_ok=True)
     frame.to_csv(output / 'recovery_sessions.csv', index=False)

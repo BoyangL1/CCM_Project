@@ -218,12 +218,16 @@ def routes_figures(source, folder):
     return reports
 
 
-def plot_model(stage, model='hybrid'):
+def plot_model(stage, model=None):
     """Render one model branch and return artifact/source/artist checks for its audit."""
     stage = Path(stage)
-    if not (stage/'results/exploration_summary.csv').exists() and (stage/'hybrid/results/exploration_summary.csv').exists():
-        stage = stage/'hybrid'
+    if model is not None and not (stage/'results/exploration_summary.csv').exists():
+        stage = stage/model
+    protocol = json.loads((stage/'results/exploration_protocol.json').read_text())
+    recorded_model = protocol['model']
+    if model is None: model = recorded_model
     if model not in MODEL_LABELS: raise ValueError(model)
+    if model != recorded_model: raise ValueError('Requested model differs from the saved exploration protocol')
     with tempfile.TemporaryDirectory(prefix='ccm_phase7_exploration_plot_') as cache:
         old = os.environ.get('MPLCONFIGDIR')
         os.environ['MPLCONFIGDIR'] = cache
@@ -240,8 +244,14 @@ def plot_model(stage, model='hybrid'):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--directory', type=Path, default=Path(__file__).resolve().parent/'hybrid',
-                        help='Local Hybrid output directory, or the Phase 7 root')
-    parser.add_argument('--model', choices=tuple(MODEL_LABELS), default='hybrid')
+    parser.add_argument('--directory', type=Path, default=Path(__file__).resolve().parent,
+                        help='A model output directory, or the Phase 7 root')
+    parser.add_argument('--model', choices=tuple(MODEL_LABELS), help='Render only this model')
     args = parser.parse_args()
-    print(json.dumps(plot_model(args.directory, args.model), indent=2))
+    if args.model is not None or (args.directory/'results/exploration_summary.csv').exists():
+        report = plot_model(args.directory, args.model)
+    else:
+        branches = [name for name in MODEL_LABELS if (args.directory/name/'results/exploration_summary.csv').exists()]
+        if not branches: raise FileNotFoundError('No Phase 7 exploration summaries found')
+        report = {'models': {name: plot_model(args.directory/name, name) for name in branches}}
+    print(json.dumps(report, indent=2))

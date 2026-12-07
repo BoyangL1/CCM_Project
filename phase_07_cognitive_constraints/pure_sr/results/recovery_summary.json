@@ -1,0 +1,784 @@
+{
+  "model": "pure_sr",
+  "status": "EXPLORATORY",
+  "execution_status": "COMPLETE",
+  "numerical_checks": {
+    "status": "PASS",
+    "model": "pure_sr",
+    "local_only": false,
+    "independent_numpy_replay_max_error": 5.684341886080802e-14,
+    "oracle_generated_mazes": 1,
+    "empty_trial_in_oracle": true,
+    "hybrid_map_history_and_route_features_checked": false,
+    "hybrid_local_history_and_route_features_checked": false,
+    "null_aliases_equal": true,
+    "alpha_zero_delta_profile_range": 1.1368683772161603e-13
+  },
+  "protocol": {
+    "model": "pure_sr",
+    "train_mazes": [
+      1,
+      15
+    ],
+    "strength_selection_mazes": [
+      16,
+      20
+    ],
+    "mechanism_evaluation_mazes": [
+      21,
+      25
+    ],
+    "seeds": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+    ],
+    "architecture_comparison": "Recovery candidates share the generating architecture; SR and Hybrid are analyzed separately",
+    "generating_conditions": [
+      {
+        "mechanism": "baseline",
+        "level": 0.0
+      },
+      {
+        "mechanism": "memory_decay",
+        "level": 0.05
+      },
+      {
+        "mechanism": "memory_decay",
+        "level": 0.5
+      },
+      {
+        "mechanism": "limited_planning",
+        "level": 6.0
+      },
+      {
+        "mechanism": "limited_planning",
+        "level": 1.0
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.35
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.65
+      }
+    ],
+    "local_only": false,
+    "policy_source": "phase_06_behavior/results/model.json",
+    "policy_sha256": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+    "fixed_parameters": "Phase06 participant alpha/gamma/beta; never refitted",
+    "hybrid_parameters": "not used",
+    "policy": "Pure SR legal-action softmax with fixed participant beta",
+    "information": "SR prior and legal current actions; no full-map distance feature",
+    "candidate_levels": {
+      "memory_decay": [
+        0.0,
+        0.005,
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.35,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "limited_planning": [
+        -1,
+        32,
+        24,
+        16,
+        12,
+        8,
+        6,
+        4,
+        2,
+        1,
+        0
+      ],
+      "lapses": [
+        0.0,
+        0.025,
+        0.05,
+        0.1,
+        0.15,
+        0.25,
+        0.35,
+        0.5,
+        0.65,
+        0.8,
+        1.0
+      ]
+    },
+    "initialization": "human training-only warmup; each candidate replays all generated maze16--25 transitions",
+    "intervention_onset": "maze16; after-trial decay includes empty and unsuccessful trials",
+    "null_class": "delta0 = horizon infinity(-1) = epsilon0, collapsed to baseline",
+    "validation_tie_tolerance_total_nll": 1e-08,
+    "tie_rule": "retain exact validation minimizer sets; evaluation winner union over every possible fixed tie resolution",
+    "near_tie_total_nll": 2.0,
+    "near_tie_interpretation": "descriptive likelihood band, not a confidence region or identifiability test",
+    "strength_recovery": "correct-family validation minimizer exact-in-set and unique-exact; discrete grid resolution",
+    "pooled_interpretation": "one common mechanism/strength over the 18 fixed participants, distinct from individual recovery",
+    "interval": "Individual: 95% Student-t Monte Carlo interval over matched seed-cohort mean rates, not clipped to [0,1]. Pooled: 95% Wilson interval over independent binary seed-cohort classifications. Both condition on fixed anchors and mazes.",
+    "population_generalization": "not tested",
+    "prior_phase4_recovery": "FAIL unchanged"
+  },
+  "individual_sessions": 2520,
+  "pooled_sessions": 140,
+  "generated_trials": 252000,
+  "alpha_zero_delta_uninformative_participants": [
+    6
+  ],
+  "generating_paths": [
+    {
+      "model": "pure_sr",
+      "condition_id": "baseline:0",
+      "generating_mechanism": "baseline",
+      "generating_level": 0.0,
+      "path_sha256": "0b858ea94ed83df407036ee3c05e7b548eeff5b4f64f878f9204eb74f7e2a126",
+      "generated_trials": 36000
+    },
+    {
+      "model": "pure_sr",
+      "condition_id": "memory_decay:0.05",
+      "generating_mechanism": "memory_decay",
+      "generating_level": 0.05,
+      "path_sha256": "389d035f0e86fd3ff08e1a7a463ede172dc3b62d6f280240af509d71f7f32288",
+      "generated_trials": 36000
+    },
+    {
+      "model": "pure_sr",
+      "condition_id": "memory_decay:0.5",
+      "generating_mechanism": "memory_decay",
+      "generating_level": 0.5,
+      "path_sha256": "eae9def6ec6464c5e5c0ba2596c55806733f388842591d9953226e4a1622648d",
+      "generated_trials": 36000
+    },
+    {
+      "model": "pure_sr",
+      "condition_id": "limited_planning:6",
+      "generating_mechanism": "limited_planning",
+      "generating_level": 6.0,
+      "path_sha256": "9143532adcd284a7dfd35b2a1d37abf6b5c698e939ad9e52e30b1c3af0f13b0f",
+      "generated_trials": 36000
+    },
+    {
+      "model": "pure_sr",
+      "condition_id": "limited_planning:1",
+      "generating_mechanism": "limited_planning",
+      "generating_level": 1.0,
+      "path_sha256": "a2771dd8271f4358c564cd9db57ecca6cf453ae1d9309d19625e5db27cab78b7",
+      "generated_trials": 36000
+    },
+    {
+      "model": "pure_sr",
+      "condition_id": "lapses:0.35",
+      "generating_mechanism": "lapses",
+      "generating_level": 0.35,
+      "path_sha256": "d0ccbdaec58e75c1a428631c07fa475fd1d46559fba1b604d9d9835c293ad16f",
+      "generated_trials": 36000
+    },
+    {
+      "model": "pure_sr",
+      "condition_id": "lapses:0.65",
+      "generating_mechanism": "lapses",
+      "generating_level": 0.65,
+      "path_sha256": "ca93f67255cbe36d8d33f4661226d8df5bddc4bc85b0bf3d97bf17cf59a82d2e",
+      "generated_trials": 36000
+    }
+  ],
+  "mechanism_confusion": {
+    "individual": {
+      "truth_order": [
+        "baseline",
+        "memory_decay",
+        "limited_planning",
+        "lapses"
+      ],
+      "prediction_order": [
+        "baseline",
+        "memory_decay",
+        "limited_planning",
+        "lapses",
+        "ambiguous"
+      ],
+      "counts": [
+        [
+          189,
+          10,
+          97,
+          40,
+          24
+        ],
+        [
+          0,
+          680,
+          0,
+          10,
+          30
+        ],
+        [
+          31,
+          1,
+          658,
+          20,
+          10
+        ],
+        [
+          17,
+          0,
+          31,
+          672,
+          0
+        ]
+      ],
+      "row_proportions": [
+        [
+          0.525,
+          0.027777777777777776,
+          0.26944444444444443,
+          0.1111111111111111,
+          0.06666666666666667
+        ],
+        [
+          0.0,
+          0.9444444444444444,
+          0.0,
+          0.013888888888888888,
+          0.041666666666666664
+        ],
+        [
+          0.043055555555555555,
+          0.001388888888888889,
+          0.9138888888888889,
+          0.027777777777777776,
+          0.013888888888888888
+        ],
+        [
+          0.02361111111111111,
+          0.0,
+          0.043055555555555555,
+          0.9333333333333333,
+          0.0
+        ]
+      ]
+    },
+    "pooled": {
+      "truth_order": [
+        "baseline",
+        "memory_decay",
+        "limited_planning",
+        "lapses"
+      ],
+      "prediction_order": [
+        "baseline",
+        "memory_decay",
+        "limited_planning",
+        "lapses",
+        "ambiguous"
+      ],
+      "counts": [
+        [
+          18,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          40,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          40,
+          0
+        ]
+      ],
+      "row_proportions": [
+        [
+          0.9,
+          0.0,
+          0.05,
+          0.05,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "condition_summaries": [
+    {
+      "condition_id": "baseline:0",
+      "generating_mechanism": "baseline",
+      "generating_level": 0.0,
+      "unit": "individual",
+      "model": "pure_sr",
+      "sessions": 360,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 0.525,
+          "low": 0.4733588702485765,
+          "high": 0.5766411297514236
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 0.5916666666666667,
+          "low": 0.5300941871151263,
+          "high": 0.653239146218207
+        }
+      }
+    },
+    {
+      "condition_id": "baseline:0",
+      "generating_mechanism": "baseline",
+      "generating_level": 0.0,
+      "unit": "pooled",
+      "model": "pure_sr",
+      "sessions": 20,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 0.9,
+          "low": 0.6989663547715128,
+          "high": 0.9721335187862319
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 0.9,
+          "low": 0.6989663547715128,
+          "high": 0.9721335187862319
+        }
+      }
+    },
+    {
+      "condition_id": "memory_decay:0.05",
+      "generating_mechanism": "memory_decay",
+      "generating_level": 0.05,
+      "unit": "individual",
+      "model": "pure_sr",
+      "sessions": 360,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 0.9444444444444441,
+          "low": 0.944444444444444,
+          "high": 0.9444444444444442
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 0.986111111111111,
+          "low": 0.974559952427031,
+          "high": 0.9976622697951911
+        },
+        "strength_exact_in_set": {
+          "mean": 0.8555555555555557,
+          "low": 0.8193701182505899,
+          "high": 0.8917409928605216
+        },
+        "strength_unique_exact": {
+          "mean": 0.8,
+          "low": 0.7638145626950341,
+          "high": 0.836185437304966
+        }
+      }
+    },
+    {
+      "condition_id": "memory_decay:0.05",
+      "generating_mechanism": "memory_decay",
+      "generating_level": 0.05,
+      "unit": "pooled",
+      "model": "pure_sr",
+      "sessions": 20,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_exact_in_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_unique_exact": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        }
+      }
+    },
+    {
+      "condition_id": "memory_decay:0.5",
+      "generating_mechanism": "memory_decay",
+      "generating_level": 0.5,
+      "unit": "individual",
+      "model": "pure_sr",
+      "sessions": 360,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 0.9444444444444441,
+          "low": 0.944444444444444,
+          "high": 0.9444444444444442
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 0.986111111111111,
+          "low": 0.974559952427031,
+          "high": 0.9976622697951911
+        },
+        "strength_exact_in_set": {
+          "mean": 0.6722222222222222,
+          "low": 0.6407713775231667,
+          "high": 0.7036730669212776
+        },
+        "strength_unique_exact": {
+          "mean": 0.6166666666666666,
+          "low": 0.5852158219676111,
+          "high": 0.648117511365722
+        }
+      }
+    },
+    {
+      "condition_id": "memory_decay:0.5",
+      "generating_mechanism": "memory_decay",
+      "generating_level": 0.5,
+      "unit": "pooled",
+      "model": "pure_sr",
+      "sessions": 20,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_exact_in_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_unique_exact": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        }
+      }
+    },
+    {
+      "condition_id": "limited_planning:6",
+      "generating_mechanism": "limited_planning",
+      "generating_level": 6.0,
+      "unit": "individual",
+      "model": "pure_sr",
+      "sessions": 360,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 0.8777777777777779,
+          "low": 0.85303923353901,
+          "high": 0.9025163220165457
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 0.8777777777777779,
+          "low": 0.85303923353901,
+          "high": 0.9025163220165457
+        },
+        "strength_exact_in_set": {
+          "mean": 0.9666666666666666,
+          "low": 0.9470637003400868,
+          "high": 0.9862696329932463
+        },
+        "strength_unique_exact": {
+          "mean": 0.9666666666666666,
+          "low": 0.9470637003400868,
+          "high": 0.9862696329932463
+        }
+      }
+    },
+    {
+      "condition_id": "limited_planning:6",
+      "generating_mechanism": "limited_planning",
+      "generating_level": 6.0,
+      "unit": "pooled",
+      "model": "pure_sr",
+      "sessions": 20,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_exact_in_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_unique_exact": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        }
+      }
+    },
+    {
+      "condition_id": "limited_planning:1",
+      "generating_mechanism": "limited_planning",
+      "generating_level": 1.0,
+      "unit": "individual",
+      "model": "pure_sr",
+      "sessions": 360,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 0.9499999999999998,
+          "low": 0.9197015948178751,
+          "high": 0.9802984051821246
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 0.9777777777777776,
+          "low": 0.9564367711355194,
+          "high": 0.9991187844200359
+        },
+        "strength_exact_in_set": {
+          "mean": 0.9777777777777779,
+          "low": 0.9600827498575646,
+          "high": 0.9954728056979911
+        },
+        "strength_unique_exact": {
+          "mean": 0.9388888888888889,
+          "low": 0.9167299245097295,
+          "high": 0.9610478532680483
+        }
+      }
+    },
+    {
+      "condition_id": "limited_planning:1",
+      "generating_mechanism": "limited_planning",
+      "generating_level": 1.0,
+      "unit": "pooled",
+      "model": "pure_sr",
+      "sessions": 20,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_exact_in_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_unique_exact": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        }
+      }
+    },
+    {
+      "condition_id": "lapses:0.35",
+      "generating_mechanism": "lapses",
+      "generating_level": 0.35,
+      "unit": "individual",
+      "model": "pure_sr",
+      "sessions": 360,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 0.9444444444444441,
+          "low": 0.9205844736642621,
+          "high": 0.9683044152246261
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 0.9444444444444441,
+          "low": 0.9205844736642621,
+          "high": 0.9683044152246261
+        },
+        "strength_exact_in_set": {
+          "mean": 0.5611111111111111,
+          "low": 0.5033399181987906,
+          "high": 0.6188823040234316
+        },
+        "strength_unique_exact": {
+          "mean": 0.5611111111111111,
+          "low": 0.5033399181987906,
+          "high": 0.6188823040234316
+        }
+      }
+    },
+    {
+      "condition_id": "lapses:0.35",
+      "generating_mechanism": "lapses",
+      "generating_level": 0.35,
+      "unit": "pooled",
+      "model": "pure_sr",
+      "sessions": 20,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_exact_in_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_unique_exact": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        }
+      }
+    },
+    {
+      "condition_id": "lapses:0.65",
+      "generating_mechanism": "lapses",
+      "generating_level": 0.65,
+      "unit": "individual",
+      "model": "pure_sr",
+      "sessions": 360,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 0.9222222222222222,
+          "low": 0.8977730276360463,
+          "high": 0.9466714168083981
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 0.9222222222222222,
+          "low": 0.8977730276360463,
+          "high": 0.9466714168083981
+        },
+        "strength_exact_in_set": {
+          "mean": 0.6194444444444445,
+          "low": 0.55963070512802,
+          "high": 0.6792581837608689
+        },
+        "strength_unique_exact": {
+          "mean": 0.6194444444444445,
+          "low": 0.55963070512802,
+          "high": 0.6792581837608689
+        }
+      }
+    },
+    {
+      "condition_id": "lapses:0.65",
+      "generating_mechanism": "lapses",
+      "generating_level": 0.65,
+      "unit": "pooled",
+      "model": "pure_sr",
+      "sessions": 20,
+      "seed_cohorts": 20,
+      "rates": {
+        "mechanism_unique_correct": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "mechanism_truth_in_winner_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_exact_in_set": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        },
+        "strength_unique_exact": {
+          "mean": 1.0,
+          "low": 0.8388748419471806,
+          "high": 1.0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Finite-sample, fixed-anchor grid recovery does not establish general identifiability.",
+    "Baseline navigation is near the timeout floor; decay toward the pretrained prior may improve performance.",
+    "Finite horizon changes value magnitude as well as predictive reach while beta remains fixed.",
+    "Recovery is conditional on the selected architecture, fixed participant anchors and policy, mazes, and candidate grid.",
+    "Behavior matching must come from the separate frozen validation calibration; this recovery scorer does not establish matched severity."
+  ]
+}

@@ -1,4 +1,4 @@
-"""Run Hybrid constraints, recovery and figures.
+"""Run paired Pure SR and local-refit Hybrid constraints, recovery and figures.
 
 All generated artifacts are staged in a temporary directory and published only
 after numerical checks and figure generation succeed. Earlier phases are read-only.
@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
+from ccm.navigation_baselines import simulate_baseline
 from phase_07_cognitive_constraints.common import (PHASE, MODELS, MODULES, MAIN_SEEDS, PILOT_SEEDS,
     RECOVERY_SEEDS, METRICS, prepare_context, simulate, audit_paths, cohort_table,
     summarize_cohorts, paired_effects, source_hashes, save_json, digest, path_digest)
@@ -98,7 +99,7 @@ If a three-family match is impossible, retain the feasible planning/lapse pair.
 
 
 def pilot(context, output):
-    if context['model'] != 'hybrid': raise ValueError('Phase 7 experiments support Hybrid only')
+    if context['model'] not in MODELS: raise ValueError(context['model'])
     rows = []
     for name, module in MODULES.items():
         for level in module.PILOT_LEVELS:
@@ -110,7 +111,7 @@ def pilot(context, output):
     summary.to_csv(output/'pilot.csv', index=False)
     matching = select_matches(summary, context['complexity_cutpoints'])
     matching['model'] = context['model']
-    if matching['profile_status'] == 'unmatched_descriptive':
+    if context['model'] == 'hybrid' and matching['profile_status'] == 'unmatched_descriptive':
         matching['profile_conditions'] = [dict(mechanism='memory_decay',level=.5),
             dict(mechanism='limited_planning',level=1),dict(mechanism='lapses',level=.35)]
         matching['profile_selection'] = 'Predefined descriptive conditions; severity match unavailable.'
@@ -122,13 +123,16 @@ def pilot(context, output):
 
 
 def main_experiment(context, stage):
-    if context['model'] != 'hybrid': raise ValueError('Phase 7 experiments support Hybrid only')
+    if context['model'] not in MODELS: raise ValueError(context['model'])
     frames, hashes = [], []
     baseline = simulate(context, 'memory_decay', 0., MAIN_SEEDS)
-    from phase_06_behavior.src.simulation import simulate as simulate_hybrid
-    checkpoint = json.loads((ROOT/context['policy_source']).read_text())
-    reference = simulate_hybrid(context['dataset'], context, context['parameters'],
-                                context['warm_values'], checkpoint, MAIN_SEEDS)
+    if context['model'] == 'pure_sr':
+        reference = simulate_baseline(context['dataset'], 'sr', context['parameters'], MAIN_SEEDS)
+    else:
+        from phase_06_behavior.src.simulation import simulate as simulate_hybrid
+        checkpoint = json.loads((ROOT/context['policy_source']).read_text())
+        reference = simulate_hybrid(context['dataset'], context, context['parameters'],
+                                    context['warm_values'], checkpoint, MAIN_SEEDS)
     np.testing.assert_array_equal(baseline, reference)
     del reference
     initial_hashes = {name:hashlib.sha256(context[name].tobytes()).hexdigest() for name in ('prior','warm_values','warm_bank')}
@@ -156,11 +160,17 @@ def main_experiment(context, stage):
         if hashlib.sha256(context[name].tobytes()).hexdigest() != old: raise AssertionError('Shared state modified')
     base_row = summary[(summary.mechanism=='memory_decay') & (summary.level==0) &
                        (summary.split=='evaluation') & (summary.group=='overall')].iloc[0]
-    archived = pd.read_csv(PHASE/'hybrid/results/map_information_summary.csv')
-    local = archived[(archived.variant=='refit_no_layout') & (archived.mechanism=='baseline') &
-                     (archived.split=='evaluation') & (archived.group=='overall')].iloc[0]
-    for metric in METRICS:
-        np.testing.assert_allclose(base_row[metric],local[metric],atol=1e-12)
+    if context['model'] == 'pure_sr':
+        archived = pd.read_csv(ROOT/'phase_06_behavior/heatmap_comparison/results/metrics.csv')
+        reference = archived[archived.model == 'sr']
+        np.testing.assert_allclose(base_row.success, reference.success.mean(), atol=1e-12)
+        np.testing.assert_allclose(base_row.capped_excess, reference.mean_epl.mean(), atol=1e-12)
+    else:
+        archived = pd.read_csv(PHASE/'hybrid/results/map_information_summary.csv')
+        local = archived[(archived.variant=='refit_no_layout') & (archived.mechanism=='baseline') &
+                         (archived.split=='evaluation') & (archived.group=='overall')].iloc[0]
+        for metric in METRICS:
+            np.testing.assert_allclose(base_row[metric],local[metric],atol=1e-12)
     return frame, summary, dict(model=context['model'], reference_baseline_paths_exact=True,
         policy_source=context['policy_source'], policy_sha256=context['policy_sha256'],
         local_only=context['local_only'],
@@ -171,16 +181,19 @@ def main_experiment(context, stage):
 
 
 def protocol(context):
-    if context['model'] != 'hybrid': raise ValueError('Phase 7 experiments support Hybrid only')
+    if context['model'] not in MODELS: raise ValueError(context['model'])
+    hybrid = context['model'] == 'hybrid'
     return dict(status='EXPLORATORY', model=context['model'],
-        fitted_parameters='Phase06 participant alpha/gamma/beta fixed; local Hybrid coefficients and temperature fixed from map_information_model.json',
+        fitted_parameters=('Phase06 participant alpha/gamma/beta fixed; local Hybrid coefficients and temperature fixed from map_information_model.json'
+                           if hybrid else 'Phase06 participant alpha/gamma/beta fixed; SR softmax uses beta directly, without Hybrid coefficients or temperature'),
         policy_source=context['policy_source'],policy_sha256=context['policy_sha256'],
         local_only=context['local_only'],
         train_mazes=[1,15],calibration_mazes=[16,20],evaluation_mazes=[21,25],
         evaluation_status='reused exploratory mazes, same 18 participants; not new confirmatory holdout',
         constraints_start='maze16; no re-fitting; decay only after first generated trial',
         cap=45, goal=33,starts='recorded first state of each participant/maze/trial',
-        memories='SR and horizon bank persist across trials/mazes; Hybrid history/route edges reset per maze and visits per trial; all reset per participant/seed',
+        memories=('SR and horizon bank persist across trials/mazes; all reset per participant/seed. '
+                  + ('Hybrid history/route edges reset per maze and visits per trial.' if hybrid else 'No Hybrid heading, visit or successful-route features.')),
         initialization='released open-maze goal-directed transition prior; analytic SR before any human replay',
         memory_decay='after EVERY generated trial, including failures, v<-(1-delta)v+delta*v0',
         limited_planning='learned finite prediction horizon; k transitions beyond candidate next cell; -1=exact infinity',
@@ -188,9 +201,11 @@ def protocol(context):
         horizon_update='simultaneous TD: v_h(s)+=alpha*(gamma*v_(h-1)(next)-v_h(s)); v0=e_goal',
         horizon_control='exact infinity anchor with original TD update in the same simulator; gamma,beta unchanged',
         lapse='probability mixture (1-epsilon)*p_model+epsilon*Uniform(legal moves); all online learning remains active',
-        information='Local feature builder receives only current legal actions, SR, known position/goal, and experienced history/route memories. Global distances and unobserved neighbor geometry are removed.',
+        information=('Local feature builder receives only current legal actions, SR, known position/goal, and experienced history/route memories. Global distances and unobserved neighbor geometry are removed.'
+                     if hybrid else 'Only learned SR values and current legal moves enter the policy; informative open-maze prior and known goal retained; full-map distances used only for evaluation.'),
         constrained_scope='delta and k affect only SR representation; epsilon affects the complete final policy',
-        bypass='Known-goal Manhattan progress, heading, visits and route-edge features remain intact under delta/k; no full-layout features.',
+        bypass=('Known-goal Manhattan progress, heading, visits and route-edge features remain intact under delta/k; no full-layout features.'
+                if hybrid else 'No non-SR policy features; no Hybrid checkpoint required.'),
         pilot_seeds=PILOT_SEEDS, main_seeds=MAIN_SEEDS, recovery_seeds=RECOVERY_SEEDS,
         main_levels={name:module.LEVELS for name,module in MODULES.items()},
         pilot_adaptation='k=6 inserted between8 and4 after validation pilot; redundant32 omitted from main; same pilot seeds; no evaluation-based tuning',
@@ -205,11 +220,14 @@ def protocol(context):
         reverse_rate='immediate A-B-A moves / all moves',
         complexity='shortest start-goal route length strata, calibration-only tertile cutpoints',
         complexity_cutpoints=context['complexity_cutpoints'],
-        caveats=['Local Hybrid was refitted to healthy choices, not TBI behavior; map removal is a modeling assumption.',
+        caveats=[('Local Hybrid was refitted to healthy choices, not TBI behavior; map removal is a modeling assumption.'
+                  if hybrid else 'Low Pure SR baseline success creates floor and censoring effects.'),
                  'Decay toward an informative prior need not impair navigation.',
                  'Finite horizons can also flatten choices at fixed beta.',
                  'Trial curves mix learning with prescribed starting-cell differences.',
-                 'Hybrid non-SR features can compensate for SR constraints; no assumed monotonic impairment.',
+                 ('Hybrid non-SR features can compensate for SR constraints; no assumed monotonic impairment.'
+                  if hybrid else 'Restoring the informative prior can improve navigation; delta is not a monotonic impairment scale.'),
+                 'Task, participant SR parameters, seeds and constraints are shared across models; retained policy features differ.',
                  'No claim of clinical impairment or human mechanism identification.'])
 
 
@@ -234,68 +252,81 @@ def update_evaluation_matches(matching, summary):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage',choices=['all','pilot','figures'],default='all')
-    parser.add_argument('--model',choices=MODELS,default='hybrid')
+    parser.add_argument('--model',choices=['both',*MODELS],default='both')
     args=parser.parse_args()
-    model=args.model
+    models=MODELS if args.model=='both' else (args.model,)
     started=time.perf_counter()
     before=source_hashes()
     from phase_07_cognitive_constraints.plot import render
     if args.stage=='figures':
-        directory=PHASE/model
-        report=json.loads((directory/'results/validation.json').read_text())
-        report['figure_audit']=render(directory)
-        report['rendering_code_hashes']={'plot.py':digest(PHASE/'plot.py')}
-        save_json(directory/'results/validation.json',report)
+        for model in models:
+            directory=PHASE/model
+            report=json.loads((directory/'results/validation.json').read_text())
+            report['figure_audit']=render(directory)
+            report['rendering_code_hashes']={'plot.py':digest(PHASE/'plot.py')}
+            save_json(directory/'results/validation.json',report)
         return
+    root_validation=PHASE/'validation.json'
+    previous_root=json.loads(root_validation.read_text()) if root_validation.exists() else {}
     with threadpool_limits(limits=1), tempfile.TemporaryDirectory(prefix='ccm_phase7_') as temporary:
         stage=Path(temporary)
         os.environ['MPLCONFIGDIR']=str(stage/'matplotlib')
-        branch=prepare_context(max_horizon=32,model=model)
-        output=stage/model; (output/'results').mkdir(parents=True)
-        _,matching=pilot(branch,output/'results')
-        if args.stage=='pilot':
-            print(json.dumps(matching,indent=2))
-            return
-        frame,summary,checks=main_experiment(branch,output)
-        old_path=PHASE/model/'results/validation.json'
-        if old_path.exists():
-            previous=json.loads(old_path.read_text())
-            if 'path_hashes' in previous.get('checks',{}):
-                previous_policy=previous['checks'].get('policy_sha256')
-                phase6_policy=before['phase_06_behavior/results/model.json']
-                migrated=branch['local_only'] and previous_policy in (None,phase6_policy)
-                if migrated:
-                    checks['primary_model_change']='Original full-map Hybrid replaced by saved local refit'
-                else:
-                    if checks['path_hashes']!=previous['checks']['path_hashes']:
-                        raise AssertionError('Hybrid: existing main trajectories changed')
-                    checks['previous_phase7_main_paths_preserved']=True
-        diagnostic=json.loads((PHASE/'hybrid/results/map_information_validation.json').read_text())
-        expected={row['condition']:row['all_paths_sha256'] for row in diagnostic['checks']
-                  if row['variant']=='refit_no_layout'}
-        from phase_07_cognitive_constraints.explore import SINGLE_ALIASES
-        generated={(row['mechanism'],row['level']):row['all_paths_sha256']
-                   for row in checks['path_hashes']}
-        for name,key in SINGLE_ALIASES.items():
-            if generated[key]!=expected[name]:
-                raise AssertionError(f'Local refit diagnostic trajectories changed: {name}')
-        checks['local_refit_diagnostic_single_paths_exact']=True
-        save_json(output/'results/matching.json',update_evaluation_matches(matching,summary))
-        from phase_07_cognitive_constraints.recovery import run_recovery
-        recovery=run_recovery(branch,output/'results')
-        save_json(output/'results/protocol.json',protocol(branch))
-        figures=render(output)
-        if source_hashes()!=before: raise AssertionError('Earlier-phase inputs changed')
-        if digest(ROOT/branch['policy_source'])!=branch['policy_sha256']:
-            raise AssertionError('Selected policy checkpoint changed during experiment')
-        report=dict(status='PASS',scientific_status='EXPLORATORY',model=model,
-            checks=checks,recovery=recovery,figure_audit=figures,source_hashes=before,
-            phase7_code_hashes={str(p.relative_to(PHASE)):digest(p) for p in sorted(PHASE.glob('*.py'))},
-            packages={p:importlib.metadata.version(p) for p in ('numpy','scipy','pandas','numba','matplotlib')})
-        save_json(output/'results/validation.json',report)
-        root_report=dict(status='PASS',models=[model],source_hashes=before,
-            paired_seeds=list(MAIN_SEEDS),model_checks={model:checks},
-            elapsed_seconds=time.perf_counter()-started)
+        reports={}
+        for model in models:
+            branch=prepare_context(max_horizon=32,model=model)
+            output=stage/model; (output/'results').mkdir(parents=True)
+            _,matching=pilot(branch,output/'results')
+            if args.stage=='pilot':
+                print(json.dumps(matching,indent=2))
+                continue
+            frame,summary,checks=main_experiment(branch,output)
+            old_path=PHASE/model/'results/validation.json'
+            if old_path.exists():
+                previous=json.loads(old_path.read_text())
+                if 'path_hashes' in previous.get('checks',{}):
+                    previous_policy=previous['checks'].get('policy_sha256')
+                    phase6_policy=before['phase_06_behavior/results/model.json']
+                    migrated=(model=='hybrid' and branch['local_only'] and
+                              previous_policy in (None,phase6_policy))
+                    if migrated:
+                        checks['primary_model_change']='Original full-map Hybrid replaced by saved local refit'
+                    else:
+                        if checks['path_hashes']!=previous['checks']['path_hashes']:
+                            raise AssertionError(f'{model}: existing main trajectories changed')
+                        checks['previous_phase7_main_paths_preserved']=True
+            if model=='hybrid':
+                diagnostic=json.loads((PHASE/'hybrid/results/map_information_validation.json').read_text())
+                expected={row['condition']:row['all_paths_sha256'] for row in diagnostic['checks']
+                          if row['variant']=='refit_no_layout'}
+                from phase_07_cognitive_constraints.explore import SINGLE_ALIASES
+                generated={(row['mechanism'],row['level']):row['all_paths_sha256']
+                           for row in checks['path_hashes']}
+                for name,key in SINGLE_ALIASES.items():
+                    if generated[key]!=expected[name]:
+                        raise AssertionError(f'Local refit diagnostic trajectories changed: {name}')
+                checks['local_refit_diagnostic_single_paths_exact']=True
+            save_json(output/'results/matching.json',update_evaluation_matches(matching,summary))
+            from phase_07_cognitive_constraints.recovery import run_recovery
+            recovery=run_recovery(branch,output/'results')
+            save_json(output/'results/protocol.json',protocol(branch))
+            figures=render(output)
+            if source_hashes()!=before: raise AssertionError('Earlier-phase inputs changed')
+            if digest(ROOT/branch['policy_source'])!=branch['policy_sha256']:
+                raise AssertionError('Selected policy checkpoint changed during experiment')
+            report=dict(status='PASS',scientific_status='EXPLORATORY',model=model,
+                checks=checks,recovery=recovery,figure_audit=figures,source_hashes=before,
+                phase7_code_hashes={str(p.relative_to(PHASE)):digest(p) for p in sorted(PHASE.glob('*.py'))},
+                packages={p:importlib.metadata.version(p) for p in ('numpy','scipy','pandas','numba','matplotlib')})
+            save_json(output/'results/validation.json',report)
+            reports[model]=report
+        if args.stage=='pilot': return
+        # A single-model rerun retains the other model's recorded checks unchanged.
+        model_checks={name:checks for name,checks in previous_root.get('model_checks',{}).items()
+                      if name in MODELS}
+        model_checks.update({name:report['checks'] for name,report in reports.items()})
+        root_report=dict(status='PASS',models=[name for name in MODELS if name in model_checks],
+            rerun_models=list(models),source_hashes=before,paired_seeds=list(MAIN_SEEDS),
+            model_checks=model_checks,elapsed_seconds=time.perf_counter()-started)
         diagnostic=PHASE/'hybrid/results/map_information_validation.json'
         if diagnostic.exists():
             root_report['map_information_diagnostic']=dict(
@@ -303,18 +334,20 @@ def main():
                 role='Separate full/frozen/refit comparison; primary Hybrid uses its saved local-refit checkpoint')
         save_json(stage/'validation.json',root_report)
         if source_hashes()!=before: raise AssertionError('Earlier-phase inputs changed')
-        # Publish only after the Hybrid experiment and all requested figure checks pass.
-        for relative in ('results','figures'):
-            target=PHASE/model/relative
-            # Preserve the independently reproducible joint study and map diagnostic.
-            if target.exists():
-                for pattern in ('exploration_*','map_information*'):
-                    for artifact in target.glob(pattern):
-                        if artifact.is_file(): shutil.copy2(artifact, output/relative/artifact.name)
-            if target.exists(): shutil.rmtree(target)
-            shutil.copytree(output/relative,target)
+        # Publish only after all requested branches and figure checks pass.
+        for model in models:
+            output=stage/model
+            for relative in ('results','figures'):
+                target=PHASE/model/relative
+                # Preserve the independently reproducible joint study and map diagnostic.
+                if target.exists():
+                    for pattern in ('exploration_*','map_information*'):
+                        for artifact in target.glob(pattern):
+                            if artifact.is_file(): shutil.copy2(artifact, output/relative/artifact.name)
+                if target.exists(): shutil.rmtree(target)
+                shutil.copytree(output/relative,target)
         shutil.copy2(stage/'validation.json',PHASE/'validation.json')
-        print(f'Completed Hybrid Phase7 in {time.perf_counter()-started:.1f}s; results at {PHASE/model}',flush=True)
+        print(f'Completed Phase7 {", ".join(models)} in {time.perf_counter()-started:.1f}s; results at {PHASE}',flush=True)
 
 
 if __name__=='__main__': main()

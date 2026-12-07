@@ -2,6 +2,7 @@
   "status": "PASS",
   "scientific_status": "EXPLORATORY",
   "models": [
+    "pure_sr",
     "hybrid"
   ],
   "source_hashes": {
@@ -20,13 +21,130 @@
     "data/raw/Standard Functions (add to path)/mazes.mat": "7794b3e90a85c9b4b4db805a5c813b76970448903258041b605999ccfa4ccbdd",
     "data/raw/Modelling/SR/train_T.mat": "bf3899b492869a7159826f993293388bacc9b8df6052bcfc21deee9e04824ede"
   },
-  "primary_hybrid": {
-    "model": "saved local-feature refit",
-    "checkpoint": "hybrid/results/map_information_model.json",
-    "sha256": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
-    "fitted_again_for_constraints": false
-  },
   "model_checks": {
+    "pure_sr": {
+      "model": "pure_sr",
+      "reference_baseline_paths_exact": true,
+      "policy_source": "phase_06_behavior/results/model.json",
+      "policy_sha256": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+      "local_only": false,
+      "baseline_trials_compared": 180000,
+      "trajectories_audited_including_aliases": 3240000,
+      "unique_main_generated_trials": 2880000,
+      "unique_main_evaluation_trials": 1440000,
+      "baseline_archived_metrics_match": true,
+      "shared_states_unchanged": true,
+      "path_hashes": [
+        {
+          "mechanism": "memory_decay",
+          "level": 0.0,
+          "all_paths_sha256": "ac2330195c84189fb8165d9e4b7f3fc1fb1bce6c79313a7479aca83cc114e135",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.01,
+          "all_paths_sha256": "8cd2d918561e4b4af0c24ca0ef030d3c883d2fbc3a0b796ffa011f3ff540bba0",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.05,
+          "all_paths_sha256": "58e01bd5f4493acec1dad0048d22811fe92b12018c39ae53cd033dc3190efa97",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.2,
+          "all_paths_sha256": "26facf1e50dc324b681d1729defad8f63f3f484509f8118c63de2447ac1bf875",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.5,
+          "all_paths_sha256": "353d79e3bf8481c8ef8ea43b84ed824188df25ea149326ef26377132629fa780",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 1.0,
+          "all_paths_sha256": "617ae94d01d593d754277e2f98049affec6a78e3a19ee9478b74144fd2151dab",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": -1,
+          "all_paths_sha256": "ac2330195c84189fb8165d9e4b7f3fc1fb1bce6c79313a7479aca83cc114e135",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 16,
+          "all_paths_sha256": "77e48ac56fd13977268ea6e1dfc80979d495b61847bdac9a17a6b29b8e56af5f",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 8,
+          "all_paths_sha256": "1e39a69b84e922d52db2b93eccc5205a2fbe76bd57c7d68e78fcd7dc8acdb5c0",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 6,
+          "all_paths_sha256": "72a39cfc9412a75bf3e997bc2a5856938f7339c78b080020afeec0fcc71659da",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 4,
+          "all_paths_sha256": "53365481e0289b6301faacd0d2fe7a504bec156326446c15bed97871079e7ec1",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 1,
+          "all_paths_sha256": "4fc8c73324f73c812a142767f693e476a4c9a59b91bbdf54fb2708be99d22b90",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.0,
+          "all_paths_sha256": "ac2330195c84189fb8165d9e4b7f3fc1fb1bce6c79313a7479aca83cc114e135",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.05,
+          "all_paths_sha256": "726bb5d4c71a4157dff15dc8bd1f4f2d3db24d7a805ff820938bb2457ef0f0d5",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.15,
+          "all_paths_sha256": "e6d7d86c48e34a59d5b791c386e70811ee48dfe4bac8c056766f40e4240f66c2",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.35,
+          "all_paths_sha256": "734e1bd8fa1bc22389295b62a663047036fe7d1d0f44b66ffb6e7d3cb47ee87e",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.65,
+          "all_paths_sha256": "eabaa713c03a87230227e60ade8df9c3394dfac18699d70964c3dd648630d4f8",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 1.0,
+          "all_paths_sha256": "ada6f5ea27e0b057351deb1c50a58c8c99778dbd9cd47e5a0334ee890ebbb78a",
+          "trials": 180000
+        }
+      ]
+    },
     "hybrid": {
       "model": "hybrid",
       "reference_baseline_paths_exact": true,
@@ -255,50 +373,290 @@
     1098,
     1099
   ],
-  "map_information_diagnostic": {
-    "validation": "hybrid/results/map_information_validation.json",
-    "sha256": "5d888f62fc1ef8be90cb10b0a55587909b769d9430656d9410ccf2de99664967",
-    "role": "Separate full/frozen/refitted Hybrid information diagnostic"
+  "execution": {
+    "rerun_models": [
+      "pure_sr"
+    ],
+    "retained_models": [
+      "hybrid"
+    ],
+    "single_sweeps_and_recovery_seconds": 62.26,
+    "joint_seconds": 23.6,
+    "note": "Pure SR was regenerated with the fixed shared protocol. Existing Hybrid numerical results and figures were retained with their original generation provenance."
+  },
+  "tests": {
+    "status": "PASS",
+    "passed": 179,
+    "new_forgetting_checks": 7,
+    "seconds": 67.5,
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q -p no:cacheprovider",
+    "coverage": "Original regression suite plus identity-SR/raw-count full-matrix oracles, trial-end timing, failures/empty trials, local-input and state-isolation checks"
+  },
+  "restoration": {
+    "status": "PASS",
+    "public_models": [
+      "pure_sr",
+      "hybrid",
+      "both"
+    ],
+    "default": "both",
+    "source_policy": "Phase6 fixed participant anchors for Pure SR; saved no-layout refit for Hybrid",
+    "protected_phase6_and_hybrid_artifacts": 80,
+    "all_protected_hashes_unchanged": true,
+    "protected_hashes": {
+      "phase_07_cognitive_constraints/hybrid/results/map_information_effects.csv": "da3353a3d093f3d092ec5edde7ab27ca28434ba4be60f5121b6253bfcec1c0c2",
+      "phase_07_cognitive_constraints/hybrid/results/map_information_summary.csv": "ef1b98ad84e5cdedebab39a88d8ad8e997355127c866a90472d9d052b43bde19",
+      "phase_07_cognitive_constraints/hybrid/results/matching.json": "a582abcea069a4d8e218c50938191389c6cab0ba1407e5aae0f92e75f5a16eb4",
+      "phase_07_cognitive_constraints/hybrid/results/map_information_model.json": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+      "phase_07_cognitive_constraints/hybrid/results/paired_effects.csv": "bd095f5a9605f8cbe5e0cbae8e9d317bc2064e2b6c6c20b7e9303410f27c672c",
+      "phase_07_cognitive_constraints/hybrid/results/map_information_contrasts.csv": "8fbe18b64d752ce9a7ea090ee9878e9d8b06b29596cb95acb9888f354a550567",
+      "phase_07_cognitive_constraints/hybrid/results/exploration_contrasts.csv": "52bf3b882b33157eb9e4ccbe5e9dbea2f412ffa55c15c646bda4becdf256182e",
+      "phase_07_cognitive_constraints/hybrid/results/exploration_validation.json": "5e9edc31462df07e7a2aee0e54e01c3dfc667ba27799eb21391dc93a89c7b106",
+      "phase_07_cognitive_constraints/hybrid/results/cohorts.csv": "f1fba28e2b8bc2dc630fcf73a91c8ae0819c156f60f64a185c1f714614583baf",
+      "phase_07_cognitive_constraints/hybrid/results/exploration_protocol.json": "dec10fed7585b8087b98125bf2ea612d6ea630245453223157d655683d163862",
+      "phase_07_cognitive_constraints/hybrid/results/validation.json": "2b353425f5482928b38d54547bdd298d22d54424c41860b24d766ff609bea5c9",
+      "phase_07_cognitive_constraints/hybrid/results/map_information_validation.json": "5d888f62fc1ef8be90cb10b0a55587909b769d9430656d9410ccf2de99664967",
+      "phase_07_cognitive_constraints/hybrid/results/pilot.csv": "1e5b8ed75433c04f18be6d45073cd87456c8228ac8eb138a872dc05a695013ee",
+      "phase_07_cognitive_constraints/hybrid/results/summary.csv": "bb1274334082f039a47740e96427fe881ec4a6614d8b6949e61b08f8f5457ecd",
+      "phase_07_cognitive_constraints/hybrid/results/protocol.json": "944305b630879f10a1fcbf53108bc6faf14838f006263b31ef6d389569fa3d40",
+      "phase_07_cognitive_constraints/hybrid/results/exploration_examples.json": "5227c43fb70bae86f195c1d1ee4f6bcec656e030a085979b5bc4f5fbf97f9f70",
+      "phase_07_cognitive_constraints/hybrid/results/map_information_protocol.json": "51fdb51f57c01bf963507362bcfedb6014f7180e3a99ba8de59d5edcc9c70d93",
+      "phase_07_cognitive_constraints/hybrid/results/exploration_summary.csv": "c3b0393c236b0f737ef296b12cda16c9b784e7b131bc453a4bca5890ab6a19d3",
+      "phase_07_cognitive_constraints/hybrid/results/recovery_summary.json": "014f07005fd66ec6c1c8f19f04a07c11c6f55a7e6a6023d606d0dacd06bd4a16",
+      "phase_07_cognitive_constraints/hybrid/results/recovery_sessions.csv": "4c81c16f165c62f33f8ef1d031be555b6d8c4336788776a54bc5c74aa7dc72ea",
+      "phase_07_cognitive_constraints/hybrid/results/map_information_choices.csv": "1068e83ff782a237c56128207fc536bad86374be1b692fde58011c16535348b3",
+      "phase_07_cognitive_constraints/hybrid/results/exploration_cohorts.csv": "14595ddbc21be8f5f281eab663c9852b66d6366f63d0c556f3119c06a1bbf32f",
+      "phase_07_cognitive_constraints/hybrid/results/map_information_cohorts.csv": "cb6fce50653c0635f4da03045f051b839bcd34e2fda150d38623e7e681ff714e",
+      "phase_07_cognitive_constraints/hybrid/figures/exploration_routes_long_late.png": "fa6a4d07d47586a936fdde526ed961c2a22e78c444c9c2fe504abf6e6cf1534d",
+      "phase_07_cognitive_constraints/hybrid/figures/exploration_routes_short_late.png": "4949c09334c90237f882d3b31bff410878f79f9528f0898ffadf775218bd5f98",
+      "phase_07_cognitive_constraints/hybrid/figures/recovery.png": "0ca76bfa806556a8a9313aeb3a82cc83786614a5c30141d2f3fb794299008744",
+      "phase_07_cognitive_constraints/hybrid/figures/dose_response.png": "2b2ff97c6464171b684fa2b9fa4f495b66dfc3c4f4d88a1cf42f681fd3772649",
+      "phase_07_cognitive_constraints/hybrid/figures/map_information.png": "2cf3e2f760ddb759f20231296b9471eeb07c877e500030279e327ed64735073d",
+      "phase_07_cognitive_constraints/hybrid/figures/exploration_routes_medium_late.png": "75c4845023418bccd970a5bf82d088bcee21833ed39266aff8e0e39cbc4dcbb8",
+      "phase_07_cognitive_constraints/hybrid/figures/behavior_profiles.png": "3d91756bf3ef4874b52dbeb6ff1a5acdc5cc9422834ffcb0b894c334f2347742",
+      "phase_07_cognitive_constraints/hybrid/figures/lapse_effects.png": "b14c513ca4b70873e43d137689089defc12c18a411297995388f82d93d054461",
+      "phase_07_cognitive_constraints/hybrid/figures/exploration_routes_short_early.png": "dd4073a14da0862153b40213cf2c97da6c2ca1627408637c49e341867a9c5cf7",
+      "phase_07_cognitive_constraints/hybrid/figures/exploration_effects.png": "f95d3d73afa8ae8d009cc4bbd256cdbc0e2c92d439be0f49d746a03e586d259e",
+      "phase_06_behavior/README.md": "095269bc1045b7a27931775831d0c040cd9f23eee7fbdd228e4c0045b8a814e4",
+      "phase_06_behavior/src/report.py": "4132d65d6001c4d76f6c9fe7cd9a7d6eae52546c9e230c7b3b41c88bb7ca865a",
+      "phase_06_behavior/src/simulation.py": "0c8f3dbd00c66cda00a1baae556deef3e59685a2f5ed69b46a19662d2791594d",
+      "phase_06_behavior/src/run.py": "95011a930ab87de136c88444409bf3d349ce638f932eabe3809e907f28290de3",
+      "phase_06_behavior/src/audit.py": "868f48d823ec5b0403914ce4ef048539656cc4d8028b780d373f24905ddc78a9",
+      "phase_06_behavior/src/policy.py": "057dbfbb929a6ecdc6d9303d86905f9757741d68c61dbe2889ab4f1a84801d65",
+      "phase_06_behavior/src/features.py": "797820470156e7117a03781512c4f3a95834f6edd29722b1f7a47a02ef03c975",
+      "phase_06_behavior/src/compare_heatmaps.py": "db0ffbb3fae0bffd342bc49bd7e7305af92d4dfaadf1db153f1693bd6e0a3975",
+      "phase_06_behavior/src/plot_heatmaps.py": "b3f054fd01b4ba98b66144a14677c6a127382739d83e24731e16824624ef1492",
+      "phase_06_behavior/src/plot_parameters.py": "6b968320acc302f06c07bcb141d4e359d0f7c65d2fda82fc422f373b0d67ce35",
+      "phase_06_behavior/results/test_learning_curves.csv": "5e94f8076f12e5ebaaca0ca7b477bd719b14ee3096f82abb0fc06dcf3220e575",
+      "phase_06_behavior/results/prediction_by_trial.csv": "454595255f3ac671aa44dc9b266942755b094ebbd3e22908fcf36bb5bf750efe",
+      "phase_06_behavior/results/model.json": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+      "phase_06_behavior/results/sr_parameters.csv": "84c5910894073d96a2ffcc9609d0316a0329aa7cbdf3db5121dd3e653a658aa8",
+      "phase_06_behavior/results/test_metrics.json": "e4020164a64727c40935730eedb3ba78f5e9646f903fa5ad9a8e69b7306854ef",
+      "phase_06_behavior/results/validation.json": "40d9bb8cdddf24ab4d4be796ca184cb655221abaa2b4e707d6be50a4622c7314",
+      "phase_06_behavior/results/paths_hybrid.npz": "00ea7926d3856e6bdb6a1abd970457dffd7137725d2d6c7a658dc6f076c37130",
+      "phase_06_behavior/results/participant_prediction.csv": "7c47fc0aaeb2867817176cf0a906106d7043a1d7f5a47916de6d808380008b4a",
+      "phase_06_behavior/heatmap_comparison/README.md": "cd1ae5095d93be1297ca8c6c80b64deca3960f0303added07207eba722447240",
+      "phase_06_behavior/figures/participant_alpha_beta_gamma.png": "6233c27514d206950cfccce541f4e36d43a8906097ee6e3d2eebc8e936c8f4d3",
+      "phase_06_behavior/figures/interpretable_parameters.png": "160283c075190a5e9ffe9fc084418c9385aedee319d5efe21c8c77f6780bbc9a",
+      "phase_06_behavior/figures/fixed_case_paths.png": "bc1a97e1a046d565dc9e376a783bd2ed58f86629e1f4602deb0f19cc2db55aa7",
+      "phase_06_behavior/figures/learning_curves.png": "39bda82a39fe9012c3ed9f59620283762e0c9fc79858d2d52b45bfd3f571140f",
+      "phase_06_behavior/figures/prediction_accuracy.png": "02cfe1702fa7a78fce901920a3f74f13b5175fdfdb553c1748bb4d40034522a8",
+      "phase_06_behavior/heatmap_comparison/results/occupancy.npz": "18b42cd78fc78c16dfce47df58a72ed60adab87555234f1e4e0d9794ce442cd4",
+      "phase_06_behavior/heatmap_comparison/results/baseline_parameters.csv": "f4bdd7dad0139c71e7658ae700a284b057852a5355b03db5a358a177ca77c1ae",
+      "phase_06_behavior/heatmap_comparison/results/metrics.csv": "f3d1253fa1e6f75cbfdc29a52c38eaf3123d40df5f9647563c4c2cf6f89e63ae",
+      "phase_06_behavior/heatmap_comparison/results/validation.json": "b23bd22ff7d399546963290489c217aaf7fd00297536b9d29ea45c1ae42bca91",
+      "phase_06_behavior/heatmap_comparison/figures/participant_18_heatmaps.png": "a2a1639bedeaf3549900c5049b2f5ccab16d0aabeb92472afb91bcc5207b0c07",
+      "phase_06_behavior/heatmap_comparison/figures/participant_02_heatmaps.png": "502d7d45ba83bc1d61da5486077c78589f62e1f60f404cc1c9f7d622b524e495",
+      "phase_06_behavior/heatmap_comparison/figures/participant_12_heatmaps.png": "4c8271c7a05e4c63697c323f9d69b2afa563fb46cac858ba75fe9cfd5e42c722",
+      "phase_06_behavior/heatmap_comparison/figures/participant_05_heatmaps.png": "2800f6fc559fd9f6ed96626c70d695ca22b325c8e4be716015c08dafb83598a1",
+      "phase_06_behavior/heatmap_comparison/figures/participant_16_heatmaps.png": "8a90965656a4e55f7b311ee3af738c61b34b8ef86363d27c2a90ef48a6ec5585",
+      "phase_06_behavior/heatmap_comparison/figures/participant_08_heatmaps.png": "a1134fc15031abed4c63747ddab8dd6004ae1a49892a1283bbb78494faacc072",
+      "phase_06_behavior/heatmap_comparison/figures/participant_15_heatmaps.png": "6530bd119a161d63aa34b34a1cd6ea33670a7c4179e3ed3d39fe9d602ab7bd9b",
+      "phase_06_behavior/heatmap_comparison/figures/participant_10_heatmaps.png": "2ea06f556e25662553514e02adeef272c47587003e54e0ce508062825e4b47ef",
+      "phase_06_behavior/heatmap_comparison/figures/participant_13_heatmaps.png": "f1ff282bd154bccadcba412cfc3f99dbeee170d9f5b85412203713ee40e3d6b2",
+      "phase_06_behavior/heatmap_comparison/figures/participant_11_heatmaps.png": "5bd8b1bda8bb34360ea9f6eecc445415781099b98ed4f53c8f922c0e6d995ebb",
+      "phase_06_behavior/heatmap_comparison/figures/participant_07_heatmaps.png": "06df0b0f4976f96afcc21abbc511c9644a7b302ef91ee6dff47901070adbf092",
+      "phase_06_behavior/heatmap_comparison/figures/occupancy_similarity_summary.png": "4ee4ff20a45596b4c32bce914d96c4ccbdb61d6f39a2eea1d2e02b7565039b1e",
+      "phase_06_behavior/heatmap_comparison/figures/participant_03_heatmaps.png": "b5373a7632a8b7f5d1919c311b999b652ab3f60acacdcd887ab55c14bad1197e",
+      "phase_06_behavior/heatmap_comparison/figures/participant_09_heatmaps.png": "d87a33cdb14414b1b575b7ce62d03ccd6064934d6ba4604a0e150408e35d83dd",
+      "phase_06_behavior/heatmap_comparison/figures/participant_14_heatmaps.png": "dda937a33ea273e88ad3aad3a6a487a56cab4808dc400792b8f8e97986ec8675",
+      "phase_06_behavior/heatmap_comparison/figures/participant_17_heatmaps.png": "8f09a085a78eb85cc2c3d60b7f1a023001400587d6ea3c39b7b77dae1402a9b6",
+      "phase_06_behavior/heatmap_comparison/figures/participant_06_heatmaps.png": "c9ed364e1778d8ba2b24b8fa3416983365847816fa3df977ba67d04d9256b9c4",
+      "phase_06_behavior/heatmap_comparison/figures/participant_04_heatmaps.png": "df14060079b6eebaa1c89fa3a5922b56acfef6a6e57f5feef4750f655550a2a4",
+      "phase_06_behavior/heatmap_comparison/figures/participant_01_heatmaps.png": "fd84e13a5b43e44193fba2780a02a69d3a47ca55c10f31d271e79b86bb3cfd46"
+    },
+    "matched_fixed_route_tasks": 12,
+    "example_paths_per_model": 60,
+    "hybrid_all_10_pngs_redrawn_byte_identical": true,
+    "recovery_architecture_selection": false,
+    "constraints_and_seeds_unchanged": true,
+    "limitation": "Equal strength is not equal impairment; both models retain an informative SR prior. Recovery conditions on known architecture and fitted anchors."
+  },
+  "current_code_hashes": {
+    "common.py": "7ecc77cdc6b33a5b31f34c8ea4922c4687538a74e204a2f408722c1f969aa386",
+    "compare.py": "1430168799695ffa96f0736623b5dcd76a1bf61bae5b7205a788be663f993abc",
+    "explore.py": "b77ec38f15a631c4d707c48b1e2ea4200ba8d807c00b0f47f276280b581dcac4",
+    "lapses.py": "10d1f72140259a0188ae261d0cde7852429cad649e1211136e0a001cfd8ccd66",
+    "limited_planning.py": "7ea8ac3473dfb1ed97a619d81142b8c38c1bb8d7146ad5f51c1b5131c338e985",
+    "local_features.py": "9ca88aa1207a6c6c0a17abe5febfda40a994f95b558f790cd58852c29418d224",
+    "map_fit.py": "9a5fbf2ef142ad0ceca231c2c65f1b9bb488196711ba9a6680b1fa93ebde7804",
+    "map_information.py": "f4150aa52bb12bcb27b6c9bd56018fffd4f28782cdc1d90834af0ca9b39197cf",
+    "memory_decay.py": "d37e186fd72c319c604166aecd93f2f82cd16cae508eb0860fb22afd6cda39b1",
+    "plot.py": "80d2aeca19db28952c00ae4ff0ebec009632b096dc8e2e5dbf433021a8c7e0fa",
+    "plot_exploration.py": "4c39fd6fc46980a75dc3092cbad5c45d32dc600982749193773f61064d6ebafa",
+    "recovery.py": "0f28da28aaa8a76525921a2dd2556fbe54387eccbb80c514ec7737ed8446f1e2",
+    "run.py": "22215a15d2dde503daebf5361582a568fbcb856f6aefc85a76ac19223deaa1ac",
+    "all_memory_forgetting/plot.py": "0864243a09f4c14abb1c6c05c8c196e1ad2aba09fae2118b3bff82b436e518e8",
+    "all_memory_forgetting/run.py": "fbde9ace7b7f8c1f81c0270d3cb085c697c96af8179c748b9ec72e0eced0188a"
+  },
+  "regression_test_sha256": "04b925a4e50528c2bba124d486d7da7b4faca78d2fab3c478be4e78f039fadf2",
+  "per_model_audits": {
+    "pure_sr": {
+      "validation": "pure_sr/results/validation.json",
+      "sha256": "fa26922b02fcdfabe554d73bb29a46f9bceead38f099977b788fad925b7469a2"
+    },
+    "hybrid": {
+      "validation": "hybrid/results/validation.json",
+      "sha256": "2b353425f5482928b38d54547bdd298d22d54424c41860b24d766ff609bea5c9"
+    }
   },
   "joint_exploration": {
+    "pure_sr": {
+      "validation": "pure_sr/results/exploration_validation.json",
+      "sha256": "7f7cca31a8b8defadd2b0b938d6bebb5384cc61a89def7dd1264c9b2488ca46b"
+    },
     "hybrid": {
       "validation": "hybrid/results/exploration_validation.json",
       "sha256": "5e9edc31462df07e7a2aee0e54e01c3dfc667ba27799eb21391dc93a89c7b106"
     }
   },
-  "tests": {
-    "status": "PASS",
-    "passed": 168,
-    "phase7_tests": 28,
-    "seconds": 55.02,
-    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q"
+  "map_information_diagnostic": {
+    "validation": "hybrid/results/map_information_validation.json",
+    "sha256": "5d888f62fc1ef8be90cb10b0a55587909b769d9430656d9410ccf2de99664967",
+    "role": "Separate unchanged Hybrid full/frozen/refitted diagnostic"
   },
-  "scope_update": {
-    "status": "PASS",
-    "removed": [
-      "phase_07_cognitive_constraints/pure_sr",
-      "phase_07_cognitive_constraints/comparison.csv",
-      "phase_07_cognitive_constraints/comparison.png"
+  "model_comparison": {
+    "name": "model_comparison",
+    "png": "model_comparison.png",
+    "png_dpi": 350,
+    "source_sha256": {
+      "pure_sr/results/exploration_cohorts.csv": "553b115a0f95c6dbf68e8bbec4bf496f181b8aea1409feb1515d43ac761e86fb",
+      "pure_sr/results/exploration_protocol.json": "00865df72507f64a14548e95d1c72b33be399ce656893cd79f31fe1ad7eb8e00",
+      "hybrid/results/exploration_cohorts.csv": "14595ddbc21be8f5f281eab663c9852b66d6366f63d0c556f3119c06a1bbf32f",
+      "hybrid/results/exploration_protocol.json": "dec10fed7585b8087b98125bf2ea612d6ea630245453223157d655683d163862",
+      "results/model_comparison.csv": "209dab35ea9003884bb25b4e94ed6a3e8907c35e1160d0be31f29207e1373579"
+    },
+    "plotted_numeric_sha256": "7f0b92e20e37f76a54dd22ebe934d3d97cbdb263a7a0551456515e5abba329ff",
+    "plotted_series": 8,
+    "numeric_arrays_checked": true,
+    "png_sha256": "0b85c2ac0345d27e3c314cd3088a77d14c4cfd388bd6089ee3a7f6111ef0d2a1",
+    "table": "results/model_comparison.csv",
+    "table_sha256": "209dab35ea9003884bb25b4e94ed6a3e8907c35e1160d0be31f29207e1373579",
+    "table_rows": 10,
+    "settings": {
+      "baseline": {
+        "delta": 0.0,
+        "k": -1,
+        "epsilon": 0.0
+      },
+      "memory": {
+        "delta": 0.5,
+        "k": -1,
+        "epsilon": 0.0
+      },
+      "horizon": {
+        "delta": 0.0,
+        "k": 4,
+        "epsilon": 0.0
+      },
+      "lapse": {
+        "delta": 0.0,
+        "k": -1,
+        "epsilon": 0.35
+      },
+      "combined": {
+        "delta": 0.5,
+        "k": 4,
+        "epsilon": 0.35
+      }
+    },
+    "severity_matched": false,
+    "paired_seeds_within_and_between_models": true,
+    "axis_limits": [
+      {
+        "metric": "success",
+        "contrast": "absolute",
+        "limits": [
+          0.0,
+          100.0
+        ]
+      },
+      {
+        "metric": "revisit_rate",
+        "contrast": "absolute",
+        "limits": [
+          0.0,
+          70.56983657196835
+        ]
+      },
+      {
+        "metric": "success",
+        "contrast": "change",
+        "limits": [
+          -47.972222056719524,
+          18.114999454546194
+        ]
+      },
+      {
+        "metric": "revisit_rate",
+        "contrast": "change",
+        "limits": [
+          -7.119813212354103,
+          20.842451463067302
+        ]
+      }
     ],
-    "removed_files": 27,
-    "removed_bytes": 9471278,
-    "protected_hybrid_and_phase6_artifacts": 69,
-    "all_protected_hashes_unchanged": true,
-    "numerical_experiment_results_reused": true,
-    "public_runners": "Hybrid only; no Pure SR outputs or comparison dependency",
-    "smoke_checks": [
-      "two-seed pilot across all 19 settings",
-      "12 fixed tasks / 60 exact routes",
-      "28 Phase7 regression tests",
-      "all 10 Hybrid PNGs regenerated byte for byte"
-    ]
+    "all_confidence_intervals_within_axes": true,
+    "plotted_intervals_checked": true,
+    "uncertainty_unit": "95% t intervals over matched seed cohorts; fixed participants, mazes and fitted parameters",
+    "change_definition": "Each condition minus its own model baseline, paired by seed.",
+    "table_between_model_contrast": "Local Hybrid change minus Pure SR change, paired by seed."
   },
   "current_figures": {
-    "png_count": 10,
+    "png_count": 26,
     "pdf_count": 0,
-    "all_10_redrawn_byte_identical": true,
-    "recovery_figure_opened_and_checked": true,
+    "non_png_files_in_figure_directories": 0,
+    "all_26_images_opened_and_checked": true,
+    "prior_20_images_unchanged": true,
     "images": [
+      {
+        "path": "all_memory_forgetting/figures/behavior_profiles.png",
+        "sha256": "2d31d7f94891315ec362ae7b81e290f099c832ed756fc31a347e6bd3eb0fc8ea"
+      },
+      {
+        "path": "all_memory_forgetting/figures/dose_response.png",
+        "sha256": "4eb0c715cd9ffb8b501fc12455ea6e81eb39d6f3784030bc4d3262337354432c"
+      },
+      {
+        "path": "all_memory_forgetting/figures/routes_long_late.png",
+        "sha256": "f57a0495ca30e5936e5e767eb2799c91a6ef66851483b0c500d2b647f198265e"
+      },
+      {
+        "path": "all_memory_forgetting/figures/routes_medium_late.png",
+        "sha256": "2aa9b887f7634fa82f857af06de49207413e82d8882fe031627bde58c2c408ce"
+      },
+      {
+        "path": "all_memory_forgetting/figures/routes_short_early.png",
+        "sha256": "febf27712ea0c981bb5e873e40d82335c598684d886bf886bcfd98c49e4242be"
+      },
+      {
+        "path": "all_memory_forgetting/figures/routes_short_late.png",
+        "sha256": "c9585cbd87c2a5c0742d1d737a8c49f60131bb4c54f9d739508abbac331001b4"
+      },
+      {
+        "path": "figures/model_comparison.png",
+        "sha256": "0b85c2ac0345d27e3c314cd3088a77d14c4cfd388bd6089ee3a7f6111ef0d2a1"
+      },
       {
         "path": "hybrid/figures/behavior_profiles.png",
         "sha256": "3d91756bf3ef4874b52dbeb6ff1a5acdc5cc9422834ffcb0b894c334f2347742"
@@ -338,21 +696,159 @@
       {
         "path": "hybrid/figures/recovery.png",
         "sha256": "0ca76bfa806556a8a9313aeb3a82cc83786614a5c30141d2f3fb794299008744"
+      },
+      {
+        "path": "pure_sr/figures/behavior_profiles.png",
+        "sha256": "731bc9391b1d5d84f2c097bb0fd9538823195eef9ea14c4fd374753a8a98179f"
+      },
+      {
+        "path": "pure_sr/figures/dose_response.png",
+        "sha256": "42a469d8083654970bd03407cf941ff6edbd1c0fa97a72dee18b27c7ea0d2cb9"
+      },
+      {
+        "path": "pure_sr/figures/exploration_effects.png",
+        "sha256": "f47ccfb593b25bad0641aef4b2e9d6d6f4d084c1a3678fb2e8a5e1b7cea84eae"
+      },
+      {
+        "path": "pure_sr/figures/exploration_routes_long_late.png",
+        "sha256": "f5779f3e263cf6dd0752b624dd1b7e432af2ad911bec73f061887aeb3a760dc7"
+      },
+      {
+        "path": "pure_sr/figures/exploration_routes_medium_late.png",
+        "sha256": "4cdeafadbf7da8e51edf01d5238a6a66a25995a9fc5e4040c761203cf517ebcb"
+      },
+      {
+        "path": "pure_sr/figures/exploration_routes_short_early.png",
+        "sha256": "ecc4afbbc44f9b06256eb29450098cd1322294fa40cbd57796d15059907bfc9f"
+      },
+      {
+        "path": "pure_sr/figures/exploration_routes_short_late.png",
+        "sha256": "23bc0052f35cb81fc8b032b6a95747332eb65e4f95068f95fd0b2a92c40da07a"
+      },
+      {
+        "path": "pure_sr/figures/lapse_effects.png",
+        "sha256": "48df57f7932ffa9333173a1edfbacf752a81a6a11bc5af6779587d4bfc83b68b"
+      },
+      {
+        "path": "pure_sr/figures/recovery.png",
+        "sha256": "a573ca4269f96da3f209d84b69085b549a079b35b2997865e136163ded5f832c"
       }
     ]
   },
-  "current_code_hashes": {
-    "common.py": "320d85000d660f447ed6bc7790a5b0ba02dc68d13109aa7eb37397d1a9a8bac1",
-    "explore.py": "8df5aeaceafe83d2015585c951ef2f7b2f228f7f4578d1639fba53067182c69e",
-    "lapses.py": "10d1f72140259a0188ae261d0cde7852429cad649e1211136e0a001cfd8ccd66",
-    "limited_planning.py": "7ea8ac3473dfb1ed97a619d81142b8c38c1bb8d7146ad5f51c1b5131c338e985",
-    "local_features.py": "9ca88aa1207a6c6c0a17abe5febfda40a994f95b558f790cd58852c29418d224",
-    "map_fit.py": "9a5fbf2ef142ad0ceca231c2c65f1b9bb488196711ba9a6680b1fa93ebde7804",
-    "map_information.py": "f4150aa52bb12bcb27b6c9bd56018fffd4f28782cdc1d90834af0ca9b39197cf",
-    "memory_decay.py": "d37e186fd72c319c604166aecd93f2f82cd16cae508eb0860fb22afd6cda39b1",
-    "plot.py": "6f13704084eaf639758271e2314c042c179573c445cc1fbab436cfee1dea4aa4",
-    "plot_exploration.py": "2a5d19bc19800f898a30e522d83fd151313d684922cedc2693816fc1c04a44e0",
-    "recovery.py": "950d9b619fe51bcc0a42f7b2428aa00bae42b4c16f953f0ee836cccbf3b00bac",
-    "run.py": "7a7d824087cf4d209fb7b00395a35d6d33720103afd8006cfcb8058b9a15ed5d"
+  "all_memory_forgetting": {
+    "status": "PASS",
+    "scientific_status": "EXPLORATORY",
+    "validation": "all_memory_forgetting/results/validation.json",
+    "sha256": "ffaef02e33b7486563f83bdfd891468c7c025a2c87834422fc99367a6e7348b8",
+    "prior_experiments_preserved": true,
+    "protected_artifact_count": 108,
+    "all_six_prior_reversion_conditions_exact": true,
+    "all_three_null_conditions_exact": true,
+    "distinct_conditions": 16,
+    "paired_main_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031,
+      1032,
+      1033,
+      1034,
+      1035,
+      1036,
+      1037,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042,
+      1043,
+      1044,
+      1045,
+      1046,
+      1047,
+      1048,
+      1049,
+      1050,
+      1051,
+      1052,
+      1053,
+      1054,
+      1055,
+      1056,
+      1057,
+      1058,
+      1059,
+      1060,
+      1061,
+      1062,
+      1063,
+      1064,
+      1065,
+      1066,
+      1067,
+      1068,
+      1069,
+      1070,
+      1071,
+      1072,
+      1073,
+      1074,
+      1075,
+      1076,
+      1077,
+      1078,
+      1079,
+      1080,
+      1081,
+      1082,
+      1083,
+      1084,
+      1085,
+      1086,
+      1087,
+      1088,
+      1089,
+      1090,
+      1091,
+      1092,
+      1093,
+      1094,
+      1095,
+      1096,
+      1097,
+      1098,
+      1099
+    ],
+    "new_png_count": 6,
+    "constraint_scope": "SR prediction, raw successful edges and raw maze visits after each trial; within-trial visits retained",
+    "recovery_of_new_rules_tested": false
   }
 }
