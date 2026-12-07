@@ -1,0 +1,740 @@
+{
+  "status": "PASS",
+  "model": "hybrid",
+  "checks": [
+    {
+      "condition": "baseline",
+      "trajectories": 180000,
+      "all_paths_sha256": "77eb38e776089723b3c3f4269a5e6a232595c8d79b8495ce69b0b7ffd8575faf",
+      "repeat_seed_exact": true,
+      "previous_single_paths_exact": true
+    },
+    {
+      "condition": "memory",
+      "trajectories": 180000,
+      "all_paths_sha256": "bcb75ee87528d3277b5f352afa166c213e4a1fa8e4e64c5a0dcde17b38defb94",
+      "repeat_seed_exact": true,
+      "previous_single_paths_exact": true
+    },
+    {
+      "condition": "horizon",
+      "trajectories": 180000,
+      "all_paths_sha256": "7e5f959c452a9010c55224abc5bcb7b918c35d190c1b9941babac54d0b2dcb06",
+      "repeat_seed_exact": true,
+      "previous_single_paths_exact": true
+    },
+    {
+      "condition": "lapse",
+      "trajectories": 180000,
+      "all_paths_sha256": "7762d8006fbef48e6909a2ce4ab407a2f9761accb05580bd8ceb8f251d4e8e84",
+      "repeat_seed_exact": true,
+      "previous_single_paths_exact": true
+    },
+    {
+      "condition": "memory_horizon",
+      "trajectories": 180000,
+      "all_paths_sha256": "22c38f5657156917bd81f51aeda41bc14ee48cf77987b071d7f5effb58d50a49",
+      "repeat_seed_exact": true,
+      "previous_single_paths_exact": false
+    },
+    {
+      "condition": "memory_lapse",
+      "trajectories": 180000,
+      "all_paths_sha256": "f4f0948fb9a074850292edd8ce75ebc2d57414dd3beb8e7c1cf44674d7c6c20f",
+      "repeat_seed_exact": true,
+      "previous_single_paths_exact": false
+    },
+    {
+      "condition": "horizon_lapse",
+      "trajectories": 180000,
+      "all_paths_sha256": "37ee80da7c82081e74edfc9c5f63fc2bcd6515a8464ad20a6a72d70c79346bad",
+      "repeat_seed_exact": true,
+      "previous_single_paths_exact": false
+    },
+    {
+      "condition": "combined",
+      "trajectories": 180000,
+      "all_paths_sha256": "ca1ead3e98efac295cb8cd01b64b230f0b2996cc0c021653f879898cbff03ce2",
+      "repeat_seed_exact": true,
+      "previous_single_paths_exact": false
+    }
+  ],
+  "shared_states_unchanged": true,
+  "local_refit_diagnostic_all_paths_exact": true,
+  "policy_source": "phase_07_cognitive_constraints/hybrid/results/map_information_model.json",
+  "policy_sha256": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+  "local_only": true,
+  "evaluation_trials_per_condition": 90000,
+  "generated_trials_per_condition": 180000,
+  "figures": {
+    "model": "hybrid",
+    "figures": [
+      {
+        "name": "exploration_effects",
+        "png": "exploration_effects.png",
+        "png_dpi": 350,
+        "source_sha256": {
+          "exploration_summary.csv": "c3b0393c236b0f737ef296b12cda16c9b784e7b131bc453a4bca5890ab6a19d3"
+        },
+        "plotted_numeric_sha256": "93c264f1e73dd43f99c598a0313fdb801bcf45cc12bf1386232ee4b36126062f",
+        "plotted_series": 24,
+        "numeric_arrays_checked": true,
+        "png_sha256": "f95d3d73afa8ae8d009cc4bbd256cdbc0e2c92d439be0f49d746a03e586d259e",
+        "conditions": [
+          "baseline",
+          "memory",
+          "horizon",
+          "lapse",
+          "memory_horizon",
+          "memory_lapse",
+          "horizon_lapse",
+          "combined"
+        ],
+        "split": "evaluation",
+        "group": "overall",
+        "plotted_intervals_checked": true,
+        "uncertainty_unit": "independent seed cohorts; fixed participants, tasks and parameters"
+      },
+      {
+        "name": "exploration_routes_short_early",
+        "png": "exploration_routes_short_early.png",
+        "png_dpi": 350,
+        "source_sha256": {
+          "exploration_examples.json": "5227c43fb70bae86f195c1d1ee4f6bcec656e030a085979b5bc4f5fbf97f9f70"
+        },
+        "plotted_numeric_sha256": "b9f9cd092932257ca2f2695bbd82ff9dbd710dc940b18123c4d0dc18bebbc6f6",
+        "plotted_series": 18,
+        "numeric_arrays_checked": true,
+        "png_sha256": "dd4073a14da0862153b40213cf2c97da6c2ca1627408637c49e341867a9c5cf7",
+        "selection_rule": "No simulated outcomes used. Sort participants by alpha with stable participant-index ties; take zero-based ranks floor((N-1)*q), q=0.25,0.5,0.75. For each participant use four available evaluation strata: short/early, short/late, medium/late, long/late (early=trials1-5, late=trials6-10; no long/early tasks exist in this schedule); choose distance nearest that participant/stratum/practice median, ties by maze then trial. Use fixed seed1000 for all 12 tasks, conditions and both models. These are fixed task illustrations, not representative population trajectories.",
+        "complexity": "short",
+        "practice": "early",
+        "cases": [
+          {
+            "participant": 9,
+            "maze": 22,
+            "trial": 3,
+            "seed": 1000,
+            "optimal": 11,
+            "start": 7,
+            "goal": 33,
+            "complexity": "short",
+            "practice": "early",
+            "paths": {
+              "baseline": {
+                "success": true,
+                "steps": 17,
+                "unique_edges": 17,
+                "maximum_edge_traversals": 1
+              },
+              "memory": {
+                "success": true,
+                "steps": 23,
+                "unique_edges": 16,
+                "maximum_edge_traversals": 3
+              },
+              "horizon": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 23,
+                "maximum_edge_traversals": 3
+              },
+              "lapse": {
+                "success": true,
+                "steps": 45,
+                "unique_edges": 32,
+                "maximum_edge_traversals": 4
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 31,
+                "maximum_edge_traversals": 3
+              }
+            }
+          },
+          {
+            "participant": 17,
+            "maze": 22,
+            "trial": 3,
+            "seed": 1000,
+            "optimal": 11,
+            "start": 7,
+            "goal": 33,
+            "complexity": "short",
+            "practice": "early",
+            "paths": {
+              "baseline": {
+                "success": true,
+                "steps": 21,
+                "unique_edges": 19,
+                "maximum_edge_traversals": 2
+              },
+              "memory": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 32,
+                "maximum_edge_traversals": 4
+              },
+              "horizon": {
+                "success": true,
+                "steps": 23,
+                "unique_edges": 20,
+                "maximum_edge_traversals": 2
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 25,
+                "maximum_edge_traversals": 5
+              },
+              "combined": {
+                "success": true,
+                "steps": 45,
+                "unique_edges": 26,
+                "maximum_edge_traversals": 3
+              }
+            }
+          },
+          {
+            "participant": 10,
+            "maze": 22,
+            "trial": 3,
+            "seed": 1000,
+            "optimal": 11,
+            "start": 7,
+            "goal": 33,
+            "complexity": "short",
+            "practice": "early",
+            "paths": {
+              "baseline": {
+                "success": true,
+                "steps": 19,
+                "unique_edges": 17,
+                "maximum_edge_traversals": 2
+              },
+              "memory": {
+                "success": true,
+                "steps": 45,
+                "unique_edges": 37,
+                "maximum_edge_traversals": 2
+              },
+              "horizon": {
+                "success": true,
+                "steps": 11,
+                "unique_edges": 11,
+                "maximum_edge_traversals": 1
+              },
+              "lapse": {
+                "success": true,
+                "steps": 27,
+                "unique_edges": 21,
+                "maximum_edge_traversals": 3
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 36,
+                "maximum_edge_traversals": 3
+              }
+            }
+          }
+        ],
+        "path_coordinates_checked": true,
+        "edge_width": "0.95 + 0.55 * log2(number of traversals of an undirected edge), in points",
+        "path_displacement": "none; every segment joins the actual visited cell centers"
+      },
+      {
+        "name": "exploration_routes_short_late",
+        "png": "exploration_routes_short_late.png",
+        "png_dpi": 350,
+        "source_sha256": {
+          "exploration_examples.json": "5227c43fb70bae86f195c1d1ee4f6bcec656e030a085979b5bc4f5fbf97f9f70"
+        },
+        "plotted_numeric_sha256": "310bf2878e4e5374b3cd7751a9ce8a159b1d8f79de44542c143a1a1fea9c3a73",
+        "plotted_series": 18,
+        "numeric_arrays_checked": true,
+        "png_sha256": "4949c09334c90237f882d3b31bff410878f79f9528f0898ffadf775218bd5f98",
+        "selection_rule": "No simulated outcomes used. Sort participants by alpha with stable participant-index ties; take zero-based ranks floor((N-1)*q), q=0.25,0.5,0.75. For each participant use four available evaluation strata: short/early, short/late, medium/late, long/late (early=trials1-5, late=trials6-10; no long/early tasks exist in this schedule); choose distance nearest that participant/stratum/practice median, ties by maze then trial. Use fixed seed1000 for all 12 tasks, conditions and both models. These are fixed task illustrations, not representative population trajectories.",
+        "complexity": "short",
+        "practice": "late",
+        "cases": [
+          {
+            "participant": 9,
+            "maze": 21,
+            "trial": 6,
+            "seed": 1000,
+            "optimal": 11,
+            "start": 7,
+            "goal": 33,
+            "complexity": "short",
+            "practice": "late",
+            "paths": {
+              "baseline": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 26,
+                "maximum_edge_traversals": 4
+              },
+              "memory": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 29,
+                "maximum_edge_traversals": 4
+              },
+              "horizon": {
+                "success": true,
+                "steps": 13,
+                "unique_edges": 13,
+                "maximum_edge_traversals": 1
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 34,
+                "maximum_edge_traversals": 4
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 26,
+                "maximum_edge_traversals": 3
+              }
+            }
+          },
+          {
+            "participant": 17,
+            "maze": 21,
+            "trial": 6,
+            "seed": 1000,
+            "optimal": 11,
+            "start": 7,
+            "goal": 33,
+            "complexity": "short",
+            "practice": "late",
+            "paths": {
+              "baseline": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 29,
+                "maximum_edge_traversals": 5
+              },
+              "memory": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 29,
+                "maximum_edge_traversals": 3
+              },
+              "horizon": {
+                "success": true,
+                "steps": 13,
+                "unique_edges": 13,
+                "maximum_edge_traversals": 1
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 27,
+                "maximum_edge_traversals": 3
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 25,
+                "maximum_edge_traversals": 5
+              }
+            }
+          },
+          {
+            "participant": 10,
+            "maze": 21,
+            "trial": 6,
+            "seed": 1000,
+            "optimal": 11,
+            "start": 7,
+            "goal": 33,
+            "complexity": "short",
+            "practice": "late",
+            "paths": {
+              "baseline": {
+                "success": true,
+                "steps": 27,
+                "unique_edges": 27,
+                "maximum_edge_traversals": 1
+              },
+              "memory": {
+                "success": true,
+                "steps": 19,
+                "unique_edges": 18,
+                "maximum_edge_traversals": 2
+              },
+              "horizon": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 27,
+                "maximum_edge_traversals": 5
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 31,
+                "maximum_edge_traversals": 4
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 32,
+                "maximum_edge_traversals": 5
+              }
+            }
+          }
+        ],
+        "path_coordinates_checked": true,
+        "edge_width": "0.95 + 0.55 * log2(number of traversals of an undirected edge), in points",
+        "path_displacement": "none; every segment joins the actual visited cell centers"
+      },
+      {
+        "name": "exploration_routes_medium_late",
+        "png": "exploration_routes_medium_late.png",
+        "png_dpi": 350,
+        "source_sha256": {
+          "exploration_examples.json": "5227c43fb70bae86f195c1d1ee4f6bcec656e030a085979b5bc4f5fbf97f9f70"
+        },
+        "plotted_numeric_sha256": "933c9a289090ecca9aea8b28ed509b63d2fef130dcc1dc5edc2d503ce92be9bb",
+        "plotted_series": 18,
+        "numeric_arrays_checked": true,
+        "png_sha256": "75c4845023418bccd970a5bf82d088bcee21833ed39266aff8e0e39cbc4dcbb8",
+        "selection_rule": "No simulated outcomes used. Sort participants by alpha with stable participant-index ties; take zero-based ranks floor((N-1)*q), q=0.25,0.5,0.75. For each participant use four available evaluation strata: short/early, short/late, medium/late, long/late (early=trials1-5, late=trials6-10; no long/early tasks exist in this schedule); choose distance nearest that participant/stratum/practice median, ties by maze then trial. Use fixed seed1000 for all 12 tasks, conditions and both models. These are fixed task illustrations, not representative population trajectories.",
+        "complexity": "medium",
+        "practice": "late",
+        "cases": [
+          {
+            "participant": 9,
+            "maze": 21,
+            "trial": 8,
+            "seed": 1000,
+            "optimal": 14,
+            "start": 4,
+            "goal": 33,
+            "complexity": "medium",
+            "practice": "late",
+            "paths": {
+              "baseline": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 26,
+                "maximum_edge_traversals": 4
+              },
+              "memory": {
+                "success": true,
+                "steps": 28,
+                "unique_edges": 24,
+                "maximum_edge_traversals": 2
+              },
+              "horizon": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 28,
+                "maximum_edge_traversals": 4
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 28,
+                "maximum_edge_traversals": 3
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 20,
+                "maximum_edge_traversals": 5
+              }
+            }
+          },
+          {
+            "participant": 17,
+            "maze": 21,
+            "trial": 8,
+            "seed": 1000,
+            "optimal": 14,
+            "start": 4,
+            "goal": 33,
+            "complexity": "medium",
+            "practice": "late",
+            "paths": {
+              "baseline": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 25,
+                "maximum_edge_traversals": 4
+              },
+              "memory": {
+                "success": true,
+                "steps": 14,
+                "unique_edges": 14,
+                "maximum_edge_traversals": 1
+              },
+              "horizon": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 17,
+                "maximum_edge_traversals": 5
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 24,
+                "maximum_edge_traversals": 6
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 22,
+                "maximum_edge_traversals": 6
+              }
+            }
+          },
+          {
+            "participant": 10,
+            "maze": 21,
+            "trial": 8,
+            "seed": 1000,
+            "optimal": 14,
+            "start": 4,
+            "goal": 33,
+            "complexity": "medium",
+            "practice": "late",
+            "paths": {
+              "baseline": {
+                "success": true,
+                "steps": 22,
+                "unique_edges": 22,
+                "maximum_edge_traversals": 1
+              },
+              "memory": {
+                "success": true,
+                "steps": 18,
+                "unique_edges": 18,
+                "maximum_edge_traversals": 1
+              },
+              "horizon": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 35,
+                "maximum_edge_traversals": 3
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 26,
+                "maximum_edge_traversals": 4
+              },
+              "combined": {
+                "success": true,
+                "steps": 42,
+                "unique_edges": 35,
+                "maximum_edge_traversals": 3
+              }
+            }
+          }
+        ],
+        "path_coordinates_checked": true,
+        "edge_width": "0.95 + 0.55 * log2(number of traversals of an undirected edge), in points",
+        "path_displacement": "none; every segment joins the actual visited cell centers"
+      },
+      {
+        "name": "exploration_routes_long_late",
+        "png": "exploration_routes_long_late.png",
+        "png_dpi": 350,
+        "source_sha256": {
+          "exploration_examples.json": "5227c43fb70bae86f195c1d1ee4f6bcec656e030a085979b5bc4f5fbf97f9f70"
+        },
+        "plotted_numeric_sha256": "b13bddc6ccbe3353b1319eb5cde5dac087dd7c5566f5d89ec5057d7b977dbf71",
+        "plotted_series": 18,
+        "numeric_arrays_checked": true,
+        "png_sha256": "fa6a4d07d47586a936fdde526ed961c2a22e78c444c9c2fe504abf6e6cf1534d",
+        "selection_rule": "No simulated outcomes used. Sort participants by alpha with stable participant-index ties; take zero-based ranks floor((N-1)*q), q=0.25,0.5,0.75. For each participant use four available evaluation strata: short/early, short/late, medium/late, long/late (early=trials1-5, late=trials6-10; no long/early tasks exist in this schedule); choose distance nearest that participant/stratum/practice median, ties by maze then trial. Use fixed seed1000 for all 12 tasks, conditions and both models. These are fixed task illustrations, not representative population trajectories.",
+        "complexity": "long",
+        "practice": "late",
+        "cases": [
+          {
+            "participant": 9,
+            "maze": 21,
+            "trial": 9,
+            "seed": 1000,
+            "optimal": 17,
+            "start": 30,
+            "goal": 33,
+            "complexity": "long",
+            "practice": "late",
+            "paths": {
+              "baseline": {
+                "success": true,
+                "steps": 43,
+                "unique_edges": 33,
+                "maximum_edge_traversals": 3
+              },
+              "memory": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 24,
+                "maximum_edge_traversals": 4
+              },
+              "horizon": {
+                "success": true,
+                "steps": 31,
+                "unique_edges": 26,
+                "maximum_edge_traversals": 2
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 32,
+                "maximum_edge_traversals": 4
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 28,
+                "maximum_edge_traversals": 3
+              }
+            }
+          },
+          {
+            "participant": 17,
+            "maze": 21,
+            "trial": 9,
+            "seed": 1000,
+            "optimal": 17,
+            "start": 30,
+            "goal": 33,
+            "complexity": "long",
+            "practice": "late",
+            "paths": {
+              "baseline": {
+                "success": true,
+                "steps": 19,
+                "unique_edges": 19,
+                "maximum_edge_traversals": 1
+              },
+              "memory": {
+                "success": true,
+                "steps": 21,
+                "unique_edges": 21,
+                "maximum_edge_traversals": 1
+              },
+              "horizon": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 17,
+                "maximum_edge_traversals": 4
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 30,
+                "maximum_edge_traversals": 3
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 30,
+                "maximum_edge_traversals": 4
+              }
+            }
+          },
+          {
+            "participant": 10,
+            "maze": 21,
+            "trial": 9,
+            "seed": 1000,
+            "optimal": 17,
+            "start": 30,
+            "goal": 33,
+            "complexity": "long",
+            "practice": "late",
+            "paths": {
+              "baseline": {
+                "success": true,
+                "steps": 19,
+                "unique_edges": 19,
+                "maximum_edge_traversals": 1
+              },
+              "memory": {
+                "success": true,
+                "steps": 23,
+                "unique_edges": 19,
+                "maximum_edge_traversals": 3
+              },
+              "horizon": {
+                "success": true,
+                "steps": 27,
+                "unique_edges": 25,
+                "maximum_edge_traversals": 2
+              },
+              "lapse": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 23,
+                "maximum_edge_traversals": 4
+              },
+              "combined": {
+                "success": false,
+                "steps": 45,
+                "unique_edges": 23,
+                "maximum_edge_traversals": 5
+              }
+            }
+          }
+        ],
+        "path_coordinates_checked": true,
+        "edge_width": "0.95 + 0.55 * log2(number of traversals of an undirected edge), in points",
+        "path_displacement": "none; every segment joins the actual visited cell centers"
+      }
+    ]
+  },
+  "source_hashes": {
+    "phase_06_behavior/results/model.json": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+    "phase_06_behavior/results/sr_parameters.csv": "84c5910894073d96a2ffcc9609d0316a0329aa7cbdf3db5121dd3e653a658aa8",
+    "phase_06_behavior/results/validation.json": "40d9bb8cdddf24ab4d4be796ca184cb655221abaa2b4e707d6be50a4622c7314",
+    "phase_06_behavior/heatmap_comparison/results/metrics.csv": "f3d1253fa1e6f75cbfdc29a52c38eaf3123d40df5f9647563c4c2cf6f89e63ae",
+    "ccm/data.py": "49429eb09acec572e474fb069a7923b81a77fffde08eba5351ca8fce843c6adc",
+    "ccm/sr.py": "97ada4548e7b4eb114b03f5a83631c05f8976a2bd378d1a3ed1c305848a52020",
+    "ccm/navigation_baselines.py": "889a8b815ec4b8e3394494b9ce7c414d7e6d188f3d813ba09ed3d68e7b6caffa",
+    "phase_06_behavior/src/features.py": "797820470156e7117a03781512c4f3a95834f6edd29722b1f7a47a02ef03c975",
+    "phase_06_behavior/src/simulation.py": "0c8f3dbd00c66cda00a1baae556deef3e59685a2f5ed69b46a19662d2791594d",
+    "phase_06_behavior/src/policy.py": "057dbfbb929a6ecdc6d9303d86905f9757741d68c61dbe2889ab4f1a84801d65",
+    "phase_06_behavior/results/test_metrics.json": "e4020164a64727c40935730eedb3ba78f5e9646f903fa5ad9a8e69b7306854ef",
+    "data/raw/Analyses/Humans/humans.mat": "8e0dbecc579cf1e34b0db33c84afdbe39f8e0c8e4722c7b97ffe16139f0f4ab1",
+    "data/raw/Standard Functions (add to path)/mazes.mat": "7794b3e90a85c9b4b4db805a5c813b76970448903258041b605999ccfa4ccbdd",
+    "data/raw/Modelling/SR/train_T.mat": "bf3899b492869a7159826f993293388bacc9b8df6052bcfc21deee9e04824ede"
+  },
+  "code_hashes": {
+    "memory_decay.py": "d37e186fd72c319c604166aecd93f2f82cd16cae508eb0860fb22afd6cda39b1",
+    "run.py": "0f71f0d2728c38139c2676d15bf2518ac29f919dd1bdaa1c62a56ac8cf56a60d",
+    "plot.py": "ae78e009571b02f8d1deed938aff26a45fa68665b85e168f53519fbe07163b13",
+    "local_features.py": "9ca88aa1207a6c6c0a17abe5febfda40a994f95b558f790cd58852c29418d224",
+    "limited_planning.py": "7ea8ac3473dfb1ed97a619d81142b8c38c1bb8d7146ad5f51c1b5131c338e985",
+    "lapses.py": "10d1f72140259a0188ae261d0cde7852429cad649e1211136e0a001cfd8ccd66",
+    "recovery.py": "093a689758420dea79adfdb979c9bac4957808f16b3d45df248bb78bfe176bf9",
+    "map_fit.py": "9a5fbf2ef142ad0ceca231c2c65f1b9bb488196711ba9a6680b1fa93ebde7804",
+    "map_information.py": "00bbab1568f4e78a196549384ba3197525f23990df90eec27599130c8b5380ea",
+    "common.py": "14f62251f814e72f581c46602db0b4a02cc59c47b74b684f69c682d6eff7409f",
+    "explore.py": "99c141f6a0b0974e20a4252a1030aac03b55f209c4c52dc451cccf9e39a9d25b",
+    "plot_exploration.py": "dfaf0e039c3260ad8a4cf6d3e7fe8e627d98b9814f715656dfc594464ae2d140"
+  },
+  "rendering_code_hash": "dfaf0e039c3260ad8a4cf6d3e7fe8e627d98b9814f715656dfc594464ae2d140",
+  "rendering_shared_code_hash": "ae78e009571b02f8d1deed938aff26a45fa68665b85e168f53519fbe07163b13",
+  "visual_inspection": {
+    "status": "PASS",
+    "images": [
+      "exploration_effects.png",
+      "exploration_routes_short_early.png",
+      "exploration_routes_short_late.png",
+      "exploration_routes_medium_late.png",
+      "exploration_routes_long_late.png"
+    ],
+    "actual_images_opened": true,
+    "all_60_routes_independently_checked": true
+  }
+}

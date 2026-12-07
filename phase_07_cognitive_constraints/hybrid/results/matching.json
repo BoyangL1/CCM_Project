@@ -1,0 +1,92 @@
+{
+  "selection_data": "pilot seeds200-209, mazes16-20 only",
+  "baseline_validation_success": 0.8727777777777778,
+  "target_validation_success": 0.6982222222222223,
+  "rule": "target 0.8*baseline success; each within0.01 absolute; only actual impairment",
+  "two_way_rule": "both impaired; pair success gap<=0.01; each within0.02 of target; minimize sum of two target gaps and pair gap",
+  "three_way_eligible": false,
+  "three_way_candidates": [
+    {
+      "mechanism": "memory_decay",
+      "level": 0.5,
+      "validation_success": 0.8637777777777778,
+      "target_gap": 0.16555555555555546,
+      "eligible": false,
+      "direction": "worse"
+    },
+    {
+      "mechanism": "limited_planning",
+      "level": 4.0,
+      "validation_success": 0.852111111111111,
+      "target_gap": 0.15388888888888874,
+      "eligible": false,
+      "direction": "worse"
+    },
+    {
+      "mechanism": "lapses",
+      "level": 0.15,
+      "validation_success": 0.6843333333333332,
+      "target_gap": 0.013888888888889062,
+      "eligible": false,
+      "direction": "worse"
+    }
+  ],
+  "two_way": {
+    "eligible": false,
+    "validation_gap": 0.021777777777777563,
+    "conditions": [
+      {
+        "mechanism": "limited_planning",
+        "level": 4.0,
+        "validation_success": 0.852111111111111
+      },
+      {
+        "mechanism": "lapses",
+        "level": 0.05,
+        "validation_success": 0.8303333333333335
+      }
+    ]
+  },
+  "stronger_two_way": null,
+  "profile_conditions": [
+    {
+      "mechanism": "memory_decay",
+      "level": 0.5
+    },
+    {
+      "mechanism": "limited_planning",
+      "level": 1
+    },
+    {
+      "mechanism": "lapses",
+      "level": 0.35
+    }
+  ],
+  "profile_status": "unmatched_descriptive",
+  "complexity_cutpoints": [
+    12.0,
+    15.0
+  ],
+  "model": "hybrid",
+  "profile_selection": "Predefined descriptive conditions; severity match unavailable.",
+  "evaluation_conditions": [
+    {
+      "mechanism": "memory_decay",
+      "level": 0.5,
+      "evaluation_success": 0.7955444444444446,
+      "evaluation_revisit_rate": 0.28152201673774363
+    },
+    {
+      "mechanism": "limited_planning",
+      "level": 1,
+      "evaluation_success": 0.7704888888888887,
+      "evaluation_revisit_rate": 0.2799362085889694
+    },
+    {
+      "mechanism": "lapses",
+      "level": 0.35,
+      "evaluation_success": 0.3814666666666667,
+      "evaluation_revisit_rate": 0.44565607976600385
+    }
+  ]
+}

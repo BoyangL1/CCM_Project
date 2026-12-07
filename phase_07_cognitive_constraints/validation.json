@@ -1,0 +1,358 @@
+{
+  "status": "PASS",
+  "scientific_status": "EXPLORATORY",
+  "models": [
+    "hybrid"
+  ],
+  "source_hashes": {
+    "phase_06_behavior/results/model.json": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+    "phase_06_behavior/results/sr_parameters.csv": "84c5910894073d96a2ffcc9609d0316a0329aa7cbdf3db5121dd3e653a658aa8",
+    "phase_06_behavior/results/validation.json": "40d9bb8cdddf24ab4d4be796ca184cb655221abaa2b4e707d6be50a4622c7314",
+    "phase_06_behavior/heatmap_comparison/results/metrics.csv": "f3d1253fa1e6f75cbfdc29a52c38eaf3123d40df5f9647563c4c2cf6f89e63ae",
+    "ccm/data.py": "49429eb09acec572e474fb069a7923b81a77fffde08eba5351ca8fce843c6adc",
+    "ccm/sr.py": "97ada4548e7b4eb114b03f5a83631c05f8976a2bd378d1a3ed1c305848a52020",
+    "ccm/navigation_baselines.py": "889a8b815ec4b8e3394494b9ce7c414d7e6d188f3d813ba09ed3d68e7b6caffa",
+    "phase_06_behavior/src/features.py": "797820470156e7117a03781512c4f3a95834f6edd29722b1f7a47a02ef03c975",
+    "phase_06_behavior/src/simulation.py": "0c8f3dbd00c66cda00a1baae556deef3e59685a2f5ed69b46a19662d2791594d",
+    "phase_06_behavior/src/policy.py": "057dbfbb929a6ecdc6d9303d86905f9757741d68c61dbe2889ab4f1a84801d65",
+    "phase_06_behavior/results/test_metrics.json": "e4020164a64727c40935730eedb3ba78f5e9646f903fa5ad9a8e69b7306854ef",
+    "data/raw/Analyses/Humans/humans.mat": "8e0dbecc579cf1e34b0db33c84afdbe39f8e0c8e4722c7b97ffe16139f0f4ab1",
+    "data/raw/Standard Functions (add to path)/mazes.mat": "7794b3e90a85c9b4b4db805a5c813b76970448903258041b605999ccfa4ccbdd",
+    "data/raw/Modelling/SR/train_T.mat": "bf3899b492869a7159826f993293388bacc9b8df6052bcfc21deee9e04824ede"
+  },
+  "primary_hybrid": {
+    "model": "saved local-feature refit",
+    "checkpoint": "hybrid/results/map_information_model.json",
+    "sha256": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+    "fitted_again_for_constraints": false
+  },
+  "model_checks": {
+    "hybrid": {
+      "model": "hybrid",
+      "reference_baseline_paths_exact": true,
+      "policy_source": "phase_07_cognitive_constraints/hybrid/results/map_information_model.json",
+      "policy_sha256": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+      "local_only": true,
+      "baseline_trials_compared": 180000,
+      "trajectories_audited_including_aliases": 3240000,
+      "unique_main_generated_trials": 2880000,
+      "unique_main_evaluation_trials": 1440000,
+      "baseline_archived_metrics_match": true,
+      "shared_states_unchanged": true,
+      "path_hashes": [
+        {
+          "mechanism": "memory_decay",
+          "level": 0.0,
+          "all_paths_sha256": "77eb38e776089723b3c3f4269a5e6a232595c8d79b8495ce69b0b7ffd8575faf",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.01,
+          "all_paths_sha256": "5753997b216315ae70472b71879bd63ab3e5349b321b973ea4366839617caf4d",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.05,
+          "all_paths_sha256": "b8d7a0825808ee8018f2e996d4bb7e25906af1c59aa823ee071a986d99b2d836",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.2,
+          "all_paths_sha256": "fb77cdff2dd5a39d73b92597eb3bcaec235c820fccdb5392b464def609aee118",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 0.5,
+          "all_paths_sha256": "bcb75ee87528d3277b5f352afa166c213e4a1fa8e4e64c5a0dcde17b38defb94",
+          "trials": 180000
+        },
+        {
+          "mechanism": "memory_decay",
+          "level": 1.0,
+          "all_paths_sha256": "7ff2c8d5b2f143a1110ac2b285d31be2d33472b9b857e732a50ef7cb6cd649d0",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": -1,
+          "all_paths_sha256": "77eb38e776089723b3c3f4269a5e6a232595c8d79b8495ce69b0b7ffd8575faf",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 16,
+          "all_paths_sha256": "4637f74c1461d2551434845992ab01a300022a89542be666129533317f427132",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 8,
+          "all_paths_sha256": "dba9ab495b69f304689c6fb26dfdec61e309f897d0bd0d71eea43181696ca644",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 6,
+          "all_paths_sha256": "63d301d640ac8400cc33719b2db39ccaaeb7028de7920f5f76f7af279394c5a9",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 4,
+          "all_paths_sha256": "7e5f959c452a9010c55224abc5bcb7b918c35d190c1b9941babac54d0b2dcb06",
+          "trials": 180000
+        },
+        {
+          "mechanism": "limited_planning",
+          "level": 1,
+          "all_paths_sha256": "ee00163612e389fbec93b743d9e0624cef70a9c77b12284bcddee484a15e3a1b",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.0,
+          "all_paths_sha256": "77eb38e776089723b3c3f4269a5e6a232595c8d79b8495ce69b0b7ffd8575faf",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.05,
+          "all_paths_sha256": "695d60288e482378b7f99aee4bcda02c4abf924416ff9d717c10e486643d9d7f",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.15,
+          "all_paths_sha256": "751c8067a3888eead0e01fe7e0a5fea1e6c42d18a4d2c1b134d9580412bda5fd",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.35,
+          "all_paths_sha256": "7762d8006fbef48e6909a2ce4ab407a2f9761accb05580bd8ceb8f251d4e8e84",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 0.65,
+          "all_paths_sha256": "9ef8d1e98bb81d2a3172021e9dba7d9364b70871fc15f447772d7716a7436f9a",
+          "trials": 180000
+        },
+        {
+          "mechanism": "lapses",
+          "level": 1.0,
+          "all_paths_sha256": "ada6f5ea27e0b057351deb1c50a58c8c99778dbd9cd47e5a0334ee890ebbb78a",
+          "trials": 180000
+        }
+      ],
+      "primary_model_change": "Original full-map Hybrid replaced by saved local refit",
+      "local_refit_diagnostic_single_paths_exact": true
+    }
+  },
+  "paired_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059,
+    1060,
+    1061,
+    1062,
+    1063,
+    1064,
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071,
+    1072,
+    1073,
+    1074,
+    1075,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086,
+    1087,
+    1088,
+    1089,
+    1090,
+    1091,
+    1092,
+    1093,
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1099
+  ],
+  "map_information_diagnostic": {
+    "validation": "hybrid/results/map_information_validation.json",
+    "sha256": "5d888f62fc1ef8be90cb10b0a55587909b769d9430656d9410ccf2de99664967",
+    "role": "Separate full/frozen/refitted Hybrid information diagnostic"
+  },
+  "joint_exploration": {
+    "hybrid": {
+      "validation": "hybrid/results/exploration_validation.json",
+      "sha256": "5e9edc31462df07e7a2aee0e54e01c3dfc667ba27799eb21391dc93a89c7b106"
+    }
+  },
+  "tests": {
+    "status": "PASS",
+    "passed": 168,
+    "phase7_tests": 28,
+    "seconds": 55.02,
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest -q"
+  },
+  "scope_update": {
+    "status": "PASS",
+    "removed": [
+      "phase_07_cognitive_constraints/pure_sr",
+      "phase_07_cognitive_constraints/comparison.csv",
+      "phase_07_cognitive_constraints/comparison.png"
+    ],
+    "removed_files": 27,
+    "removed_bytes": 9471278,
+    "protected_hybrid_and_phase6_artifacts": 69,
+    "all_protected_hashes_unchanged": true,
+    "numerical_experiment_results_reused": true,
+    "public_runners": "Hybrid only; no Pure SR outputs or comparison dependency",
+    "smoke_checks": [
+      "two-seed pilot across all 19 settings",
+      "12 fixed tasks / 60 exact routes",
+      "28 Phase7 regression tests",
+      "all 10 Hybrid PNGs regenerated byte for byte"
+    ]
+  },
+  "current_figures": {
+    "png_count": 10,
+    "pdf_count": 0,
+    "all_10_redrawn_byte_identical": true,
+    "recovery_figure_opened_and_checked": true,
+    "images": [
+      {
+        "path": "hybrid/figures/behavior_profiles.png",
+        "sha256": "3d91756bf3ef4874b52dbeb6ff1a5acdc5cc9422834ffcb0b894c334f2347742"
+      },
+      {
+        "path": "hybrid/figures/dose_response.png",
+        "sha256": "2b2ff97c6464171b684fa2b9fa4f495b66dfc3c4f4d88a1cf42f681fd3772649"
+      },
+      {
+        "path": "hybrid/figures/exploration_effects.png",
+        "sha256": "f95d3d73afa8ae8d009cc4bbd256cdbc0e2c92d439be0f49d746a03e586d259e"
+      },
+      {
+        "path": "hybrid/figures/exploration_routes_long_late.png",
+        "sha256": "fa6a4d07d47586a936fdde526ed961c2a22e78c444c9c2fe504abf6e6cf1534d"
+      },
+      {
+        "path": "hybrid/figures/exploration_routes_medium_late.png",
+        "sha256": "75c4845023418bccd970a5bf82d088bcee21833ed39266aff8e0e39cbc4dcbb8"
+      },
+      {
+        "path": "hybrid/figures/exploration_routes_short_early.png",
+        "sha256": "dd4073a14da0862153b40213cf2c97da6c2ca1627408637c49e341867a9c5cf7"
+      },
+      {
+        "path": "hybrid/figures/exploration_routes_short_late.png",
+        "sha256": "4949c09334c90237f882d3b31bff410878f79f9528f0898ffadf775218bd5f98"
+      },
+      {
+        "path": "hybrid/figures/lapse_effects.png",
+        "sha256": "b14c513ca4b70873e43d137689089defc12c18a411297995388f82d93d054461"
+      },
+      {
+        "path": "hybrid/figures/map_information.png",
+        "sha256": "2cf3e2f760ddb759f20231296b9471eeb07c877e500030279e327ed64735073d"
+      },
+      {
+        "path": "hybrid/figures/recovery.png",
+        "sha256": "0ca76bfa806556a8a9313aeb3a82cc83786614a5c30141d2f3fb794299008744"
+      }
+    ]
+  },
+  "current_code_hashes": {
+    "common.py": "320d85000d660f447ed6bc7790a5b0ba02dc68d13109aa7eb37397d1a9a8bac1",
+    "explore.py": "8df5aeaceafe83d2015585c951ef2f7b2f228f7f4578d1639fba53067182c69e",
+    "lapses.py": "10d1f72140259a0188ae261d0cde7852429cad649e1211136e0a001cfd8ccd66",
+    "limited_planning.py": "7ea8ac3473dfb1ed97a619d81142b8c38c1bb8d7146ad5f51c1b5131c338e985",
+    "local_features.py": "9ca88aa1207a6c6c0a17abe5febfda40a994f95b558f790cd58852c29418d224",
+    "map_fit.py": "9a5fbf2ef142ad0ceca231c2c65f1b9bb488196711ba9a6680b1fa93ebde7804",
+    "map_information.py": "f4150aa52bb12bcb27b6c9bd56018fffd4f28782cdc1d90834af0ca9b39197cf",
+    "memory_decay.py": "d37e186fd72c319c604166aecd93f2f82cd16cae508eb0860fb22afd6cda39b1",
+    "plot.py": "6f13704084eaf639758271e2314c042c179573c445cc1fbab436cfee1dea4aa4",
+    "plot_exploration.py": "2a5d19bc19800f898a30e522d83fd151313d684922cedc2693816fc1c04a44e0",
+    "recovery.py": "950d9b619fe51bcc0a42f7b2428aa00bae42b4c16f953f0ee836cccbf3b00bac",
+    "run.py": "7a7d824087cf4d209fb7b00395a35d6d33720103afd8006cfcb8058b9a15ed5d"
+  }
+}

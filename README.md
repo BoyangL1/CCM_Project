@@ -8,6 +8,12 @@ A reproducible Python port of the human navigation analyses in de Cothi et al. (
 
 **Phase 06:** [one interpretable hybrid](phase_06_behavior/README.md) now retains only the validation-selected hybrid checkpoint. It evaluates next-action accuracy, whole-path agreement and behavior evolution; all figures are PNG. Earlier phase results are preserved.
 
+**Phase 07:** [No-layout Hybrid cognitive constraints](phase_07_cognitive_constraints/README.md) retains only the Hybrid refitted to healthy-human behavior. It excludes full-layout distances and unobserved neighbor geometry, while retaining known position/goal, an informative SR prior, and its own histories. Baseline results are **79.10% autonomous success**, **27.36% revisits**, and **82.66% conditional human-action accuracy**; these are different measures. Constraint sweeps, recovery, joint settings, and route figures use fixed coefficients, temperature, and Phase 6 participant α/γ/β. Phase 6 is unchanged. Run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/run.py`; Hybrid is the default, with `--model hybrid` accepted for compatibility.
+
+The eight-setting joint study runs with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_07_cognitive_constraints/explore.py`. Hybrid success is 38.15% with ε=.35 and 40.29% with δ=.5, k=4, ε=.35 together; more constraints do not uniformly worsen behavior. Reduced layout information is a TBI-motivated hypothesis, not a fit to clinical TBI navigation or questionnaires. The healthy-data refit still underperforms observed human autonomous success (97.78%).
+
+Phase 7 retains a separate historical full-map/frozen-removal/refitted diagnostic through `python phase_07_cognitive_constraints/map_information.py`, reusing the saved local checkpoint. Its ten final figures are PNG-only. In [recovery.png](phase_07_cognitive_constraints/hybrid/figures/recovery.png), A/B identify synthetic generating mechanisms and C/D recover strength within the true family; left panels are individual and right panels pool 18 participants. Individual δ-strength recovery remains 18.33%–24.44%, and baseline false positives are 41.11%. These checks do not validate clinical TBI or joint-mechanism identification.
+
 | Phase | Status | Main evidence |
 |---|---|---|
 | 01 — Data | PASS | 18 participants × 25 mazes × 10 trials; 4,500 trajectories |
@@ -18,6 +24,7 @@ A reproducible Python port of the human navigation analyses in de Cothi et al. (
 | 04.5 — Free inverse temperature | PARTIAL; numerical PASS | 18 human refits plus chronological prediction; 450 recovery datasets, 26/45 cells pass |
 | 05 — Memory decay | PARTIAL / EXPLORATORY; numerical PASS | Original behavior extension; 18 participants × five deltas × 100 seeds; 2,250,000 trials |
 | 06 — Hybrid behavior | EXPLORATORY; numerical audit PASS | One model; 84.02% next-action accuracy; 90,000 evaluated trajectories |
+| 07 — Cognitive constraints | EXPLORATORY; numerical PASS | No-layout Hybrid; 16 single-constraint conditions and 8 joint settings; fixed-anchor recovery retains ambiguity |
 
 ## Reproduce
 
@@ -67,7 +74,8 @@ CCM_Project/
 ├── phase_04_recovery/
 ├── phase_04_5_inverse_temperature/ # Human alpha/gamma/beta fits and matched recovery
 ├── phase_05_memory_decay/     # Original-behavior decay experiment and its validation
-└── phase_06_behavior/         # Single interpretable hybrid, calibration and trajectory evaluation
+├── phase_06_behavior/         # Original full-map Hybrid; unchanged
+└── phase_07_cognitive_constraints/ # No-layout Hybrid constraints and recovery
 ```
 
 The complete source archive also contains rat data; those original files are retained for provenance but this pipeline analyzes only humans. TBI/Seton, passive navigation, and YJMob100k are outside this project stage and are not used. Original data remain unchanged. Phase 04.5 performs new human-parameter fits in separate outputs; the earlier phases retain the published estimates. The source release does not include a license declaration; provenance is preserved without assigning a new license to third-party files.
