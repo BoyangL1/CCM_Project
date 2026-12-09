@@ -1,4 +1,5 @@
 """Three compact figures for the free-inverse-temperature experiment."""
+
 from pathlib import Path
 
 import matplotlib
@@ -58,10 +59,23 @@ def _human_parameters(human, output):
         free = frame[f"free_{parameter}"].to_numpy(dtype=float)
         for x, before, after in zip(participants, fixed, free):
             ax.plot([x - 0.12, x + 0.12], [before, after], color="0.72", lw=0.8)
-        ax.scatter(participants - 0.12, fixed, s=27, facecolors="white",
-                   edgecolors=FIXED_COLOR, linewidths=1.1, zorder=3)
-        ax.scatter(participants + 0.12, free, s=25, color=FREE_COLOR,
-                   edgecolors="none", zorder=4)
+        ax.scatter(
+            participants - 0.12,
+            fixed,
+            s=27,
+            facecolors="white",
+            edgecolors=FIXED_COLOR,
+            linewidths=1.1,
+            zorder=3,
+        )
+        ax.scatter(
+            participants + 0.12,
+            free,
+            s=25,
+            color=FREE_COLOR,
+            edgecolors="none",
+            zorder=4,
+        )
         ax.set_ylabel(labels[parameter])
         ax.set_ylim(-0.04, 1.04)
         _participant_axis(ax, participants)
@@ -69,18 +83,30 @@ def _human_parameters(human, output):
     axes[2].axhline(1, color=FIXED_COLOR, linestyle="--", lw=1.1)
     axes[2].scatter(participants, beta, s=25, color=FREE_COLOR, zorder=3)
     axes[2].set_yscale("log")
-    axes[2].set_ylim(min(0.7, float(beta.min()) / 1.5),
-                     max(1.5, float(beta.max()) * 1.5))
+    axes[2].set_ylim(
+        min(0.7, float(beta.min()) / 1.5), max(1.5, float(beta.max()) * 1.5)
+    )
     axes[2].set_ylabel("Inverse temperature β")
     _participant_axis(axes[2], participants)
     handles = [
-        Line2D([], [], marker="o", linestyle="none", markerfacecolor="white",
-               markeredgecolor=FIXED_COLOR, label="Fixed β = 1"),
-        Line2D([], [], marker="o", linestyle="none", color=FREE_COLOR,
-               label="Free β"),
+        Line2D(
+            [],
+            [],
+            marker="o",
+            linestyle="none",
+            markerfacecolor="white",
+            markeredgecolor=FIXED_COLOR,
+            label="Fixed β = 1",
+        ),
+        Line2D([], [], marker="o", linestyle="none", color=FREE_COLOR, label="Free β"),
     ]
-    fig.legend(handles=handles, loc="upper center", ncol=2, frameon=False,
-               bbox_to_anchor=(0.5, 1.03))
+    fig.legend(
+        handles=handles,
+        loc="upper center",
+        ncol=2,
+        frameon=False,
+        bbox_to_anchor=(0.5, 1.03),
+    )
     fig.tight_layout(rect=(0, 0, 1, 0.94), w_pad=2)
     _save(fig, output, "human_parameters.png")
 
@@ -108,12 +134,18 @@ def _model_comparison(human, output):
 
 def _parameter_recovery(recovery, output):
     fig, axes = plt.subplots(1, 3, figsize=(10.8, 3.65))
-    for ax, parameter, symbol in zip(axes, ("alpha", "gamma", "beta"),
-                                     ("α", "γ", "β")):
+    for ax, parameter, symbol in zip(axes, ("alpha", "gamma", "beta"), ("α", "γ", "β")):
         for beta, color in BETA_COLORS.items():
             subset = recovery.loc[recovery.beta_true == beta]
-            ax.scatter(subset[f"{parameter}_true"], subset[f"free_{parameter}"],
-                       color=color, s=16, alpha=0.26, edgecolors="none", zorder=3)
+            ax.scatter(
+                subset[f"{parameter}_true"],
+                subset[f"free_{parameter}"],
+                color=color,
+                s=16,
+                alpha=0.26,
+                edgecolors="none",
+                zorder=3,
+            )
         if parameter == "beta":
             values = recovery[["beta_true", "free_beta"]].to_numpy(dtype=float)
             lower = min(0.7, float(values.min()) / 1.5)
@@ -128,17 +160,32 @@ def _parameter_recovery(recovery, output):
             lower, upper = -0.04, 1.04
             ax.set_xlim(lower, upper)
             ax.set_ylim(lower, upper)
-        ax.plot([lower, upper], [lower, upper], color="0.35", linestyle="--",
-                lw=1, zorder=2)
+        ax.plot(
+            [lower, upper], [lower, upper], color="0.35", linestyle="--", lw=1, zorder=2
+        )
         ax.set_xlabel(f"Generating {symbol}")
         ax.set_ylabel(f"Estimated {symbol}")
         ax.set_box_aspect(1)
         _clean_axis(ax)
-    handles = [Line2D([], [], marker="o", linestyle="none", color=color,
-                      label=f"β = {beta:g}", markersize=5)
-               for beta, color in BETA_COLORS.items()]
-    fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False,
-               bbox_to_anchor=(0.5, 1.02))
+    handles = [
+        Line2D(
+            [],
+            [],
+            marker="o",
+            linestyle="none",
+            color=color,
+            label=f"β = {beta:g}",
+            markersize=5,
+        )
+        for beta, color in BETA_COLORS.items()
+    ]
+    fig.legend(
+        handles=handles,
+        loc="upper center",
+        ncol=3,
+        frameon=False,
+        bbox_to_anchor=(0.5, 1.02),
+    )
     fig.tight_layout(rect=(0, 0, 1, 0.94), w_pad=2)
     _save(fig, output, "parameter_recovery.png")
 
@@ -149,8 +196,9 @@ def make_plots(human, recovery, output: Path):
     output.mkdir(parents=True, exist_ok=True)
     if not {"full", "train"}.issubset(set(human.fit_scope)) or recovery.empty:
         raise ValueError("Both human fit scopes and recovery results are required")
-    beta_values = np.r_[human.free_beta.to_numpy(dtype=float),
-                        recovery.free_beta.to_numpy(dtype=float)]
+    beta_values = np.r_[
+        human.free_beta.to_numpy(dtype=float), recovery.free_beta.to_numpy(dtype=float)
+    ]
     if not np.all(np.isfinite(beta_values) & (beta_values > 0)):
         raise ValueError("Logarithmic beta panels require finite positive estimates")
     with plt.rc_context(STYLE):

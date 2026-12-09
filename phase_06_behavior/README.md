@@ -1,70 +1,60 @@
-# Phase 06 — One interpretable hybrid
+# Phase 06 — Full-map Hybrid
 
-**Retained model: hybrid.** Next-human-action accuracy: **84.02%**; complete generated-path exact match: **7.21%**. These evaluate different tasks. The primary results contain one checkpoint and seven supporting files; the requested baseline heatmaps are a separate diagnostic gallery.
+This phase fits a shared feature policy around participant-specific SR estimates. It supplies the paper's full-map performance benchmark. [Phase 07](../phase_07_cognitive_constraints/README.md) uses a separately refitted local Hybrid for the main constraint experiments.
 
-## Results
+## Model and protocol
 
-| Metric | Hybrid | Reference / meaning |
-|---|---:|---|
-| Next-action accuracy | 84.02% | 13,849 observed actions, mazes 21–25 |
-| Accuracy 95% interval | [82.35%, 85.61%] | Participant-cluster bootstrap; fitted model fixed |
-| Action NLL | 0.4020 | Nats per action; lower is better |
-| Whole-path exact match | 7.21% | Same sequence and length as the corresponding human trial |
-| Visited-state Jaccard | 54.78% | Cell-set overlap, ignoring order and repeated visits |
-| Mean capped EPL | 3.032 | Human: 2.808 transitions |
-| Goal-reaching rate | 99.43% | Human: 97.78%; distinct from prediction accuracy |
-| Trial-curve EPL RMSE | 1.309 | Transitions; lower is better |
-| Trial-curve success MAE | 1.68% | Lower is better |
+The legal-action softmax combines 16 features: SR progress, complete-map shortest distances, Manhattan distance, heading, visits, successful-route counts, local geometry, and trial/step interactions. SR starts from an informative open-maze prior with a known goal. Complete-map features give Hybrid more information than the locally observing MB baseline; performance differences do not establish human strategy mixing.
 
-All 90,000 generated paths contribute: 18 participants × 100 seeds × 5 mazes × 10 trials. There is no best-seed matching or successful-path filtering. Exact match compares each simulation with the single recorded human path for that participant, maze and trial.
-
-## Model and limits
-
-The policy combines SR values, full-map shortest-distance progress, heading, reversals, visit counts, successful-route memory and trial/step interactions through 16 shared coefficients and a legal-action softmax. Each participant retains three SR parameters fitted on mazes 1–15 and fixed during hybrid fitting: **alpha** updates SR values, **gamma** discounts successor occupancy, and **beta** scales SR-value sensitivity. Beta's effective policy contribution is `beta_p * (w_sr + w_trial_sr * t/9) / T(t)`; it is not the only determinant of choice concentration. Coefficients and parameters are in `model.json`.
-
-**Initialization assumes the optimal open-maze SR representation and a known goal.** It is computed analytically rather than learned through a finite sequence of open-maze trials. The hybrid also receives complete maze geometry for shortest-distance features. Subsequent transition learning continues, but these assumptions do not establish that people start with equivalent knowledge.
-
-The temperature schedule is `T(t) = late + (early - late) * exp(-t/tau)`, for `t=0..9`. The selected temperature is constant **T=0.8**. The tested varying schedules did not improve eligible refined validation scores; stored tau=1 is inactive, not an estimated learning rate. Temperature changes probabilities and autonomous rollouts; it does not change the top-ranked action at a fixed observed history.
-
-Parameters are predictive descriptions, not validated psychological measurements. Phase 04's failed parameter-recovery conclusion remains; Phase 06 does not estimate Phase 05's impairment/decay parameter. Mazes 21–25 were inspected in earlier iterations, so these results are **reused exploratory evaluation**, not an untouched confirmatory test or evidence of generalization to new people.
-
-## Training and evaluation
-
-Mazes **1–15 train, 16–20 calibrate, 21–25 evaluate**, within the same 18 participants. Calibration screens 34 temperature settings with 20 seed cohorts, then refines 5 settings with seeds 500–599. Selection minimizes `evolution_score = behavior_score + EPL curve RMSE + 10 * success curve MAE`, where `behavior_score = mean maze/trial EPL Wasserstein + 10 * maze/trial success MAE + 5 * maze occupancy TV`, subject to validation NLL ≤ constant-0.8 NLL + 0.03. These weights encode explicit matching priorities. Final simulation uses seeds 1000–1099.
-
-Selected validation evolution score: **3.233**; constant-0.8 reference: **3.233**. The selected checkpoint's validation EPL curve RMSE is **0.564 transitions**. Selection settings and protocol are embedded in `model.json`.
-
-Conditional prediction scores each action before updating from the observed action. Autonomous simulation warms memory on human mazes 1–15 and then generates its own actions from maze 16 onward; observed validation/test paths are not replayed. Each trial receives its recorded starting cell. SR values carry across mazes; visit and successful-route memories reset per maze.
-
-Paths stop at first goal arrival or 45 transitions, retaining failures. EPL is path length minus shortest-path length, including incomplete paths. Reversal and revisit rates divide their respective move counts by all moves. Curve ribbons show Monte Carlo uncertainty over 100 seed cohorts; accuracy intervals use 5,000 participant-cluster resamples. Both condition on the fitted model and observed mazes.
-
-## Retained files
-
-| Main `results/` file | Purpose |
+| Block | Use |
 |---|---|
-| [model.json](results/model.json) | Single hybrid checkpoint, coefficients, selection and protocol |
-| [sr_parameters.csv](results/sr_parameters.csv) | Participant alpha, gamma, beta and fit-boundary flags |
-| [test_metrics.json](results/test_metrics.json) | Overall prediction and trajectory metrics |
-| [participant_prediction.csv](results/participant_prediction.csv) | Prediction metrics for each participant |
-| [prediction_by_trial.csv](results/prediction_by_trial.csv) | Prediction metrics across trial positions |
-| [test_learning_curves.csv](results/test_learning_curves.csv) | Human and hybrid behavioral evolution |
-| [paths_hybrid.npz](results/paths_hybrid.npz) | Simulated paths: participant / seed / maze / trial / state; -1 padding |
-| [validation.json](results/validation.json) | Execution checks, provenance and artifact audit |
+| Mazes 1–15 | Fit each participant's alpha/gamma/beta, then shared feature weights |
+| Mazes 16–20 | Calibrate temperature against human behavior, subject to an NLL safeguard |
+| Mazes 21–25 | Evaluate the fixed policy in the same 18 participants |
 
-The five primary PNGs are [learning curves](figures/learning_curves.png), [prediction accuracy](figures/prediction_accuracy.png), [fixed path examples](figures/fixed_case_paths.png), [shared coefficients and temperature](figures/interpretable_parameters.png), and [individual alpha, beta and gamma](figures/participant_alpha_beta_gamma.png).
+The selected temperature is **constant T=0.8**. The calibration objective, candidate counts, seeds, and selection rule are in [model.json](results/model.json). Conditional prediction scores each action before updating from it. Autonomous simulation warms SR on human mazes 1–15, then follows its own actions through mazes 16–25. Recorded starts are task inputs; human evaluation paths are not replayed. SR persists across mazes; route/maze-visit histories reset per maze and within-trial memory resets per trial.
 
-The [participant heatmap gallery](heatmap_comparison/README.md) compares human, hybrid, pure SR, model-based and model-free occupancy. Its separate results contain only `baseline_parameters.csv`, `metrics.csv`, `occupancy.npz` and `validation.json`; its figures are PNG. Human paths are reconstructed from source data, and intermediate candidate tables and duplicate prediction arrays are not retained.
+Each generated path stops at the goal or 45 moves. All 90,000 evaluation trials are retained: 18 participants × 100 seeds × 50 trials. **Evaluation mazes were inspected during earlier development**, so this is exploratory evaluation, not an untouched confirmatory test or a test on new participants. Fitted parameters are not validated clinical measurements.
+
+## Saved results
+
+| Outcome | Hybrid | Meaning |
+|---|---:|---|
+| Next-action accuracy | 84.02% | 13,849 observed actions |
+| Action NLL | 0.4020 | Nats/action; lower is better |
+| Goal reaching | 99.43% | Human: 97.78% under the same cap |
+| Whole-path exact match | 7.21% | Same participant/maze/trial; every seed included |
+| Mean capped EPL | 3.032 | Human: 2.808 moves |
+
+Here EPL is observed moves minus shortest distance, including timeouts; it is not the eventual length of failed journeys. Phase 07 instead assigns a 46-move timeout penalty. Accuracy intervals resample participants; learning-curve intervals reflect seed variability conditional on fixed participants and fits. The [heatmap comparison](heatmap_comparison/README.md) is a supplementary occupancy diagnostic.
 
 ## Reproduce
 
-Run from the project root:
+Run from the project root after installing `requirements.txt`:
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/run_all.py --phase 6
+# Check saved results; no refitting or simulation.
+python phase_06_behavior/src/audit.py
+# Redraw PNGs and this guide from saved outputs.
+python -m phase_06_behavior.src.report
+# Expensive: regenerate paths using the saved checkpoint.
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_06_behavior/src/run.py --stage evaluate
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_06_behavior/src/audit.py
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_06_behavior/src/compare_heatmaps.py
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pytest tests/test_phase6.py -q
+# Expensive: refit, calibrate, and evaluate.
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python phase_06_behavior/src/run.py --stage all
 ```
 
-The first command fits, calibrates and evaluates; `--stage evaluate` reuses the retained checkpoint. The heatmap command regenerates the diagnostic baselines; `--figures-only` redraws its saved occupancy. Source modules separate features, policy fitting, simulation, reporting and checks.
+Checkpoint reuse checks fitted-model source hashes. Changing these dependencies requires explicit refitting; stored provenance is not rewritten to hide changes.
+
+## Code and retained files
+
+| Module | Purpose |
+|---|---|
+| `src/features.py` | Pre-action SR, geometry, and history features |
+| `src/policy.py` | Penalized likelihood fit and softmax probabilities |
+| `src/simulation.py` | Training warmup, causal rollouts, and behavioral metrics |
+| `src/run.py` | Fit → calibrate → evaluate; stage outputs in a temporary directory |
+| `src/audit.py` | Recompute choice scores and check saved paths independently |
+| `src/report.py`, `src/plot_parameters.py` | PNGs and this guide from saved results |
+| `src/compare_heatmaps.py`, `src/plot_heatmaps.py` | Supplementary baseline occupancy comparison |
+
+`results/` retains the checkpoint, SR estimates, aggregate/per-participant/per-trial metrics, learning curves, validation record, and one compressed path archive. The archive is needed for independent audits, heatmaps, and paper route examples. `figures/` contains only the five final PNGs.

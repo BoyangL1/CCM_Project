@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "Current working files; excludes .git history, environments and caches. Pattern scanning is not a comprehensive security audit.",
+  "python_files_parsed": 79,
+  "readmes_checked": 16,
+  "local_readme_links_checked": 67,
+  "png_figures": 137,
+  "archive_checks": [
+    {
+      "archive": "phase_05_memory_decay/results/memory_decay_simulation.csv.gz",
+      "verified": true,
+      "source_present": false
+    }
+  ],
+  "reviewed_source_pairs": 45,
+  "recorded_splits_checked": 2,
+  "scientific_scope": "Exploratory evaluation; checks do not establish clinical mechanisms or remove prior evaluation exposure.",
+  "errors": []
+}

@@ -14,5 +14,9 @@ data/raw/*.zip
 *.log
 .new_behavior_decay_*/
 
-# The full table is published as a lossless gzip archive; keep the local CSV.
+# The full table is retained as a lossless gzip archive; restored CSV is optional.
 /phase_05_memory_decay/results/memory_decay_simulation.csv
+
+# Regenerable local execution metadata, not submitted scientific results.
+/data/processed/execution.json
+/data/processed/test_results.xml

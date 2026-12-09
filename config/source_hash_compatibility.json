@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "baseline_commit": "1d25503d0be65a8f8ea1c6792a4ba8184d2c0766",
+  "scope": "Reviewed submission cleanup only. No data/checkpoint compatibility exceptions; later source changes require renewed review. Historical protocols retain their original hashes.",
+  "files": {
+    "ccm/navigation_baselines.py": {
+      "recorded_sha256": "889a8b815ec4b8e3394494b9ce7c414d7e6d188f3d813ba09ed3d68e7b6caffa",
+      "current_sha256": "3bdd34be111728a9851264d98a5db663151a15e168cf4f98e77e59e63e0178e2",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_01_data/src/examples.py": {
+      "recorded_sha256": "1d03dd69e6a6fe11f6d2958d8a21cf1b6ffb80ac1583120de2a164a812714621",
+      "current_sha256": "3c200efbea30fd5c60f3b714d1daefc497a6d107cfd216d1321dceb05ae908af",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_01_data/src/run.py": {
+      "recorded_sha256": "2a5590ea31601f918305853b92653dbfad32fc66cd229a0435acd36856fbe3cb",
+      "current_sha256": "90ca988fec2d8ac55f16a9c9ff5b4714560add234ccd9a89efc8c07b29894f10",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_02_epl/src/run.py": {
+      "recorded_sha256": "d9364b12eab4515e5ef3da996bf47f0dba1ff1ec1b535cc3aea2487545961b31",
+      "current_sha256": "3f95b5158481d7bb7867f4c3eb788fcaa275b8b14749bf83a492943a491b03e3",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_02_epl/src/trial_distributions.py": {
+      "recorded_sha256": "0471342c30d946b8c99380ed71331931cdc3aa35782c2e278a84a41157436a72",
+      "current_sha256": "22d79d0371397b8cb2b12cac2cb018b7fb8a474c7d0f9218b432ff3e65ceeb0a",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_03_5_behavior_replication/src/plot_results.py": {
+      "recorded_sha256": "6e1b112c678b4f5a11b6b13c85d77b0329bed0f690e546d8493baf314952d119",
+      "current_sha256": "57dd6483467cbc3dc05e2fadd9bff17e3e3f30ce19ce30e30d5bfb0164e1d753",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_03_5_behavior_replication/src/run.py": {
+      "recorded_sha256": "dc37d9f3a0f629f67baeb3ccfae093a2ecf695a90011a6e85eba5ec1ac2486cf",
+      "current_sha256": "e1cd6abb3eaa8198a9e81ecd149685d8f6535e70a92f155d280ebf6041f57513",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_03_replication/src/run.py": {
+      "recorded_sha256": "7c2fc722119ffe1009374a62bc438589fdfc0a6148fc407156f893f563254ac9",
+      "current_sha256": "4bbe15a8276032624e94fa95e191debf37cb59a2118d7aa81d73089310c8ad80",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_04_5_inverse_temperature/src/experiment.py": {
+      "recorded_sha256": "6527df2bc7b9c933ea04f3d6af1d46cf28986467d1f398859577f7bc67dfc8fa",
+      "current_sha256": "d59d0bde0d3da4e3fb6a31540ce149f08df2581378296f65ecc5ebfa28c40ae3",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_04_5_inverse_temperature/src/late_success_examples.py": {
+      "recorded_sha256": "7debae15b71c43b9de50a18f8a45ebe54549b345bfe763a628b46669fffa9679",
+      "current_sha256": "e45dc49335a98d5c6dfee0a6f9c01e39943435912b6e2f9e6d6ab8ae802df408",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_04_5_inverse_temperature/src/plot_late_successes.py": {
+      "recorded_sha256": "2132f9a3f50dcc043b8adda3107a8bb5d3136c0b6672711ca992ebb5eec4553b",
+      "current_sha256": "415f7ef5a9dce7fc258e69b4e632e1cad7d5ef4bddda967515424e614a2362b8",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_04_5_inverse_temperature/src/plot_results.py": {
+      "recorded_sha256": "0be40711e6289e5522f97406a570cf9955a06586fcd7230688cde0f7e8e22d85",
+      "current_sha256": "2db817c02e5121528a8b38e04cfc715c0dd09e53c78447e16bc6a94f30f5c831",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_04_5_inverse_temperature/src/plot_trajectories.py": {
+      "recorded_sha256": "49ff5664a65d1edb135fbf622d0559f259c04257c48d987578dc6bbd6f5bf7fc",
+      "current_sha256": "25daf76906bbb1aa9ab3af421f3a55694083a17e59c634b72d60360f78d9c43f",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_04_5_inverse_temperature/src/run.py": {
+      "recorded_sha256": "90531f747c6a1c8d2fbcf4afcee9f7d01996ff33c2770797cd45c11f7160d808",
+      "current_sha256": "441e3dc41af884fd169c9b0af92bbafee9b920227b208fdf3a974018ce3926c2",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_04_5_inverse_temperature/src/trajectory_examples.py": {
+      "recorded_sha256": "e68e0d222ab74a6e258ea1768266b448b869129e160f53faabb83c0eb3362605",
+      "current_sha256": "20d22ec794421b5227aa734bc35981e673593e6114666df5d0f13b5683ef5565",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_04_recovery/src/human_fitted_parameters.py": {
+      "recorded_sha256": "0adcca843e73facac7cf223ac802dda856ef1e6a5d925b7f5cea06039b0af6f9",
+      "current_sha256": "e9f4ae8f8649e2bcf3bf24188f8cd903baed2b5089e67f745568560c0b7f5e4b",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_04_recovery/src/run.py": {
+      "recorded_sha256": "e1bd14b76b5fa1a058184996a75ca171b61fd176cc911d7be8dbf75af183c487",
+      "current_sha256": "1ed5e7aacef1f0032669997220326f2591b4a6c1e484fc74170690eff8cc29eb",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_05_memory_decay/src/audit_outputs.py": {
+      "recorded_sha256": "1a61b0868cc76ad9b1c31dab969d6a94821af988d6328e988a0d497ca7516b0e",
+      "current_sha256": "b18817c7b042019bf499c9f1d90e7b00943b97a99ef817625aa4708ec55f0119",
+      "reviewed_change": "Read gzip table with verified uncompressed checksum, accept exact reviewed source pairs, check PNG only, and make audit writing optional; numerical checks unchanged."
+    },
+    "phase_05_memory_decay/src/experiment.py": {
+      "recorded_sha256": "c05acd12b9c48c8b00684e40cd401ff18659bff5e87665680e27af94ea4b2b70",
+      "current_sha256": "e077ba89a3a6031c36291ce7cb555dbfcf2e08ff235d5e39b9c47f8f1d57b2cc",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_05_memory_decay/src/plot_results.py": {
+      "recorded_sha256": "ec92592514bdb6266c2ddab6b921db3b3205a991bbe65e6c746fb48a5d9a1cdf",
+      "current_sha256": "0dace8b3aff77f0847e8dceef958e706b32175f400927650a3e79f4974dcf475",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_05_memory_decay/src/report.py": {
+      "recorded_sha256": "cd807f68a73a08e2da8cb3a301f1bc8389117950ec172f50888b88e53e47d090",
+      "current_sha256": "37bdf339d3a43d542ca067d48c0c49eb12003a59172363cc404c68a1dcd791c5",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_05_memory_decay/src/run.py": {
+      "recorded_sha256": "de1fa60c0e074d2915c114c679a913eaf9f5c942bab46d778794013d1fe803aa",
+      "current_sha256": "4491d0190c9ec22eca626755c8dbcfde3612f67820855576caffd03abc27c363",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_06_behavior/src/audit.py": {
+      "recorded_sha256": "868f48d823ec5b0403914ce4ef048539656cc4d8028b780d373f24905ddc78a9",
+      "current_sha256": "656c5031fb9fed5a75cb675ce666df2a1fe7502b06a6e78d72698329441ab469",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_06_behavior/src/compare_heatmaps.py": {
+      "recorded_sha256": "db0ffbb3fae0bffd342bc49bd7e7305af92d4dfaadf1db153f1693bd6e0a3975",
+      "current_sha256": "6059c4bc3fd69c60551bf96e85d3a369e15cb0a1f96b8ab2ca1b67f2f192c31d",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_06_behavior/src/plot_heatmaps.py": {
+      "recorded_sha256": "b3f054fd01b4ba98b66144a14677c6a127382739d83e24731e16824624ef1492",
+      "current_sha256": "a47b01793af82e65436dddba38b43b3d9964ca47ff71be40409e12f9fd753c06",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_06_behavior/src/plot_parameters.py": {
+      "recorded_sha256": "6b968320acc302f06c07bcb141d4e359d0f7c65d2fda82fc422f373b0d67ce35",
+      "current_sha256": "7e5a8f7aa5409946717e1b1cca22b5b48bde17c5920d0ca04bbb034422b9ad6d",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_06_behavior/src/report.py": {
+      "recorded_sha256": "4132d65d6001c4d76f6c9fe7cd9a7d6eae52546c9e230c7b3b41c88bb7ca865a",
+      "current_sha256": "f5c5e6955b16d9241ebbb475dca32c996c4b35783ec7b59fd557f1cd55c340ca",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_06_behavior/src/run.py": {
+      "recorded_sha256": "95011a930ab87de136c88444409bf3d349ce638f932eabe3809e907f28290de3",
+      "current_sha256": "2a028a1c7403c39d5af242449f27447471f558868c3cee34c21c190f9777f9da",
+      "reviewed_change": "Curated README output, PNG-only export, CLI help or console reporting changes; numerical computations unchanged."
+    },
+    "phase_07_cognitive_constraints/all_memory_forgetting/plot.py": {
+      "recorded_sha256": "0864243a09f4c14abb1c6c05c8c196e1ad2aba09fae2118b3bff82b436e518e8",
+      "current_sha256": "deda72843364f561d439608cd2ad9eb040acbdbd817985c3c8ccb9d409d4cc7a",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/all_memory_forgetting/run.py": {
+      "recorded_sha256": "fbde9ace7b7f8c1f81c0270d3cb085c697c96af8179c748b9ec72e0eced0188a",
+      "current_sha256": "dc0c1600c48611eb397e2d3fd93af47821c97123d95aeaa313bda293ed5920bb",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/common.py": {
+      "recorded_sha256": "7ecc77cdc6b33a5b31f34c8ea4922c4687538a74e204a2f408722c1f969aa386",
+      "current_sha256": "5de8a0f9cb5a2cb5e62172719c6570965fb0565b0239ce139ef24d20deb22697",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/compare.py": {
+      "recorded_sha256": "1430168799695ffa96f0736623b5dcd76a1bf61bae5b7205a788be663f993abc",
+      "current_sha256": "57931b918ae5bd0d4e80eae594af0341cb03c078b0b0d9bc141ff41a192f8a4c",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/explore.py": {
+      "recorded_sha256": "b77ec38f15a631c4d707c48b1e2ea4200ba8d807c00b0f47f276280b581dcac4",
+      "current_sha256": "1ac6ace4ae66a3431ec37b3aa48b482b7464c4423cedc961ad1093b4373af843",
+      "reviewed_change": "Exact reviewed source-hash compatibility in saved-example refresh; all simulation, selection and route checks unchanged."
+    },
+    "phase_07_cognitive_constraints/lapses.py": {
+      "recorded_sha256": "10d1f72140259a0188ae261d0cde7852429cad649e1211136e0a001cfd8ccd66",
+      "current_sha256": "31690e4efdb729edb69fb71fe51348705b65220fc368a16491f48761d0492c54",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/limited_planning.py": {
+      "recorded_sha256": "7ea8ac3473dfb1ed97a619d81142b8c38c1bb8d7146ad5f51c1b5131c338e985",
+      "current_sha256": "87830db7cc636f4826c76d30c7e467ec4793f5624345778df0e25561d7acd5fe",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/local_features.py": {
+      "recorded_sha256": "9ca88aa1207a6c6c0a17abe5febfda40a994f95b558f790cd58852c29418d224",
+      "current_sha256": "21e4cf7ad0ab45c5ae63dd05ff1a61cf5c33446badc23e7ad57c8b299ae64947",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/map_fit.py": {
+      "recorded_sha256": "9a5fbf2ef142ad0ceca231c2c65f1b9bb488196711ba9a6680b1fa93ebde7804",
+      "current_sha256": "293a7ce15c134b3ff339dda80f2adaa360191ab410c87389446d1cf2edaf776e",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/map_information.py": {
+      "recorded_sha256": "f4150aa52bb12bcb27b6c9bd56018fffd4f28782cdc1d90834af0ca9b39197cf",
+      "current_sha256": "3fec3c2e237f1237b2fee191dc3c9b31034cd81ac67b386a367af404f763faec",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/memory_decay.py": {
+      "recorded_sha256": "d37e186fd72c319c604166aecd93f2f82cd16cae508eb0860fb22afd6cda39b1",
+      "current_sha256": "a1b7cd3269065958dd4908d5ebe4894a86f02966518f2f5c129c0cf93306c9bf",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/plot.py": {
+      "recorded_sha256": "80d2aeca19db28952c00ae4ff0ebec009632b096dc8e2e5dbf433021a8c7e0fa",
+      "current_sha256": "0741d133ba7bcf6a89d76bde44bcc756284b57a5fabba86fe7c1bb64b2a87c9f",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/plot_exploration.py": {
+      "recorded_sha256": "4c39fd6fc46980a75dc3092cbad5c45d32dc600982749193773f61064d6ebafa",
+      "current_sha256": "a94f64b4e4adc76cbc213ddc07b992e345ac612341a7454b8e63c90aa2c76895",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/recovery.py": {
+      "recorded_sha256": "0f28da28aaa8a76525921a2dd2556fbe54387eccbb80c514ec7737ed8446f1e2",
+      "current_sha256": "6d96d9236c0d3507069564a0d8a14e95f308c417dd6c5c7f26a1a49027dbf324",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "phase_07_cognitive_constraints/run.py": {
+      "recorded_sha256": "22215a15d2dde503daebf5361582a568fbcb856f6aefc85a76ac19223deaa1ac",
+      "current_sha256": "ac54af32df9d5ae3d773accdb442dc65d9defc7b36c6c289695c2a116469b1dd",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "scripts/package_results.py": {
+      "recorded_sha256": "35755ba97ca58d6a5f6195b784f92318d49a07dfc4c5e278052285e1bb6e6220",
+      "current_sha256": "cf3a68ce506b19a9b315a7eaf4d2813bdd4ac62a714d9b0024f235a2e7e5fbfd",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    },
+    "scripts/run_all.py": {
+      "recorded_sha256": "12598ed7517ae5e9eb320bbeb289bd84de1e00effe1a0c6c5b523a69650ae1fc",
+      "current_sha256": "2bb46f15f2c51062809a143e70460050a042f565dc56eee082b7e14540db1782",
+      "reviewed_change": "Formatting and explanatory docstrings only; executable AST unchanged."
+    }
+  }
+}
