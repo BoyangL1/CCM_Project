@@ -1,0 +1,180 @@
+{
+  "status": "PASS",
+  "pilot": {
+    "status": "PASS",
+    "people": 2,
+    "seeds": [
+      2000,
+      2001
+    ],
+    "generated_trials": 3600,
+    "condition_count": 9,
+    "no_tuning": true
+  },
+  "checks": [
+    {
+      "mechanism": "baseline",
+      "delta": 0.0,
+      "epsilon": 0.0,
+      "generated_trials": 36000,
+      "path_sha256": "1ed138cd893a43471e6692b99cbe709b59e5e3b5a3fb8bfec509f5df37aeaf98",
+      "repeat_seed_exact": true,
+      "repeat_replay_exact": true,
+      "action_counts_exact": true,
+      "archived_paths_exact": true,
+      "previous_forgetting_nll_max_error": 0.0
+    },
+    {
+      "mechanism": "lapses",
+      "delta": 0.0,
+      "epsilon": 0.05,
+      "generated_trials": 36000,
+      "path_sha256": "fd9ec98839d0c256a90cea8beea43ef1e0cb1a5ce434139f57a7497a0ca24f82",
+      "repeat_seed_exact": true,
+      "repeat_replay_exact": true,
+      "action_counts_exact": true,
+      "archived_paths_exact": false,
+      "previous_forgetting_nll_max_error": null
+    },
+    {
+      "mechanism": "lapses",
+      "delta": 0.0,
+      "epsilon": 0.35,
+      "generated_trials": 36000,
+      "path_sha256": "39b4c3fa783e3f881d62db5fbbe88cb375b182c17004255f9bb5b761a708cd98",
+      "repeat_seed_exact": true,
+      "repeat_replay_exact": true,
+      "action_counts_exact": true,
+      "archived_paths_exact": true,
+      "previous_forgetting_nll_max_error": null
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.05,
+      "epsilon": 0.0,
+      "generated_trials": 36000,
+      "path_sha256": "88b19cdf3e986c8d3b301c6f14454c725d3ca9b73de624cc4395361f2f0acb5d",
+      "repeat_seed_exact": true,
+      "repeat_replay_exact": true,
+      "action_counts_exact": true,
+      "archived_paths_exact": true,
+      "previous_forgetting_nll_max_error": 0.0
+    },
+    {
+      "mechanism": "joint",
+      "delta": 0.05,
+      "epsilon": 0.05,
+      "generated_trials": 36000,
+      "path_sha256": "8f924f86d2c6cc82660a29a4177e86df924af6ab62a16d859077d15cd861d9d1",
+      "repeat_seed_exact": true,
+      "repeat_replay_exact": true,
+      "action_counts_exact": true,
+      "archived_paths_exact": false,
+      "previous_forgetting_nll_max_error": null
+    },
+    {
+      "mechanism": "joint",
+      "delta": 0.05,
+      "epsilon": 0.35,
+      "generated_trials": 36000,
+      "path_sha256": "baa778b67a0532a27f9bf166c20d22ca7376771cf6382f92a03aa01eea063cf5",
+      "repeat_seed_exact": true,
+      "repeat_replay_exact": true,
+      "action_counts_exact": true,
+      "archived_paths_exact": false,
+      "previous_forgetting_nll_max_error": null
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.5,
+      "epsilon": 0.0,
+      "generated_trials": 36000,
+      "path_sha256": "2af363e5f48d3e743ff1e22154cc26bef2def51fcccdccd9b95cd676eacef76d",
+      "repeat_seed_exact": true,
+      "repeat_replay_exact": true,
+      "action_counts_exact": true,
+      "archived_paths_exact": true,
+      "previous_forgetting_nll_max_error": 0.0
+    },
+    {
+      "mechanism": "joint",
+      "delta": 0.5,
+      "epsilon": 0.05,
+      "generated_trials": 36000,
+      "path_sha256": "5f5b7e4d27d8c47c5a1817272a5ecaaf83e14a7bb677ef99b6e3d8d7f5b93e48",
+      "repeat_seed_exact": true,
+      "repeat_replay_exact": true,
+      "action_counts_exact": true,
+      "archived_paths_exact": false,
+      "previous_forgetting_nll_max_error": null
+    },
+    {
+      "mechanism": "joint",
+      "delta": 0.5,
+      "epsilon": 0.35,
+      "generated_trials": 36000,
+      "path_sha256": "ca3b292d32ba3e1ab5df2a2b8dfb373fa6a369cafe16bc28fa62cc7256a1af51",
+      "repeat_seed_exact": true,
+      "repeat_replay_exact": true,
+      "action_counts_exact": true,
+      "archived_paths_exact": false,
+      "previous_forgetting_nll_max_error": null
+    }
+  ],
+  "generated_trials": 324000,
+  "individual_sessions": 3240,
+  "shared_states_unchanged": true,
+  "figures": {
+    "file": "figures/joint_recovery.png",
+    "dpi": 350,
+    "pixel_size": [
+      4130,
+      2555
+    ],
+    "sha256": "be1b18326d6d05faba8abd363f54f11a22e247d6a11bff71fc7ad9e0fb12114c",
+    "source_sha256": {
+      "sessions.csv": "8216c30e78f7259cd7db34da8701f38012c78bf67a853e5204ef315f91c83410",
+      "summary.csv": "fe895a481b169477fbca23f48346796220e9430ca4a0ac984403091d7515fa62"
+    },
+    "heatmap_cells_checked": 28,
+    "rate_points_checked": 8,
+    "intervals_recomputed_from_seed_cohorts": true,
+    "all_text_within_canvas": true
+  },
+  "input_sha256": {
+    "phase_06_behavior/results/model.json": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+    "phase_06_behavior/results/sr_parameters.csv": "84c5910894073d96a2ffcc9609d0316a0329aa7cbdf3db5121dd3e653a658aa8",
+    "phase_06_behavior/results/validation.json": "40d9bb8cdddf24ab4d4be796ca184cb655221abaa2b4e707d6be50a4622c7314",
+    "phase_06_behavior/heatmap_comparison/results/metrics.csv": "f3d1253fa1e6f75cbfdc29a52c38eaf3123d40df5f9647563c4c2cf6f89e63ae",
+    "ccm/data.py": "49429eb09acec572e474fb069a7923b81a77fffde08eba5351ca8fce843c6adc",
+    "ccm/sr.py": "97ada4548e7b4eb114b03f5a83631c05f8976a2bd378d1a3ed1c305848a52020",
+    "ccm/navigation_baselines.py": "3bdd34be111728a9851264d98a5db663151a15e168cf4f98e77e59e63e0178e2",
+    "phase_06_behavior/src/features.py": "797820470156e7117a03781512c4f3a95834f6edd29722b1f7a47a02ef03c975",
+    "phase_06_behavior/src/simulation.py": "0c8f3dbd00c66cda00a1baae556deef3e59685a2f5ed69b46a19662d2791594d",
+    "phase_06_behavior/src/policy.py": "057dbfbb929a6ecdc6d9303d86905f9757741d68c61dbe2889ab4f1a84801d65",
+    "phase_06_behavior/results/test_metrics.json": "e4020164a64727c40935730eedb3ba78f5e9646f903fa5ad9a8e69b7306854ef",
+    "data/raw/Analyses/Humans/humans.mat": "8e0dbecc579cf1e34b0db33c84afdbe39f8e0c8e4722c7b97ffe16139f0f4ab1",
+    "data/raw/Standard Functions (add to path)/mazes.mat": "7794b3e90a85c9b4b4db805a5c813b76970448903258041b605999ccfa4ccbdd",
+    "data/raw/Modelling/SR/train_T.mat": "bf3899b492869a7159826f993293388bacc9b8df6052bcfc21deee9e04824ede",
+    "phase_07_cognitive_constraints/common.py": "5de8a0f9cb5a2cb5e62172719c6570965fb0565b0239ce139ef24d20deb22697",
+    "phase_07_cognitive_constraints/recovery.py": "6d96d9236c0d3507069564a0d8a14e95f308c417dd6c5c7f26a1a49027dbf324",
+    "phase_07_cognitive_constraints/local_features.py": "21e4cf7ad0ab45c5ae63dd05ff1a61cf5c33446badc23e7ad57c8b299ae64947",
+    "phase_07_cognitive_constraints/all_memory_forgetting/run.py": "dc0c1600c48611eb397e2d3fd93af47821c97123d95aeaa313bda293ed5920bb",
+    "phase_07_cognitive_constraints/hybrid/results/map_information_model.json": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+    "phase_07_cognitive_constraints/hybrid/results/recovery_summary.json": "014f07005fd66ec6c1c8f19f04a07c11c6f55a7e6a6023d606d0dacd06bd4a16",
+    "phase_07_cognitive_constraints/lapses.py": "31690e4efdb729edb69fb71fe51348705b65220fc368a16491f48761d0492c54",
+    "phase_08_mechanism_checks/forgetting_recovery/run.py": "4fd4a19a71cad1864af24f82c2ad646d782329d03eea8c33cb553fa1522ad16a",
+    "phase_08_mechanism_checks/forgetting_recovery/recovery.py": "4e6b5316d652425eeb7e5184720139f6d7622a27070d55c51b89f8f2ff51c9d5",
+    "phase_08_mechanism_checks/forgetting_recovery/results/validation.json": "0dec5a030dc4e1f949b7795f6fc2cccc35b37d8627ea8bcb6191df4a4a3c3387"
+  },
+  "code_sha256": {
+    "run.py": "e292bd4e301cdc1c81ac3efc581556c2602d4380149e13482ae49e595508fd59",
+    "plot.py": "87eed388288a69d09326e1f04dfa0c4db5f51ecad3fd88ce1b06ef5008d2d989",
+    "recovery.py": "50aa547487e08a0df2bb29c8cf8dae3d0aaa8f436cfa83cb7795978ef4ced834"
+  },
+  "elapsed_seconds": 191.5380006460473,
+  "cleanup_verification": {
+    "phase8_tests_passed": 30,
+    "tables_and_png_unchanged": true
+  }
+}

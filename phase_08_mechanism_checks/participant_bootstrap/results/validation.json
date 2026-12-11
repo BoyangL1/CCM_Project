@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "seed": 20261210,
+  "n_bootstrap": 5000,
+  "participant_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "weights_sha256": "cc570ffd22026590fb029dab416bcf453a860e13f0aa268d3ab6dd86b7683502",
+  "same_weights_for_all_metrics": true,
+  "count_per_draw": 18,
+  "bootstrap_monte_carlo_variability": "Intervals use one fixed seed, not repeated searches for favorable draws",
+  "repeated_seed_exact": true,
+  "old_point_estimates_reproduced": true,
+  "input_sha256": {
+    "phase_08_mechanism_checks/memory_components/results/participants.csv": "b06b2e9e2f027994d2bc7470cc48d26720bbacc20b1df7c915e6f425c13762e6",
+    "phase_08_mechanism_checks/memory_components/results/contrasts.csv": "7268ac41e9361185c2a3819272de8d5b32b16fa43427f2e8e68d0179df65762d",
+    "phase_08_mechanism_checks/joint_constraints_recovery/results/sessions.csv": "8216c30e78f7259cd7db34da8701f38012c78bf67a853e5204ef315f91c83410",
+    "phase_08_mechanism_checks/joint_constraints_recovery/results/summary.csv": "fe895a481b169477fbca23f48346796220e9430ca4a0ac984403091d7515fa62",
+    "phase_08_mechanism_checks/memory_components/results/protocol.json": "5a35732ce64d3718b1899d99d6db05a80608649d0550565e16e69b99ca0d7e0a",
+    "phase_08_mechanism_checks/joint_constraints_recovery/results/protocol.json": "28964d6f76564e1af56d4a1bbadb5a217f43f0d4367e012072f43280296560cc",
+    "phase_08_mechanism_checks/memory_components/results/validation.json": "ca66d3510e4bc287bb543971df2c4976eee25f7487a9f4e99646df29d87ad0c6",
+    "phase_08_mechanism_checks/joint_constraints_recovery/results/validation.json": "8534b79211779a1dd86be7d7c1e3283470689743cd2a45547d3237e36a9e4fa2"
+  },
+  "code_sha256": {
+    "run.py": "1e64e5f36c217b05e30212da254b580212d6e13c1909ca15488f5877750b5ca8",
+    "plot.py": "e075e908c7b8ab375a17097b2aaff1ef05b0041d1c10ca81c8bf985d9e17856d"
+  },
+  "metrics": 17,
+  "individual_metric_records": 306,
+  "figure": {
+    "file": "figures/participant_bootstrap.png",
+    "dpi": 350,
+    "pixel_size": [
+      4445,
+      1645
+    ],
+    "sha256": "b7ce78c5f07992c0602d0009747941247741810dca301766f45187ee36c7d613",
+    "source_sha256": {
+      "summary.csv": "ca44bcdfccb4bf52139e7d5fe8a0c3b5ba2f2f8442a2a12e51b2c9357ed2713e"
+    },
+    "estimates_checked": 11,
+    "interval_artists_checked": 22,
+    "identical_point_estimates_across_interval_types": true,
+    "all_text_within_canvas": true
+  },
+  "elapsed_seconds": 2.970294388011098,
+  "cleanup_verification": {
+    "phase8_tests_passed": 30,
+    "tables_and_png_unchanged": true
+  }
+}

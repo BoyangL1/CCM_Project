@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "pilot": {
+    "status": "PASS",
+    "people": 2,
+    "seeds": [
+      2000,
+      2001
+    ],
+    "generated_trials": 2800,
+    "condition_count": 7,
+    "no_tuning": true
+  },
+  "checks": [
+    {
+      "mechanism": "baseline",
+      "delta": 0.0,
+      "generated_trials": 36000,
+      "path_sha256": "1ed138cd893a43471e6692b99cbe709b59e5e3b5a3fb8bfec509f5df37aeaf98",
+      "repeated_first_seed_exact": true,
+      "replay_repeated_exact": true,
+      "counts_match_observed": true,
+      "old_null_nll_max_error": 0.0,
+      "archived_baseline_exact": true
+    },
+    {
+      "mechanism": "sr_forgetting",
+      "delta": 0.05,
+      "generated_trials": 36000,
+      "path_sha256": "2745dd598d1e003f65d6a132e1775aad38f04a350aa42469fecd2fef8a23c059",
+      "repeated_first_seed_exact": true,
+      "replay_repeated_exact": true,
+      "counts_match_observed": true,
+      "old_null_nll_max_error": null,
+      "archived_baseline_exact": false
+    },
+    {
+      "mechanism": "sr_forgetting",
+      "delta": 0.2,
+      "generated_trials": 36000,
+      "path_sha256": "8b805f33ff11eda7d173f3b871c90c79d9793fc13a43d2674a7240f9214e476e",
+      "repeated_first_seed_exact": true,
+      "replay_repeated_exact": true,
+      "counts_match_observed": true,
+      "old_null_nll_max_error": null,
+      "archived_baseline_exact": false
+    },
+    {
+      "mechanism": "sr_forgetting",
+      "delta": 0.5,
+      "generated_trials": 36000,
+      "path_sha256": "291ee76fb0def4324b0bf9cb5b633ccf5c29822ce71970c3086268352bfa86e1",
+      "repeated_first_seed_exact": true,
+      "replay_repeated_exact": true,
+      "counts_match_observed": true,
+      "old_null_nll_max_error": null,
+      "archived_baseline_exact": false
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.05,
+      "generated_trials": 36000,
+      "path_sha256": "88b19cdf3e986c8d3b301c6f14454c725d3ca9b73de624cc4395361f2f0acb5d",
+      "repeated_first_seed_exact": true,
+      "replay_repeated_exact": true,
+      "counts_match_observed": true,
+      "old_null_nll_max_error": null,
+      "archived_baseline_exact": false
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.2,
+      "generated_trials": 36000,
+      "path_sha256": "82be8fcef59de8c2443029df17b713c2fe60e34fb4417ded397082fb9912b4cc",
+      "repeated_first_seed_exact": true,
+      "replay_repeated_exact": true,
+      "counts_match_observed": true,
+      "old_null_nll_max_error": null,
+      "archived_baseline_exact": false
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.5,
+      "generated_trials": 36000,
+      "path_sha256": "2af363e5f48d3e743ff1e22154cc26bef2def51fcccdccd9b95cd676eacef76d",
+      "repeated_first_seed_exact": true,
+      "replay_repeated_exact": true,
+      "counts_match_observed": true,
+      "old_null_nll_max_error": null,
+      "archived_baseline_exact": false
+    }
+  ],
+  "generated_trials": 252000,
+  "individual_sessions": 2520,
+  "shared_states_unchanged": true,
+  "figures": {
+    "file": "figures/recovery.png",
+    "dpi": 350,
+    "pixel_size": [
+      4130,
+      2520
+    ],
+    "sha256": "394648ba3f6a2c265f4457771e726bb0aa4ef3a55a9001929d80eb263b8af491",
+    "source_sha256": {
+      "sessions.csv": "c860564a9e7e32b0cd7624548b589a23ab95e2c1e6dc8a16d612fe42200e2c06",
+      "summary.csv": "0634effb3b15c370a2c1bd72a1bd4b9d43a92ee8f8447ca3f24b5c5eb3ed3775"
+    },
+    "heatmap_cells_checked": 84,
+    "rate_points_checked": 6,
+    "rate_intervals_recomputed_from_seed_cohorts": true,
+    "all_text_within_canvas": true
+  },
+  "input_sha256": {
+    "phase_06_behavior/results/model.json": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+    "phase_06_behavior/results/sr_parameters.csv": "84c5910894073d96a2ffcc9609d0316a0329aa7cbdf3db5121dd3e653a658aa8",
+    "phase_06_behavior/results/validation.json": "40d9bb8cdddf24ab4d4be796ca184cb655221abaa2b4e707d6be50a4622c7314",
+    "phase_06_behavior/heatmap_comparison/results/metrics.csv": "f3d1253fa1e6f75cbfdc29a52c38eaf3123d40df5f9647563c4c2cf6f89e63ae",
+    "ccm/data.py": "49429eb09acec572e474fb069a7923b81a77fffde08eba5351ca8fce843c6adc",
+    "ccm/sr.py": "97ada4548e7b4eb114b03f5a83631c05f8976a2bd378d1a3ed1c305848a52020",
+    "ccm/navigation_baselines.py": "3bdd34be111728a9851264d98a5db663151a15e168cf4f98e77e59e63e0178e2",
+    "phase_06_behavior/src/features.py": "797820470156e7117a03781512c4f3a95834f6edd29722b1f7a47a02ef03c975",
+    "phase_06_behavior/src/simulation.py": "0c8f3dbd00c66cda00a1baae556deef3e59685a2f5ed69b46a19662d2791594d",
+    "phase_06_behavior/src/policy.py": "057dbfbb929a6ecdc6d9303d86905f9757741d68c61dbe2889ab4f1a84801d65",
+    "phase_06_behavior/results/test_metrics.json": "e4020164a64727c40935730eedb3ba78f5e9646f903fa5ad9a8e69b7306854ef",
+    "data/raw/Analyses/Humans/humans.mat": "8e0dbecc579cf1e34b0db33c84afdbe39f8e0c8e4722c7b97ffe16139f0f4ab1",
+    "data/raw/Standard Functions (add to path)/mazes.mat": "7794b3e90a85c9b4b4db805a5c813b76970448903258041b605999ccfa4ccbdd",
+    "data/raw/Modelling/SR/train_T.mat": "bf3899b492869a7159826f993293388bacc9b8df6052bcfc21deee9e04824ede",
+    "phase_07_cognitive_constraints/common.py": "5de8a0f9cb5a2cb5e62172719c6570965fb0565b0239ce139ef24d20deb22697",
+    "phase_07_cognitive_constraints/recovery.py": "6d96d9236c0d3507069564a0d8a14e95f308c417dd6c5c7f26a1a49027dbf324",
+    "phase_07_cognitive_constraints/local_features.py": "21e4cf7ad0ab45c5ae63dd05ff1a61cf5c33446badc23e7ad57c8b299ae64947",
+    "phase_07_cognitive_constraints/all_memory_forgetting/run.py": "dc0c1600c48611eb397e2d3fd93af47821c97123d95aeaa313bda293ed5920bb",
+    "phase_07_cognitive_constraints/hybrid/results/map_information_model.json": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+    "phase_07_cognitive_constraints/hybrid/results/recovery_summary.json": "014f07005fd66ec6c1c8f19f04a07c11c6f55a7e6a6023d606d0dacd06bd4a16"
+  },
+  "code_sha256": {
+    "run.py": "4fd4a19a71cad1864af24f82c2ad646d782329d03eea8c33cb553fa1522ad16a",
+    "plot.py": "88968754ffd9a06c44b3ea74866da4289c0399a7431e6197187ca83b9df8c418",
+    "recovery.py": "4e6b5316d652425eeb7e5184720139f6d7622a27070d55c51b89f8f2ff51c9d5"
+  },
+  "elapsed_seconds": 113.42461525462568,
+  "cleanup_verification": {
+    "phase8_tests_passed": 30,
+    "tables_and_png_unchanged": true
+  }
+}

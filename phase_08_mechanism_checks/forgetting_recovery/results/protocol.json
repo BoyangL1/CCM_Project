@@ -1,0 +1,112 @@
+{
+  "scientific_status": "EXPLORATORY",
+  "model": "Frozen local Hybrid; no complete-layout policy features",
+  "policy_source": "phase_07_cognitive_constraints/hybrid/results/map_information_model.json",
+  "policy_sha256": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+  "fitted_parameters": "Known participant alpha/gamma/beta, shared policy coefficients and trial temperatures; all fixed",
+  "generating_conditions": [
+    {
+      "mechanism": "baseline",
+      "delta": 0.0
+    },
+    {
+      "mechanism": "sr_forgetting",
+      "delta": 0.05
+    },
+    {
+      "mechanism": "sr_forgetting",
+      "delta": 0.2
+    },
+    {
+      "mechanism": "sr_forgetting",
+      "delta": 0.5
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.05
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.2
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.5
+    }
+  ],
+  "candidate_levels": [
+    0.0,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "design": "One canonical baseline plus two families with one common delta each; 21 candidate settings",
+  "selection": "Generating strengths and grid fixed before pilot; no seed/strength tuning",
+  "sr_forgetting": "M <- (1-delta)*M + delta*I after each trial; terminal goal value remains 1",
+  "all_memory": "Same SR forgetting plus E <- (1-delta)*E and H <- (1-delta)*H on raw counts after trial accumulation",
+  "states": "SR persists across mazes; E/H reset each maze; within-trial visits/heading reset each trial; all candidate states private",
+  "timing": "Score current observed action before ordinary SR learning. At trial end accumulate visits and edges of successful paths, then forget; include empty and timeout trials",
+  "train_mazes": [
+    1,
+    15
+  ],
+  "strength_selection_mazes": [
+    16,
+    20
+  ],
+  "mechanism_comparison_mazes": [
+    21,
+    25
+  ],
+  "initialization": "Human training-only warmup; both generator and scorer then use generated maze16--25 history",
+  "unit": "Individual participant x seed; each session has 50 calibration and 50 evaluation trials",
+  "likelihood": "Sum of negative log probabilities of observed legal actions, including failed trials; no route-summary fitting",
+  "family_selection": "Minimize total calibration NLL within each family, including delta0",
+  "mechanism_selection": "Compare the frozen family settings and canonical baseline by evaluation NLL",
+  "exact_tolerance_total_nll": 1e-08,
+  "tie_rule": "Keep every calibration minimizer; union evaluation winners over all fixed tie resolutions. Never use evaluation to resolve calibration ties",
+  "near_nll": 2.0,
+  "near_rule": "Descriptive total-NLL band only; not a confidence region",
+  "strength_recovery": "Calibration estimates conditional on the true family being known; exact-grid and absolute-error metrics reported separately from joint mechanism+strength recovery",
+  "uncertainty": "Pointwise 95% Student-t Monte Carlo intervals over 20 seed-cohort rates, each averaging the fixed 18 people. No participant bootstrap or fitting uncertainty",
+  "cap": 45,
+  "goal": 33,
+  "failures": "All timeout and empty goal-start trials retained; counts and decay follow observed outcomes",
+  "scope": "Only baseline, SR-only identity forgetting and shared-delta all-memory forgetting compete; no lapses, prior reversion or mixed constraints",
+  "limitations": [
+    "Known generating parameters and candidate model class make this conditional synthetic recovery, not a clinical test.",
+    "True strengths lie on a discrete candidate grid; off-grid recovery is untested.",
+    "The same 18 participants and previously inspected mazes are used; no fresh population or confirmatory holdout.",
+    "Equal delta is not matched behavioral severity across families.",
+    "Identity forgetting can change SR even at alpha=0; the old prior-reversion invariance does not apply."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "scientific_status": "EXPLORATORY",
+  "checks": [
+    {
+      "condition_id": "sr_intact__none",
+      "sr_decay": 0.0,
+      "route_decay": 0.0,
+      "history_decay": 0.0,
+      "generated_trials": 180000,
+      "all_paths_sha256": "77eb38e776089723b3c3f4269a5e6a232595c8d79b8495ce69b0b7ffd8575faf",
+      "exact_archived_anchor": true,
+      "repeat_seed_exact": true
+    },
+    {
+      "condition_id": "sr_intact__route",
+      "sr_decay": 0.0,
+      "route_decay": 0.5,
+      "history_decay": 0.0,
+      "generated_trials": 180000,
+      "all_paths_sha256": "61b980bf40651b7972275463e1e9dcec58e8c83cc0abe29c56109a7ced1780f8",
+      "exact_archived_anchor": false,
+      "repeat_seed_exact": true
+    },
+    {
+      "condition_id": "sr_intact__visits",
+      "sr_decay": 0.0,
+      "route_decay": 0.0,
+      "history_decay": 0.5,
+      "generated_trials": 180000,
+      "all_paths_sha256": "891f2172dc211f560847b0b281a15315781a7b0964a3c55856c779ec63876f42",
+      "exact_archived_anchor": false,
+      "repeat_seed_exact": true
+    },
+    {
+      "condition_id": "sr_intact__both",
+      "sr_decay": 0.0,
+      "route_decay": 0.5,
+      "history_decay": 0.5,
+      "generated_trials": 180000,
+      "all_paths_sha256": "9f47e95362d978b0f18017eb3ce6f627a500cb51439c1ccb9023c6b9ac87f172",
+      "exact_archived_anchor": false,
+      "repeat_seed_exact": true
+    },
+    {
+      "condition_id": "sr_impaired__none",
+      "sr_decay": 0.5,
+      "route_decay": 0.0,
+      "history_decay": 0.0,
+      "generated_trials": 180000,
+      "all_paths_sha256": "2f660e830e4a1f97c34549ebf9a1cbe51d2685271621c8ba8cd29a14defa7c02",
+      "exact_archived_anchor": true,
+      "repeat_seed_exact": true
+    },
+    {
+      "condition_id": "sr_impaired__route",
+      "sr_decay": 0.5,
+      "route_decay": 0.5,
+      "history_decay": 0.0,
+      "generated_trials": 180000,
+      "all_paths_sha256": "bf0cdd21ac7004bd7c664cc0cad2751c3beb7ef3c7668aa622b2c0c1a320f728",
+      "exact_archived_anchor": false,
+      "repeat_seed_exact": true
+    },
+    {
+      "condition_id": "sr_impaired__visits",
+      "sr_decay": 0.5,
+      "route_decay": 0.0,
+      "history_decay": 0.5,
+      "generated_trials": 180000,
+      "all_paths_sha256": "f07b731a17c2e5052231c2e78e59aad634670b65cc36bdb483019e393634558c",
+      "exact_archived_anchor": false,
+      "repeat_seed_exact": true
+    },
+    {
+      "condition_id": "sr_impaired__both",
+      "sr_decay": 0.5,
+      "route_decay": 0.5,
+      "history_decay": 0.5,
+      "generated_trials": 180000,
+      "all_paths_sha256": "5793f26808ca01113b034fdc6cef0a4029e23f374dca69e74f48ab1b0c36c7e8",
+      "exact_archived_anchor": true,
+      "repeat_seed_exact": true
+    }
+  ],
+  "pilot_checks": {
+    "status": "PASS",
+    "seeds": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209
+    ],
+    "conditions": 8,
+    "generated_trials": 72000
+  },
+  "generated_trials": 1440000,
+  "evaluation_trials": 720000,
+  "archived_anchors_exact": 3,
+  "first_generated_trial_identical": true,
+  "shared_states_unchanged": true,
+  "participant_aggregation_matches_phase7": true,
+  "all_failures_retained": true,
+  "figures": {
+    "file": "figures/memory_components.png",
+    "dpi": 350,
+    "pixel_size": [
+      3640,
+      2380
+    ],
+    "sha256": "0c9e79443ceecc1b4abb584a6fe427346d19c79446fc794151310f72132afc4e",
+    "source_sha256": {
+      "summary.csv": "29001a875e72831bba8222cfefe8c0a03f91f4b8e1bb3b71fef401822cc40f7d",
+      "contrasts.csv": "7268ac41e9361185c2a3819272de8d5b32b16fa43427f2e8e68d0179df65762d"
+    },
+    "plotted_points_checked": 25,
+    "point_and_interval_artists_match_tables": true,
+    "all_axis_labels_within_canvas": true,
+    "panel_letters_clear_of_axis_labels": true
+  },
+  "input_sha256": {
+    "phase_06_behavior/results/model.json": "66f1b47a38e50966abd0a611fdc85843fde722f5c803863413c0e428b844a2e1",
+    "phase_06_behavior/results/sr_parameters.csv": "84c5910894073d96a2ffcc9609d0316a0329aa7cbdf3db5121dd3e653a658aa8",
+    "phase_06_behavior/results/validation.json": "40d9bb8cdddf24ab4d4be796ca184cb655221abaa2b4e707d6be50a4622c7314",
+    "phase_06_behavior/heatmap_comparison/results/metrics.csv": "f3d1253fa1e6f75cbfdc29a52c38eaf3123d40df5f9647563c4c2cf6f89e63ae",
+    "ccm/data.py": "49429eb09acec572e474fb069a7923b81a77fffde08eba5351ca8fce843c6adc",
+    "ccm/sr.py": "97ada4548e7b4eb114b03f5a83631c05f8976a2bd378d1a3ed1c305848a52020",
+    "ccm/navigation_baselines.py": "3bdd34be111728a9851264d98a5db663151a15e168cf4f98e77e59e63e0178e2",
+    "phase_06_behavior/src/features.py": "797820470156e7117a03781512c4f3a95834f6edd29722b1f7a47a02ef03c975",
+    "phase_06_behavior/src/simulation.py": "0c8f3dbd00c66cda00a1baae556deef3e59685a2f5ed69b46a19662d2791594d",
+    "phase_06_behavior/src/policy.py": "057dbfbb929a6ecdc6d9303d86905f9757741d68c61dbe2889ab4f1a84801d65",
+    "phase_06_behavior/results/test_metrics.json": "e4020164a64727c40935730eedb3ba78f5e9646f903fa5ad9a8e69b7306854ef",
+    "data/raw/Analyses/Humans/humans.mat": "8e0dbecc579cf1e34b0db33c84afdbe39f8e0c8e4722c7b97ffe16139f0f4ab1",
+    "data/raw/Standard Functions (add to path)/mazes.mat": "7794b3e90a85c9b4b4db805a5c813b76970448903258041b605999ccfa4ccbdd",
+    "data/raw/Modelling/SR/train_T.mat": "bf3899b492869a7159826f993293388bacc9b8df6052bcfc21deee9e04824ede",
+    "phase_07_cognitive_constraints/common.py": "5de8a0f9cb5a2cb5e62172719c6570965fb0565b0239ce139ef24d20deb22697",
+    "phase_07_cognitive_constraints/local_features.py": "21e4cf7ad0ab45c5ae63dd05ff1a61cf5c33446badc23e7ad57c8b299ae64947",
+    "phase_07_cognitive_constraints/hybrid/results/map_information_model.json": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+    "phase_07_cognitive_constraints/all_memory_forgetting/results/validation.json": "ffaef02e33b7486563f83bdfd891468c7c025a2c87834422fc99367a6e7348b8",
+    "phase_07_cognitive_constraints/all_memory_forgetting/results/summary.csv": "509efe14273ef8f37851ef226808f5bcfdf578f01c0a6f878726a418d60c59c3"
+  },
+  "code_sha256": {
+    "run.py": "1f0903013b417d9c8541e34ec6e262967f5592cf843e4945140941672c919d27",
+    "plot.py": "28f8e9168ab3b370e2ad02faea9ca59f892ab9abe12b4e9a783ed4f70e90c127",
+    "experiment.py": "ba1f689d5ec8675e612214838793766a3cc875e8d7f346689d8e66f6a1b9229a"
+  },
+  "elapsed_seconds": 40.94461320992559,
+  "cleanup_verification": {
+    "phase8_tests_passed": 30,
+    "tables_and_png_unchanged": true
+  }
+}

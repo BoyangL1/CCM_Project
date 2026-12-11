@@ -1,0 +1,24 @@
+{
+  "scientific_status": "EXPLORATORY",
+  "bootstrap": "Paired participant-cluster percentile bootstrap",
+  "n_bootstrap": 5000,
+  "seed": 20261210,
+  "cluster": "Participant; sample 18 IDs with replacement per draw",
+  "seeds": "Retain all 100 memory or 20 recovery seed histories within each person; average seeds first",
+  "pairing": "The same multiplicity weights apply to every condition, contrast and outcome",
+  "memory": "Evaluation mazes 21--25 only; none-minus-route success loss within each SR state, plus impaired-minus-intact loss",
+  "recovery": "Previously computed per-person decisions on 100-trial records; no pooling or refitting of likelihoods during bootstrap",
+  "estimand": "Equal-person mean of within-person seed-average rates or paired effects",
+  "interval": "Pointwise 2.5th and 97.5th empirical percentiles, NumPy linear interpolation",
+  "seed_intervals": "Earlier 95% Student-t Monte Carlo intervals shown separately; not added to bootstrap intervals",
+  "leave_one_out": "Descriptive min/max means after excluding each person once; not a confidence interval",
+  "policy_sha256": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+  "simulations_rerun": false,
+  "models_refitted": false,
+  "limitations": [
+    "Only 18 observed fitted participant profiles; no TBI population validation.",
+    "Seeds, fitted parameters/shared policy and mazes remain fixed; refitting and joint seed/person uncertainty excluded.",
+    "Pointwise intervals are not multiplicity-adjusted or bootstrap p-values.",
+    "All-zero or all-one profiles produce degenerate intervals, not certainty about future participants."
+  ]
+}

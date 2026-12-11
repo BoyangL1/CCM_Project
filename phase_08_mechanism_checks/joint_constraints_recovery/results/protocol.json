@@ -1,0 +1,142 @@
+{
+  "status": "EXPLORATORY",
+  "model": "Frozen local Hybrid",
+  "policy_source": "phase_07_cognitive_constraints/hybrid/results/map_information_model.json",
+  "policy_sha256": "a91f591228b51fd201c401f25cc2dbae88eff37f32f8bca0d55033aba68a5cee",
+  "fixed_parameters": "Known participant alpha/gamma/beta, shared policy coefficients and calibrated temperatures; no refit",
+  "generating_conditions": [
+    {
+      "mechanism": "baseline",
+      "delta": 0.0,
+      "epsilon": 0.0
+    },
+    {
+      "mechanism": "lapses",
+      "delta": 0.0,
+      "epsilon": 0.05
+    },
+    {
+      "mechanism": "lapses",
+      "delta": 0.0,
+      "epsilon": 0.35
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.05,
+      "epsilon": 0.0
+    },
+    {
+      "mechanism": "joint",
+      "delta": 0.05,
+      "epsilon": 0.05
+    },
+    {
+      "mechanism": "joint",
+      "delta": 0.05,
+      "epsilon": 0.35
+    },
+    {
+      "mechanism": "all_memory",
+      "delta": 0.5,
+      "epsilon": 0.0
+    },
+    {
+      "mechanism": "joint",
+      "delta": 0.5,
+      "epsilon": 0.05
+    },
+    {
+      "mechanism": "joint",
+      "delta": 0.5,
+      "epsilon": 0.35
+    }
+  ],
+  "delta_grid": [
+    0.0,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "epsilon_grid": [
+    0.0,
+    0.025,
+    0.05,
+    0.1,
+    0.15,
+    0.25,
+    0.35,
+    0.5,
+    0.65,
+    0.8
+  ],
+  "seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "design": "9 generating conditions; 110 canonical candidates; baseline, all-memory-only, lapse-only and joint families",
+  "choice": "P(a|history)=(1-epsilon)*P_Hybrid(a|history,delta)+epsilon/number_of_current_legal_actions",
+  "forgetting": "After every trial M<-(1-delta)M+delta*I; after accumulating raw route/visit counts E<-(1-delta)E and H<-(1-delta)H",
+  "learning": "Score before ordinary TD learning on each observed move, including lapse-generated moves; retain online learning and within-trial visits",
+  "states": "Private SR/E/H per delta. SR persists across mazes; E/H reset each maze. Heading and within-trial counts reset each trial. Empty and failed trials still forget",
+  "score_sharing": "Observed history fixes updates: epsilon does not directly alter replay state, so each delta state scores every epsilon",
+  "information": "Local legal moves, goal/position coordinates, informative initialization and causal histories; no full-layout policy features",
+  "train_mazes": [
+    1,
+    15
+  ],
+  "strength_selection_mazes": [
+    16,
+    20
+  ],
+  "mechanism_comparison_mazes": [
+    21,
+    25
+  ],
+  "unit": "One participant and seed: 50 calibration plus 50 evaluation trials; no pooling of individuals' likelihoods",
+  "candidate_families": "Single models include zero; joint searches the full grid including single-model boundaries. Labels reflect actual nonzero rates, not the search family",
+  "selection": "Choose parameters on calibration NLL only; compare those frozen candidates and baseline by evaluation NLL",
+  "ties": "Retain calibration minimizers within tolerance and union all evaluation winning candidates over possible fixed resolutions; no evaluation strength tie-break",
+  "exact_tolerance_total_nll": 1e-08,
+  "near_nll": 2.0,
+  "near_interpretation": "Descriptive likelihood band, not a confidence region",
+  "mechanism_recovery": "Unique canonical mechanism in the evaluation winner set matches the generator",
+  "parameter_recovery": "Delta, epsilon and pair recovery use calibration estimates conditional on knowing the true family; absent fixed-zero parameters are not credited",
+  "complete_recovery": "Evaluation winning-pair union contains exactly one pair, equal to the generating delta and epsilon",
+  "epsilon_one": "Excluded from the fit grid: at epsilon=1 choices are uniform regardless of delta, making forgetting unidentifiable. Verified as a scorer boundary test",
+  "cap": 45,
+  "failures": "Retain all failed trials and their observed actions; stopping and raw memory updates use observed outcomes",
+  "pilot": "First two fitted participants, first two recovery seeds, all fixed conditions; execution checks only, no tuning",
+  "uncertainty": "Pointwise95% Student-t Monte Carlo intervals over20 seed-cohort mean rates, conditional on fixed18 people, parameters and mazes; no participant bootstrap",
+  "limitations": [
+    "Conditional synthetic recovery with known model class, fixed fitted parameters and grid-aligned truths; no clinical validation.",
+    "Only all-memory forgetting plus lapses is studied; SR-only mixtures and limited planning are not included.",
+    "Same participants and previously inspected mazes; exploratory, not a new confirmatory holdout.",
+    "Equal parameter values do not ensure matched navigation impairment.",
+    "The joint model has two free parameters; held-out predictive comparison and null/single controls measure its false-positive behavior."
+  ]
+}
